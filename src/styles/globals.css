@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #17191D;
+  --surface: #202329;
+  --surface-elevated: #262A32;
+  --surface-hover: #2C323B;
+  --text-primary: #F4F4F5;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --accent: #A3E635;
+  --accent-hover: #BEF264;
+  --accent-subtle: rgba(163, 230, 53, 0.12);
+  --accent-glow: rgba(163, 230, 53, 0.25);
+  --border-subtle: #383C43;
+  --border-strong: #4B515C;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #17191D;
+}
+::-webkit-scrollbar-thumb {
+  background: #383C43;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A3E635;
+}
+
+/* Lenis Recommended CSS */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Technical Studio Grid Background */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(56, 60, 67, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 60, 67, 0.25) 1px, transparent 1px);
+}
+
+.bg-dot-pattern {
+  background-image: radial-gradient(rgba(163, 230, 53, 0.15) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Architectural Radial Gradient Aura */
+.hero-glow {
+  background: radial-gradient(circle at 50% 20%, rgba(163, 230, 53, 0.08) 0%, rgba(32, 35, 41, 0) 65%);
+}
+
+.surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.surface-card:hover {
+  border-color: rgba(163, 230, 53, 0.4);
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-delay: -1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    background-attachment: initial !important;
+    scroll-behavior: auto !important;
+    transition-delay: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
