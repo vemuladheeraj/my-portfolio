@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { CASE_STUDIES } from '../data/caseStudies';
 import type { CaseStudy } from '../data/caseStudies';
 import { WorkflowDiagram } from '../components/WorkflowDiagram';
@@ -6,12 +6,42 @@ import { ArchitectureDiagram } from '../components/ArchitectureDiagram';
 import { Modal } from '../components/Modal';
 import { StatusBadge } from '../components/StatusBadge';
 import { ArrowUpRight, CheckCircle2, ShieldAlert, Terminal, Sparkles } from 'lucide-react';
+import { gsap } from '../animations/gsapInit';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 
 export const FeaturedCaseStudies: React.FC = () => {
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<CaseStudy | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (prefersReducedMotion || !sectionRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>('.case-study-diagram-wrap').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { scale: 0.90, opacity: 0.35 },
+          {
+            scale: 1,
+            opacity: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 85%',
+              end: 'top 50%',
+              scrub: 1,
+            },
+          }
+        );
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [prefersReducedMotion]);
 
   return (
-    <section id="work" className="py-32 border-t border-border-subtle/80 bg-[#14161B] relative">
+    <section id="work" ref={sectionRef} className="py-32 border-t border-border-subtle/80 bg-[#14161B] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -102,8 +132,8 @@ export const FeaturedCaseStudies: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Custom Architectural Visualization Area */}
-                <div className="my-10">
+                {/* Custom Architectural Visualization Area with Scroll-Zoom Dynamics */}
+                <div className="case-study-diagram-wrap my-10 will-change-transform">
                   {study.id === 'enterprise-automation-framework' ? (
                     <ArchitectureDiagram />
                   ) : (

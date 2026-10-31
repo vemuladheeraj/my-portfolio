@@ -42,14 +42,14 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onConnect }) => {
         )
         .fromTo(
           headlineLine1Ref.current,
-          { opacity: 0, y: 40, skewY: 2 },
-          { opacity: 1, y: 0, skewY: 0, duration: 0.9 },
+          { opacity: 0, y: 35, scale: 0.90, filter: 'blur(8px)' },
+          { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.9 },
           '-=0.4'
         )
         .fromTo(
           headlineLine2Ref.current,
-          { opacity: 0, y: 40, skewY: 2 },
-          { opacity: 1, y: 0, skewY: 0, duration: 0.9 },
+          { opacity: 0, y: 35, scale: 0.90, filter: 'blur(8px)' },
+          { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.9 },
           '-=0.7'
         )
         .fromTo(
@@ -72,10 +72,36 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onConnect }) => {
         )
         .fromTo(
           portraitColRef.current,
-          { opacity: 0, scale: 0.97 },
-          { opacity: 1, scale: 1, duration: 1 },
+          { opacity: 0, scale: 0.82, filter: 'blur(10px)' },
+          { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.15, ease: 'back.out(1.15)' },
           '-=0.8'
         );
+
+      // Scroll-driven camera push/zoom on the hero portrait and headline depth
+      gsap.to(portraitColRef.current, {
+        scale: 1.15,
+        y: -35,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1,
+        },
+      });
+
+      gsap.to([headlineLine1Ref.current, headlineLine2Ref.current], {
+        scale: 0.94,
+        opacity: 0.35,
+        y: -25,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1,
+        },
+      });
     }, containerRef);
 
     return () => ctx.revert();

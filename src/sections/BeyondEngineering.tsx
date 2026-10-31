@@ -30,18 +30,36 @@ export const BeyondEngineering: React.FC = () => {
     if (prefersReducedMotion || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
+      // Zoom-in entrance for the gallery cards
       gsap.fromTo(
         '.cricket-card',
-        { opacity: 0, y: 30 },
+        { opacity: 0, scale: 0.88, y: 40 },
         {
           opacity: 1,
+          scale: 1,
           y: 0,
-          duration: 0.8,
-          stagger: 0.15,
+          duration: 0.85,
+          stagger: 0.12,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: galleryRef.current,
             start: 'top 85%',
+          },
+        }
+      );
+
+      // Scroll-driven camera zoom scrub on inner match photos
+      gsap.fromTo(
+        '.cricket-card img',
+        { scale: 1.22 },
+        {
+          scale: 1.0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: galleryRef.current,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1.2,
           },
         }
       );

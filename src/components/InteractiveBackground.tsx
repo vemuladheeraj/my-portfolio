@@ -100,6 +100,19 @@ export const InteractiveBackground: React.FC = () => {
     };
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
+    // Scroll-driven camera warp/zoom physics
+    let scrollZoom = 0;
+    let targetScrollZoom = 0;
+    let lastScrollY = window.scrollY;
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      const deltaY = currentScrollY - lastScrollY;
+      targetScrollZoom = Math.max(-12, Math.min(12, deltaY * 0.15));
+      lastScrollY = currentScrollY;
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
     const render = () => {
       if (!isDocumentVisible) {
         animationFrameId = requestAnimationFrame(render);
@@ -115,13 +128,25 @@ export const InteractiveBackground: React.FC = () => {
         glowRef.current.style.transform = `translate3d(${currentGlowX - 250}px, ${currentGlowY - 250}px, 0)`;
       }
 
-      // Update and draw particles
+      // Update and draw particles with scroll zoom expansion
+      scrollZoom += (targetScrollZoom - scrollZoom) * 0.12;
+      targetScrollZoom *= 0.88;
+      const centerX = width / 2;
+      const centerY = height / 2;
+
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
 
-        // Motion physics
+        // Motion physics + camera scroll-zoom drift
         p.x += p.vx;
         p.y += p.vy;
+
+        if (Math.abs(scrollZoom) > 0.05) {
+          const dxCenter = p.x - centerX;
+          const dyCenter = p.y - centerY;
+          p.x += (dxCenter / (width * 0.5)) * scrollZoom * 0.85;
+          p.y += (dyCenter / (height * 0.5)) * scrollZoom * 0.85;
+        }
 
         // Pulse
         p.pulsePhase += p.pulseSpeed;
@@ -236,6 +261,7 @@ export const InteractiveBackground: React.FC = () => {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('mouseleave', handleMouseLeave);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
