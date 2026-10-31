@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Camera, ShieldCheck, Cpu, Sparkles, RefreshCw } from 'lucide-react';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 
 interface PortraitPlaceholderProps {
   className?: string;
@@ -14,6 +15,9 @@ export const PortraitPlaceholder: React.FC<PortraitPlaceholderProps> = ({
   // 'stance' = "That" (arms crossed executive studio stance)
   const [activeVariant, setActiveVariant] = useState<HeroVariant>('close');
   const [loadedImages, setLoadedImages] = useState<{ [key: string]: boolean }>({});
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const cardRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const handleImageLoad = (key: string) => {
     setLoadedImages((prev) => ({ ...prev, [key]: true }));
@@ -23,9 +27,30 @@ export const PortraitPlaceholder: React.FC<PortraitPlaceholderProps> = ({
     setActiveVariant((prev) => (prev === 'close' ? 'stance' : 'close'));
   };
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion || !cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ x: -y * 6, y: x * 6 });
+  };
+
+  const handleMouseLeave = () => {
+    setTilt({ x: 0, y: 0 });
+  };
+
   return (
     <div
-      className={`relative group overflow-hidden border border-border-subtle/80 bg-gradient-to-b from-[#1F232B] via-[#1A1D24] to-[#15171C] transition-all duration-500 hover:border-accent/40 shadow-2xl rounded-sm ${className}`}
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        transform: prefersReducedMotion
+          ? 'none'
+          : `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+        transition: 'transform 0.18s ease-out, border-color 0.3s ease',
+      }}
+      className={`relative group overflow-hidden border border-border-subtle/80 bg-gradient-to-b from-[#1F232B] via-[#1A1D24] to-[#15171C] hover:border-accent/50 shadow-2xl rounded-sm will-change-transform ${className}`}
     >
       {/* Corner crosshair accents */}
       <div className="absolute top-3 left-3 w-3 h-3 border-t border-l border-accent/70 z-30 pointer-events-none" />
@@ -38,6 +63,9 @@ export const PortraitPlaceholder: React.FC<PortraitPlaceholderProps> = ({
 
       {/* Radial soft lime spotlight behind portrait */}
       <div className="absolute -top-12 -right-12 w-64 h-64 bg-accent/10 rounded-full blur-3xl pointer-events-none z-10" />
+
+      {/* Foreground Cybernetic Laser Scan Line */}
+      <div className="absolute inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-accent to-transparent opacity-40 animate-cyber-scan pointer-events-none z-20" />
 
       {/* Top Camera Metadata Bar & Interactive "This or That" Switcher */}
       <div className="relative z-20 w-full flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-text-muted border-b border-border-subtle/60 px-4 py-2.5 bg-[#17191E]/95 backdrop-blur-sm">

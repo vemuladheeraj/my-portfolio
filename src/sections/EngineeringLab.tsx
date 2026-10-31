@@ -42,7 +42,7 @@ export const EngineeringLab: React.FC = () => {
           {LAB_PROJECTS.map((project) => (
             <div
               key={project.id}
-              className="border-t border-border-subtle/80 pt-6 flex flex-col justify-between group hover:border-accent/60 transition-colors"
+              className="lab-card border-t border-border-subtle/80 pt-6 flex flex-col justify-between group hover:border-accent/60 transition-colors"
             >
               <div>
                 {/* Header Meta */}

@@ -3,6 +3,9 @@ import { useActiveSection } from './hooks/useActiveSection';
 import { ScrollProgress } from './components/ScrollProgress';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { InteractiveBackground } from './components/InteractiveBackground';
+import { CustomCursor } from './components/CustomCursor';
+import { ForegroundHUD } from './components/ForegroundHUD';
 import { Hero } from './sections/Hero';
 import { About } from './sections/About';
 import { Expertise } from './sections/Expertise';
@@ -35,6 +38,12 @@ export function App() {
 
   return (
     <div className="bg-[#17191D] text-[#F4F4F5] min-h-screen flex flex-col selection:bg-[#A3E635] selection:text-[#17191D] overflow-x-hidden w-full relative">
+      {/* Dynamic Interactive Neural/Constellation Background Canvas */}
+      <InteractiveBackground />
+
+      {/* High-Precision Interactive Magnetic Electric-Lime Custom Cursor */}
+      <CustomCursor />
+
       {/* Pinned Top Reading Progress */}
       <ScrollProgress />
 
@@ -42,7 +51,7 @@ export function App() {
       <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
 
       {/* Main Content Sections */}
-      <main className="flex-1 w-full overflow-x-hidden">
+      <main className="flex-1 w-full overflow-x-hidden relative z-10">
         <Hero
           onExploreWork={() => handleNavigate('work')}
           onConnect={() => handleNavigate('contact')}
@@ -57,6 +66,9 @@ export function App() {
         <BeyondEngineering />
         <Contact />
       </main>
+
+      {/* Foreground Studio Telemetry HUD Dock */}
+      <ForegroundHUD activeSection={activeSection} />
 
       {/* Premium Studio Footer */}
       <Footer onNavigate={handleNavigate} />

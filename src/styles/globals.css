@@ -59,6 +59,11 @@ html.lenis, html.lenis body {
     linear-gradient(to bottom, rgba(56, 60, 67, 0.18) 1px, transparent 1px);
 }
 
+.bg-radial-grid {
+  background-image: radial-gradient(rgba(163, 230, 53, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
 /* Atmospheric Gradients */
 .hero-glow {
   background: 
@@ -82,6 +87,25 @@ html.lenis, html.lenis body {
 .editorial-lead {
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   text-wrap: balance;
+}
+
+/* Animated Cyber Scanning Laser */
+@keyframes cyberScan {
+  0% { transform: translateY(-100%); opacity: 0; }
+  25% { opacity: 0.6; }
+  50% { opacity: 0.8; }
+  75% { opacity: 0.6; }
+  100% { transform: translateY(1000%); opacity: 0; }
+}
+
+.animate-cyber-scan {
+  animation: cyberScan 8s linear infinite;
+}
+
+/* Interactive 3D perspective wrapper */
+.perspective-card {
+  perspective: 1000px;
+  transform-style: preserve-3d;
 }
 
 /* Reduced Motion Support */

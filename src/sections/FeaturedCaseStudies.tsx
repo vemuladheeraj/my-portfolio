@@ -39,7 +39,7 @@ export const FeaturedCaseStudies: React.FC = () => {
             return (
               <article
                 key={study.id}
-                className={`relative border-t border-border-subtle/80 pt-12 transition-all duration-300 ${
+                className={`case-study-card relative border-t border-border-subtle/80 pt-12 transition-all duration-300 ${
                   isFlagshipAI ? 'case-study-glow' : ''
                 }`}
               >
