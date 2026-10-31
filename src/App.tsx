@@ -11,6 +11,7 @@ import { FeaturedCaseStudies } from './sections/FeaturedCaseStudies';
 import { EngineeringLab } from './sections/EngineeringLab';
 import { Achievements } from './sections/Achievements';
 import { Journal } from './sections/Journal';
+import { BeyondEngineering } from './sections/BeyondEngineering';
 import { Contact } from './sections/Contact';
 
 const SECTIONS = [
@@ -37,7 +38,7 @@ export function App() {
       {/* Pinned Top Reading Progress */}
       <ScrollProgress />
 
-      {/* Primary Fixed Navigation */}
+      {/* Primary Fixed Navigation (Focused on Professional Content) */}
       <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
 
       {/* Main Content Sections */}
@@ -53,6 +54,7 @@ export function App() {
         <EngineeringLab />
         <Achievements />
         <Journal />
+        <BeyondEngineering />
         <Contact />
       </main>
 

@@ -44,6 +44,7 @@ test.describe('Dheeraj Vemula Portfolio QA Test Suite', () => {
       '#work',
       '#lab',
       '#journal',
+      '#beyond-engineering',
       '#contact',
     ];
 
@@ -80,6 +81,12 @@ test.describe('Dheeraj Vemula Portfolio QA Test Suite', () => {
     // Verify Achievements
     await expect(page.locator('text=Five Diamond Bravo Awards').first()).toBeVisible();
     await expect(page.locator('text=Productivity Award').first()).toBeVisible();
+
+    // Verify Beyond Engineering section content
+    await expect(page.locator('text=When I\'m not engineering, I\'m on the field.')).toBeVisible();
+    await expect(page.locator('text=Eleven Chargers').first()).toBeVisible();
+    await expect(page.locator('text=Wicketkeeping').first()).toBeVisible();
+    await expect(page.locator('text=Batting').first()).toBeVisible();
   });
 
   test('03: Desktop navigation and smooth scroll triggers', async ({ page }) => {
@@ -200,6 +207,18 @@ test.describe('Dheeraj Vemula Portfolio QA Test Suite', () => {
     // Page must still render cleanly
     await expect(page.locator('h1')).toContainText('ENGINEERING QUALITY.');
     await expect(page.locator('#work')).toBeVisible();
+  });
+
+  test('10: Beyond Engineering section displays cricket leadership and gallery', async ({ page }) => {
+    await page.goto('/');
+
+    const cricketSection = page.locator('#beyond-engineering');
+    await expect(cricketSection).toBeVisible();
+    await expect(cricketSection.locator('text=Eleven Chargers').first()).toBeVisible();
+    await expect(cricketSection.locator('text=Player & Team Captain').first()).toBeVisible();
+    await expect(cricketSection.locator('text=Wicketkeeping').first()).toBeVisible();
+    await expect(cricketSection.locator('text=Batting').first()).toBeVisible();
+    await expect(cricketSection.locator('text=Editorial Match Gallery').first()).toBeVisible();
   });
 
 });

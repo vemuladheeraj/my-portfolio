@@ -38,7 +38,8 @@
 7. **Engineering Lab — "Curiosity Builds Better Engineers"**: Dedicated personal R&D testbeds (Playwright with C# Exploration, AI-Assisted Test Scenario Generator, CDP Diagnostics Testbed, QA Velocity Scripts).
 8. **Demonstrated Impact**: Resume-backed recognitions (5x Diamond Bravo Awards at Optum, Accenture Productivity Award, 40–50% productivity acceleration).
 9. **Technical Journal**: 7 clearly marked draft article syllabi and architecture notes with filterable topics and full-screen modal reader.
-10. **Direct Communication**: Contact form with mailto generation, 1-click email copy, verified LinkedIn link, resume download, and public privacy policies.
+10. **Beyond Engineering — "When I'm not engineering, I'm on the field."**: Dedicated personal sports dimension highlighting competitive leather-ball cricket, **Eleven Chargers** team captaincy, wicketkeeping anticipation, batting composure, an editorial match gallery, and cognitive parallels between pitch dynamics and quality engineering.
+11. **Direct Communication**: Contact form with mailto generation, 1-click email copy, verified LinkedIn link, resume download, and public privacy policies.
 
 ---
 
@@ -69,14 +70,14 @@ my-portfolio/
 │   ├── animations/            # GSAP plugins & ticker configuration
 │   ├── assets/                # Icons & visual media
 │   ├── components/            # Reusable UI (Navbar, Footer, Modals, Diagrams)
-│   ├── data/                  # Structured data models (profile, expertise, timeline, etc.)
+│   ├── data/                  # Structured data models (profile, expertise, timeline, cricket, etc.)
 │   ├── hooks/                 # Custom React hooks (useSmoothScroll, useActiveSection)
-│   ├── sections/              # Page sections (Hero, About, Expertise, Work, etc.)
+│   ├── sections/              # Page sections (Hero, About, Expertise, Work, Cricket, etc.)
 │   ├── styles/                # globals.css with design tokens & Lenis styles
 │   ├── App.tsx                # Master composition root
 │   └── main.tsx               # React DOM entry point
 └── tests/
-    └── portfolio.spec.ts      # Full browser test suite (9 automated tests)
+    └── portfolio.spec.ts      # Full browser test suite (10 automated tests)
 ```
 
 ---
@@ -117,9 +118,9 @@ Or:
 npm run test
 ```
 
-### Verified Test Suite:
+### Verified Test Suite (10 Passed):
 - **Test 01**: Homepage loads with HTTP 200, valid title, SEO description, and zero console errors.
-- **Test 02**: Every major section (`#hero`, `#about`, `#expertise`, `#experience`, `#work`, `#lab`, `#journal`, `#contact`) is present, visible, and accessible.
+- **Test 02**: Every major section (`#hero`, `#about`, `#expertise`, `#experience`, `#work`, `#lab`, `#journal`, `#beyond-engineering`, `#contact`) is present, visible, and accessible.
 - **Test 03**: Desktop navigation anchors smoothly scroll to sections.
 - **Test 04**: Mobile hamburger drawer opens, lists all routes, and navigates correctly.
 - **Test 05**: Primary CTA scrolls to work and Resume download link serves valid PDF content.
@@ -127,19 +128,20 @@ npm run test
 - **Test 07**: Zero horizontal overflow on Desktop (1440px), Tablet (768px), and Mobile (375px).
 - **Test 08**: Editorial portrait component contains clear placeholder label and verified profile metadata.
 - **Test 09**: System respects `prefers-reduced-motion: reduce` without exceptions.
+- **Test 10**: Beyond Engineering section displays cricket leadership (Eleven Chargers), roles (Wicketkeeping, Batting), and match photo frames.
 
 ---
 
 ## ✦ How to Customize
 
-1. **Owner Portrait**:
-   Place the real studio photograph in `src/assets/portrait.jpg` (or `public/portrait.jpg`) and replace the `<PortraitPlaceholder />` inside `src/sections/Hero.tsx` with an `<img>` tag or updated wrapper.
-2. **GitHub Profile**:
-   Update `contact.githubPlaceholder` inside `src/data/profile.ts` with your confirmed GitHub profile URL.
-3. **Resume File**:
-   Replace `public/Dheeraj_Vemula_QA_Automation_Architect_Resume.pdf` with your updated PDF resume document.
-4. **Education Institution**:
-   When verified, update `education.note` inside `src/data/profile.ts` with the institution name and graduation year.
+1. **Cricket Match Photographs**:
+   To populate the match photo gallery, place your images in `src/assets/cricket/` and update the gallery entries in `src/data/cricket.ts`.
+2. **Owner Portrait**:
+   Place your studio photograph in `src/assets/portrait.jpg` and replace `<PortraitPlaceholder />` inside `src/sections/Hero.tsx`.
+3. **GitHub Profile**:
+   Update `contact.githubPlaceholder` inside `src/data/profile.ts` with your confirmed profile URL.
+4. **Resume File**:
+   Replace `public/Dheeraj_Vemula_QA_Automation_Architect_Resume.pdf` with your updated resume document.
 
 ---
 

@@ -55,6 +55,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 { label: 'Featured Work & Case Studies', id: 'work' },
                 { label: 'Engineering Lab & R&D', id: 'lab' },
                 { label: 'Technical Journal Ideas', id: 'journal' },
+                { label: 'Beyond Engineering & Sport', id: 'beyond-engineering' },
                 { label: 'Get in Touch', id: 'contact' },
               ].map((link) => (
                 <li key={link.id}>
