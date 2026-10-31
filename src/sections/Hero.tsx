@@ -18,7 +18,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onConnect }) => {
   const headlineLine2Ref = useRef<HTMLSpanElement>(null);
   const paragraphRef = useRef<HTMLParagraphElement>(null);
   const ctaGroupRef = useRef<HTMLDivElement>(null);
-  const metaGroupRef = useRef<HTMLDivElement>(null);
+  const metricsBarRef = useRef<HTMLDivElement>(null);
   const portraitColRef = useRef<HTMLDivElement>(null);
 
   const prefersReducedMotion = useReducedMotion();
@@ -27,7 +27,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onConnect }) => {
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
 
       tl.fromTo(
         eyebrowRef.current,
@@ -42,15 +42,15 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onConnect }) => {
         )
         .fromTo(
           headlineLine1Ref.current,
-          { opacity: 0, y: 30 },
-          { opacity: 1, y: 0, duration: 0.8 },
+          { opacity: 0, y: 40, skewY: 2 },
+          { opacity: 1, y: 0, skewY: 0, duration: 0.9 },
           '-=0.4'
         )
         .fromTo(
           headlineLine2Ref.current,
-          { opacity: 0, y: 30 },
-          { opacity: 1, y: 0, duration: 0.8 },
-          '-=0.6'
+          { opacity: 0, y: 40, skewY: 2 },
+          { opacity: 1, y: 0, skewY: 0, duration: 0.9 },
+          '-=0.7'
         )
         .fromTo(
           paragraphRef.current,
@@ -65,16 +65,16 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onConnect }) => {
           '-=0.4'
         )
         .fromTo(
-          metaGroupRef.current,
-          { opacity: 0, y: 20 },
+          metricsBarRef.current,
+          { opacity: 0, y: 15 },
           { opacity: 1, y: 0, duration: 0.6 },
-          '-=0.4'
+          '-=0.3'
         )
         .fromTo(
           portraitColRef.current,
-          { opacity: 0, scale: 0.98 },
-          { opacity: 1, scale: 1, duration: 0.9 },
-          '-=0.7'
+          { opacity: 0, scale: 0.97 },
+          { opacity: 1, scale: 1, duration: 1 },
+          '-=0.8'
         );
     }, containerRef);
 
@@ -85,43 +85,46 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onConnect }) => {
     <section
       id="hero"
       ref={containerRef}
-      className="relative min-h-[92vh] flex items-center pt-28 pb-16 overflow-hidden hero-glow"
+      className="relative min-h-[96vh] flex items-center pt-36 pb-24 overflow-hidden hero-glow"
     >
       {/* Subtle Studio Grid Overlay */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-25 pointer-events-none" />
+      <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none" />
 
-      {/* Decorative Technical Coordinates */}
-      <div className="hidden xl:flex absolute top-32 right-12 flex-col items-end gap-1 font-mono text-[10px] text-text-muted select-none pointer-events-none">
-        <span>LOC: 17.3850° N, 78.4867° E (HYD)</span>
-        <span>SPEC: ARCHITECTURE · SDET · AI_QE</span>
-        <span className="text-accent/60">STATUS: VERIFIED PRODUCTION GRADE</span>
+      {/* Atmospheric glow orb */}
+      <div className="absolute top-1/4 left-1/3 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
+
+      {/* Decorative Technical Coordinates (Desktop) */}
+      <div className="hidden 2xl:flex absolute top-36 right-16 flex-col items-end gap-1 font-mono text-[10px] text-text-muted select-none pointer-events-none">
+        <span className="text-accent/80 font-semibold">COORDINATES: 17.3850° N, 78.4867° E</span>
+        <span>PORTFOLIO SPEC: ENTERPRISE AUTOMATION & AI QE</span>
+        <span className="text-text-muted">SYSTEM STATUS: ALL CYCLES VERIFIED</span>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
           {/* Left Column: Editorial Headline & Identity */}
-          <div className="lg:col-span-7 xl:col-span-8 space-y-6">
+          <div className="lg:col-span-7 xl:col-span-8 space-y-8">
             
             {/* Small Eyebrow */}
             <div ref={eyebrowRef} className="flex items-center gap-2.5">
               <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-              <p className="font-mono text-xs uppercase tracking-widest text-accent font-semibold">
+              <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent font-semibold">
                 {PROFILE_DATA.eyebrow}
               </p>
             </div>
 
-            {/* Name */}
-            <div className="space-y-1">
+            {/* Name & Headline */}
+            <div className="space-y-3">
               <h2
                 ref={nameRef}
-                className="text-sm sm:text-base font-mono uppercase tracking-[0.2em] text-text-secondary"
+                className="text-sm sm:text-base md:text-lg font-mono uppercase tracking-[0.25em] text-text-secondary font-medium"
               >
                 {PROFILE_DATA.name}
               </h2>
 
               {/* Large Animated Headline */}
-              <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-extrabold tracking-tight text-text-primary leading-[1.05]">
+              <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight text-text-primary leading-[0.98]">
                 <span ref={headlineLine1Ref} className="block">
                   ENGINEERING QUALITY.
                 </span>
@@ -137,7 +140,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onConnect }) => {
             {/* Supporting Paragraph */}
             <p
               ref={paragraphRef}
-              className="text-base sm:text-lg text-text-secondary max-w-2xl leading-relaxed font-normal"
+              className="text-lg sm:text-xl text-text-secondary max-w-2xl leading-relaxed font-normal"
             >
               {PROFILE_DATA.supportingParagraph}
             </p>
@@ -149,7 +152,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onConnect }) => {
             >
               <button
                 onClick={onExploreWork}
-                className="px-6 py-3.5 rounded-sm bg-accent hover:bg-accent-hover text-[#17191D] font-mono text-xs uppercase tracking-wider font-bold transition-all shadow-md hover:shadow-[0_0_18px_rgba(163,230,53,0.35)] flex items-center gap-2 group"
+                className="px-7 py-4 rounded-sm bg-accent hover:bg-accent-hover text-[#17191D] font-mono text-xs uppercase tracking-wider font-bold transition-all shadow-md hover:shadow-[0_0_20px_rgba(163,230,53,0.35)] flex items-center gap-2 group"
               >
                 <span>EXPLORE MY WORK</span>
                 <ArrowDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
@@ -158,7 +161,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onConnect }) => {
               <a
                 href={PROFILE_DATA.contact.resumeUrl}
                 download="Dheeraj_Vemula_QA_Automation_Architect_Resume.pdf"
-                className="px-6 py-3.5 rounded-sm bg-[#202329] hover:bg-[#252A32] border border-border-subtle hover:border-accent text-text-primary hover:text-accent font-mono text-xs uppercase tracking-wider font-semibold transition-all flex items-center gap-2"
+                className="px-6 py-4 rounded-sm bg-[#1E222A] hover:bg-[#252A34] border border-border-subtle hover:border-accent text-text-primary hover:text-accent font-mono text-xs uppercase tracking-wider font-semibold transition-all flex items-center gap-2"
               >
                 <FileDown className="w-4 h-4 text-accent" />
                 <span>DOWNLOAD RESUME</span>
@@ -166,43 +169,31 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onConnect }) => {
 
               <button
                 onClick={onConnect}
-                className="px-4 py-3.5 text-xs font-mono text-text-secondary hover:text-accent flex items-center gap-1 transition-colors"
+                className="px-4 py-4 text-xs font-mono text-text-secondary hover:text-accent flex items-center gap-1.5 transition-colors group"
               >
                 <span>GET IN TOUCH</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </button>
             </div>
 
-            {/* Experience & Credential Indicators */}
+            {/* Streamlined Executive Ticker Bar */}
             <div
-              ref={metaGroupRef}
-              className="pt-6 border-t border-border-subtle grid grid-cols-2 sm:grid-cols-3 gap-4"
+              ref={metricsBarRef}
+              className="pt-8 border-t border-border-subtle/80 flex flex-wrap items-center gap-6 sm:gap-10 text-xs font-mono text-text-secondary"
             >
-              <div className="bg-[#1C1F25] border border-border-subtle/80 p-3 rounded-sm">
-                <span className="block text-[10px] font-mono text-text-muted uppercase">
-                  Specialization
-                </span>
-                <span className="text-xs font-mono font-semibold text-text-primary mt-0.5 block">
-                  {PROFILE_DATA.title}
-                </span>
+              <div className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                <span className="text-text-primary font-semibold">{PROFILE_DATA.title}</span>
               </div>
-
-              <div className="bg-[#1C1F25] border border-border-subtle/80 p-3 rounded-sm">
-                <span className="block text-[10px] font-mono text-text-muted uppercase">
-                  Industry Tenure
-                </span>
-                <span className="text-xs font-mono font-semibold text-accent mt-0.5 block">
-                  {PROFILE_DATA.experienceBadge}
-                </span>
+              <div className="text-border-strong hidden sm:block">•</div>
+              <div>
+                <span className="text-text-muted">TENURE: </span>
+                <span className="text-accent font-semibold">{PROFILE_DATA.experienceBadge}</span>
               </div>
-
-              <div className="col-span-2 sm:col-span-1 bg-[#1C1F25] border border-border-subtle/80 p-3 rounded-sm">
-                <span className="block text-[10px] font-mono text-text-muted uppercase">
-                  Location
-                </span>
-                <span className="text-xs font-mono font-semibold text-text-primary mt-0.5 block">
-                  {PROFILE_DATA.location}
-                </span>
+              <div className="text-border-strong hidden sm:block">•</div>
+              <div>
+                <span className="text-text-muted">LOCATION: </span>
+                <span className="text-text-primary font-semibold">{PROFILE_DATA.location}</span>
               </div>
             </div>
 
