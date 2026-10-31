@@ -1,7 +1,20 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { CRICKET_DATA } from '../data/cricket';
+import type { CricketGalleryItem } from '../data/cricket';
 import { StatusBadge } from '../components/StatusBadge';
-import { Sparkles, Camera, Users, Zap, Eye, Compass, Trophy } from 'lucide-react';
+import {
+  Sparkles,
+  Camera,
+  Users,
+  Zap,
+  Eye,
+  Compass,
+  Trophy,
+  Maximize2,
+  X,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-react';
 import { gsap } from '../animations/gsapInit';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
@@ -9,6 +22,9 @@ export const BeyondEngineering: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
+
+  // State for interactive photo lightbox inspection
+  const [selectedPhoto, setSelectedPhoto] = useState<CricketGalleryItem | null>(null);
 
   useEffect(() => {
     if (prefersReducedMotion || !sectionRef.current) return;
@@ -34,54 +50,53 @@ export const BeyondEngineering: React.FC = () => {
     return () => ctx.revert();
   }, [prefersReducedMotion]);
 
-  const renderCricketArt = (category: string) => {
-    switch (category) {
-      case 'Wicketkeeping':
-        return (
-          <svg className="w-20 h-20 text-accent/80" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <line x1="38" y1="20" x2="38" y2="85" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
-            <line x1="50" y1="20" x2="50" y2="85" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
-            <line x1="62" y1="20" x2="62" y2="85" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
-            <line x1="34" y1="18" x2="66" y2="18" stroke="#F4F4F5" strokeWidth="3" strokeLinecap="round" />
-            <path d="M22 65C22 50 30 45 42 45C42 55 35 70 22 75Z" fill="currentColor" fillOpacity="0.15" stroke="currentColor" strokeWidth="2" />
-            <path d="M78 65C78 50 70 45 58 45C58 55 65 70 78 75Z" fill="currentColor" fillOpacity="0.15" stroke="currentColor" strokeWidth="2" />
-          </svg>
-        );
-      case 'Batting':
-        return (
-          <svg className="w-20 h-20 text-accent/80" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M60 15L68 23L45 75C43 78 38 78 35 75L28 68C25 65 25 60 28 58L60 15Z" stroke="currentColor" strokeWidth="2.5" fill="currentColor" fillOpacity="0.12" />
-            <line x1="64" y1="19" x2="80" y2="7" stroke="#F4F4F5" strokeWidth="4" strokeLinecap="round" />
-            <line x1="68" y1="16" x2="72" y2="12" stroke="currentColor" strokeWidth="2" />
-            <line x1="72" y1="13" x2="76" y2="9" stroke="currentColor" strokeWidth="2" />
-            <circle cx="28" cy="30" r="9" stroke="#F4F4F5" strokeWidth="2" fill="#202329" />
-            <path d="M22 28C24 33 32 33 34 28" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 2" />
-          </svg>
-        );
-      case 'Team Leadership':
-        return (
-          <svg className="w-20 h-20 text-accent/80" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="25" y="15" width="50" height="70" rx="3" stroke="#383C43" strokeWidth="2" fill="currentColor" fillOpacity="0.05" />
-            <line x1="25" y1="30" x2="75" y2="30" stroke="currentColor" strokeWidth="2" />
-            <line x1="25" y1="70" x2="75" y2="70" stroke="currentColor" strokeWidth="2" />
-            <circle cx="50" cy="50" r="4" fill="currentColor" />
-            <circle cx="35" cy="24" r="3" fill="#F4F4F5" />
-            <circle cx="65" cy="76" r="3" fill="#F4F4F5" />
-            <circle cx="20" cy="50" r="3" fill="currentColor" />
-            <circle cx="80" cy="50" r="3" fill="currentColor" />
-          </svg>
-        );
-      case 'Match Day':
-      default:
-        return (
-          <svg className="w-20 h-20 text-accent/80" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="50" cy="50" r="34" stroke="currentColor" strokeWidth="3" fill="currentColor" fillOpacity="0.1" />
-            <path d="M50 16C50 16 34 32 34 50C34 68 50 84 50 84" stroke="#F4F4F5" strokeWidth="2.5" strokeDasharray="3 3" />
-            <path d="M50 16C50 16 66 32 66 50C66 68 50 84 50 84" stroke="#F4F4F5" strokeWidth="2.5" strokeDasharray="3 3" />
-            <line x1="50" y1="16" x2="50" y2="84" stroke="currentColor" strokeWidth="2.5" />
-          </svg>
-        );
+  // Lightbox keyboard navigation
+  const handleKeyDown = useCallback(
+    (e: KeyboardEvent) => {
+      if (!selectedPhoto) return;
+
+      if (e.key === 'Escape') {
+        setSelectedPhoto(null);
+      } else if (e.key === 'ArrowRight') {
+        const currentIndex = CRICKET_DATA.gallery.findIndex((p) => p.id === selectedPhoto.id);
+        const nextIndex = (currentIndex + 1) % CRICKET_DATA.gallery.length;
+        setSelectedPhoto(CRICKET_DATA.gallery[nextIndex]);
+      } else if (e.key === 'ArrowLeft') {
+        const currentIndex = CRICKET_DATA.gallery.findIndex((p) => p.id === selectedPhoto.id);
+        const prevIndex = (currentIndex - 1 + CRICKET_DATA.gallery.length) % CRICKET_DATA.gallery.length;
+        setSelectedPhoto(CRICKET_DATA.gallery[prevIndex]);
+      }
+    },
+    [selectedPhoto]
+  );
+
+  useEffect(() => {
+    if (selectedPhoto) {
+      window.addEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
     }
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = 'unset';
+    };
+  }, [selectedPhoto, handleKeyDown]);
+
+  const handleNextPhoto = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!selectedPhoto) return;
+    const currentIndex = CRICKET_DATA.gallery.findIndex((p) => p.id === selectedPhoto.id);
+    const nextIndex = (currentIndex + 1) % CRICKET_DATA.gallery.length;
+    setSelectedPhoto(CRICKET_DATA.gallery[nextIndex]);
+  };
+
+  const handlePrevPhoto = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!selectedPhoto) return;
+    const currentIndex = CRICKET_DATA.gallery.findIndex((p) => p.id === selectedPhoto.id);
+    const prevIndex = (currentIndex - 1 + CRICKET_DATA.gallery.length) % CRICKET_DATA.gallery.length;
+    setSelectedPhoto(CRICKET_DATA.gallery[prevIndex]);
   };
 
   return (
@@ -205,7 +220,7 @@ export const BeyondEngineering: React.FC = () => {
           ))}
         </div>
 
-        {/* Editorial Photo Gallery with Placeholder Upload Frames */}
+        {/* Editorial Photo Gallery with Real Blended Match Photographs */}
         <div className="mb-20">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8 pb-4 border-b border-border-subtle/60">
             <div>
@@ -214,11 +229,12 @@ export const BeyondEngineering: React.FC = () => {
                 <span>Editorial Match Gallery & Field Journal</span>
               </h3>
               <p className="text-xs text-text-muted font-mono mt-1">
-                Curated frames reserved for match-day photography and Eleven Chargers fixtures.
+                Authentic match photography featuring Dheeraj Vemula and Eleven Chargers fixtures.
               </p>
             </div>
-            <span className="text-[11px] font-mono text-text-muted bg-[#202329] px-2.5 py-1 rounded border border-border-subtle self-start sm:self-auto">
-              Ready for Photo Assets
+            <span className="text-[11px] font-mono text-accent bg-[#1F242C] px-3 py-1 rounded border border-border-subtle flex items-center gap-1.5 self-start sm:self-auto">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+              Verified Match Photography
             </span>
           </div>
 
@@ -229,44 +245,67 @@ export const BeyondEngineering: React.FC = () => {
             {CRICKET_DATA.gallery.map((photo) => (
               <div
                 key={photo.id}
-                className="cricket-card bg-[#1C2027] border border-border-subtle/80 rounded-sm p-5 relative group hover:border-accent/50 transition-all duration-300 flex flex-col justify-between overflow-hidden min-h-[320px]"
+                onClick={() => setSelectedPhoto(photo)}
+                className="cricket-card group relative bg-[#181B21] border border-border-subtle/80 hover:border-accent/60 rounded-sm overflow-hidden cursor-pointer transition-all duration-500 flex flex-col min-h-[420px] shadow-lg hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
               >
-                {/* Technical Corner Brackets */}
-                <div className="absolute top-2 left-2 w-2 h-2 border-t border-l border-accent/60 pointer-events-none" />
-                <div className="absolute top-2 right-2 w-2 h-2 border-t border-r border-accent/60 pointer-events-none" />
-                <div className="absolute bottom-2 left-2 w-2 h-2 border-b border-l border-accent/60 pointer-events-none" />
-                <div className="absolute bottom-2 right-2 w-2 h-2 border-b border-r border-accent/60 pointer-events-none" />
+                {/* Technical Corner Crosshairs */}
+                <div className="absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t border-l border-accent/70 z-20 pointer-events-none" />
+                <div className="absolute top-2.5 right-2.5 w-2.5 h-2.5 border-t border-r border-accent/70 z-20 pointer-events-none" />
+                <div className="absolute bottom-2.5 left-2.5 w-2.5 h-2.5 border-b border-l border-accent/70 z-20 pointer-events-none" />
+                <div className="absolute bottom-2.5 right-2.5 w-2.5 h-2.5 border-b border-r border-accent/70 z-20 pointer-events-none" />
 
-                {/* Top Category Badge */}
-                <div className="flex items-center justify-between mb-3 z-10">
-                  <span className="text-[10px] font-mono text-accent uppercase font-semibold">
+                {/* Top Overlay Bar */}
+                <div className="absolute top-0 inset-x-0 pt-3.5 px-4 pb-8 bg-gradient-to-b from-[#16181D]/90 via-[#16181D]/40 to-transparent z-10 flex items-center justify-between">
+                  <span className="text-[10px] font-mono font-bold text-accent uppercase tracking-wider bg-[#16181D]/80 backdrop-blur-sm px-2 py-0.5 rounded border border-border-subtle/40">
                     {photo.category}
                   </span>
-                  <span className="text-[10px] font-mono text-text-muted">
+                  <span className="text-[10px] font-mono text-text-muted bg-[#16181D]/80 backdrop-blur-sm px-2 py-0.5 rounded border border-border-subtle/40">
                     FRAME #{photo.id.replace('photo-', '')}
                   </span>
                 </div>
 
-                {/* Central Editorial Schematic Illustration */}
-                <div className="flex-1 flex flex-col items-center justify-center p-4 text-center my-3 select-none bg-[#16181F]/70 rounded-xs border border-border-subtle/40 group-hover:border-accent/30 transition-colors">
-                  {renderCricketArt(photo.category)}
+                {/* Image Canvas with Filmic Tone Grading & Edge Blends */}
+                <div className="relative w-full flex-1 overflow-hidden bg-[#14161B]">
+                  <img
+                    src={photo.imageSrc}
+                    alt={photo.imageAlt}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-center filter contrast-[1.06] brightness-[0.88] saturate-[0.88] group-hover:brightness-100 group-hover:saturate-100 group-hover:scale-105 transition-all duration-700 ease-out"
+                  />
 
-                  {/* Clearly visible placeholder notice */}
-                  <div className="mt-3 px-2 py-1 bg-[#17191D]/90 border border-accent/30 rounded-xs">
-                    <p className="text-[10px] font-mono text-text-primary font-medium">
-                      {photo.technicalNote}
-                    </p>
+                  {/* Top-down edge blend */}
+                  <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#16181D]/70 to-transparent pointer-events-none" />
+
+                  {/* Deep bottom fade blend: smoothly fades into the dark card bottom */}
+                  <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#16181D] via-[#16181D]/85 via-50% to-transparent pointer-events-none" />
+
+                  {/* Soft Perimeter Vignette */}
+                  <div className="absolute inset-0 shadow-[inset_0_0_35px_rgba(22,24,29,0.75)] pointer-events-none" />
+
+                  {/* Hover Inspect Icon Prompt */}
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                    <span className="bg-[#121418]/90 text-accent font-mono text-xs uppercase px-3 py-1.5 rounded-sm border border-accent/40 shadow-xl backdrop-blur-sm flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                      <Maximize2 className="w-3.5 h-3.5" />
+                      <span>Inspect Frame</span>
+                    </span>
                   </div>
                 </div>
 
-                {/* Caption & Metadata Footer */}
-                <div className="pt-3 border-t border-border-subtle/60 space-y-1 z-10">
-                  <h5 className="text-xs font-bold text-text-primary tracking-tight">
-                    {photo.title}
-                  </h5>
-                  <p className="text-[11px] text-text-secondary leading-snug line-clamp-2">
-                    {photo.caption}
-                  </p>
+                {/* Bottom Content & Shutter Metadata Overlay */}
+                <div className="relative z-10 px-4 pb-4 pt-1 bg-[#16181D] border-t border-border-subtle/40 space-y-2">
+                  <div className="flex items-center justify-between text-[10px] font-mono text-accent/90">
+                    <span className="truncate max-w-[170px]">{photo.shutterMetadata}</span>
+                    <span className="text-text-muted text-[9px]">ELEVEN CHARGERS</span>
+                  </div>
+
+                  <div>
+                    <h5 className="text-xs font-bold text-text-primary tracking-tight group-hover:text-accent transition-colors">
+                      {photo.title}
+                    </h5>
+                    <p className="text-[11px] text-text-secondary leading-snug line-clamp-2 mt-1">
+                      {photo.caption}
+                    </p>
+                  </div>
                 </div>
               </div>
             ))}
@@ -304,6 +343,100 @@ export const BeyondEngineering: React.FC = () => {
         </div>
 
       </div>
+
+      {/* Lightbox Modal for Full Resolution Photo Inspection */}
+      {selectedPhoto && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedPhoto.title}
+          onClick={() => setSelectedPhoto(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-10 bg-black/85 backdrop-blur-md animate-fade-in"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-4xl bg-[#17191E] border border-border-subtle/80 rounded-sm shadow-2xl overflow-hidden flex flex-col md:flex-row max-h-[90vh]"
+          >
+            {/* Modal Close Button */}
+            <button
+              onClick={() => setSelectedPhoto(null)}
+              aria-label="Close dialog"
+              className="absolute top-4 right-4 z-30 p-2 rounded-sm bg-[#121417]/80 hover:bg-[#1E222A] text-text-secondary hover:text-text-primary border border-border-subtle transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {/* Left/Main: Full Image Display with Subtle Edge Vignette */}
+            <div className="relative md:w-3/5 bg-black flex items-center justify-center overflow-hidden min-h-[300px] md:min-h-[500px]">
+              <img
+                src={selectedPhoto.imageSrc}
+                alt={selectedPhoto.imageAlt}
+                className="w-full h-full object-contain max-h-[70vh] filter contrast-[1.04]"
+              />
+
+              {/* Navigation Arrows */}
+              <button
+                onClick={handlePrevPhoto}
+                aria-label="Previous photograph"
+                className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-[#121418]/70 hover:bg-accent hover:text-[#17191D] text-text-primary border border-border-subtle transition-all"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                onClick={handleNextPhoto}
+                aria-label="Next photograph"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-[#121418]/70 hover:bg-accent hover:text-[#17191D] text-text-primary border border-border-subtle transition-all"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Right: Editorial Metadata & Tactical Commentary */}
+            <div className="md:w-2/5 p-6 sm:p-8 flex flex-col justify-between border-t md:border-t-0 md:border-l border-border-subtle/80 bg-[#17191E] overflow-y-auto">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-mono text-accent uppercase font-semibold">
+                    {selectedPhoto.category}
+                  </span>
+                  <span className="text-xs font-mono text-text-muted">
+                    FRAME #{selectedPhoto.id.replace('photo-', '')}
+                  </span>
+                </div>
+
+                <h3 className="text-xl sm:text-2xl font-bold text-text-primary tracking-tight">
+                  {selectedPhoto.title}
+                </h3>
+
+                <p className="text-sm text-text-secondary leading-relaxed">
+                  {selectedPhoto.caption}
+                </p>
+
+                <div className="pt-4 border-t border-border-subtle/60 space-y-3">
+                  <div className="text-xs font-mono text-text-muted">
+                    <span className="block text-[10px] uppercase tracking-wider text-text-muted mb-0.5">CAMERA METADATA</span>
+                    <span className="text-text-primary font-medium">{selectedPhoto.shutterMetadata}</span>
+                  </div>
+
+                  <div className="text-xs font-mono text-text-muted">
+                    <span className="block text-[10px] uppercase tracking-wider text-text-muted mb-0.5">TEAM</span>
+                    <span className="text-accent font-semibold">Eleven Chargers · Leather-Ball Cricket</span>
+                  </div>
+
+                  <div className="text-xs font-mono text-text-muted">
+                    <span className="block text-[10px] uppercase tracking-wider text-text-muted mb-0.5">ATHLETIC DISCIPLINE</span>
+                    <span className="text-text-secondary">Wicketkeeping, batting composure & tactical field captaincy.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-6 border-t border-border-subtle/60 mt-6 flex items-center justify-between text-[11px] font-mono text-text-muted">
+                <span>PRESS ESC TO CLOSE</span>
+                <span className="text-accent font-medium">← → KEYS TO BROWSE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

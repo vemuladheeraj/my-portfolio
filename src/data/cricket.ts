@@ -4,9 +4,10 @@ export interface CricketGalleryItem {
   category: "Batting" | "Wicketkeeping" | "Team Leadership" | "Match Day";
   caption: string;
   aspect: "portrait" | "landscape" | "square";
+  imageSrc: string;
+  shutterMetadata: string;
   isPlaceholder: boolean;
   imageAlt: string;
-  technicalNote?: string;
 }
 
 export interface BeyondEngineeringData {
@@ -94,43 +95,47 @@ export const CRICKET_DATA: BeyondEngineeringData = {
   gallery: [
     {
       id: "photo-01",
-      title: "Match Preparation & Glove Work",
+      title: "Behind the Stumps Under Floodlights",
       category: "Wicketkeeping",
-      caption: "Crouching low behind the stumps, tracking ball trajectory through the air.",
+      caption: "Vigilance behind the timber for 40+ overs. Tracking seam deviation and reading batsman stance under the night lights.",
       aspect: "portrait",
-      isPlaceholder: true,
-      imageAlt: "Editorial photo frame reserved for match-day wicketkeeping photograph",
-      technicalNote: "Replace with match photograph: Wicketkeeping in action",
+      imageSrc: "/images/cricket/wicketkeeping-action.jpg",
+      shutterMetadata: "FLOODLIGHT MATCH · 1/1000s · ISO 800",
+      isPlaceholder: false,
+      imageAlt: "Dheeraj Vemula wicketkeeping behind stumps under floodlights with jersey Dheeraj 13",
     },
     {
       id: "photo-02",
-      title: "Innings Construction & Drive",
+      title: "Walking Off After the Innings",
       category: "Batting",
-      caption: "Measured shot execution against new-ball seam bowling.",
-      aspect: "landscape",
-      isPlaceholder: true,
-      imageAlt: "Editorial photo frame reserved for match-day batting action photograph",
-      technicalNote: "Replace with match photograph: Batting stance or drive",
+      caption: "Innings construction with the SG blade. Weathering tough opening spells and building partnerships under scoreboard pressure.",
+      aspect: "portrait",
+      imageSrc: "/images/cricket/batting-walkoff.jpg",
+      shutterMetadata: "AFTERNOON FIXTURE · 1/2000s · ISO 100",
+      isPlaceholder: false,
+      imageAlt: "Dheeraj Vemula walking off the cricket pitch in batting pads, helmet and bat",
     },
     {
       id: "photo-03",
-      title: "Eleven Chargers Squad Huddle",
+      title: "Eleven Chargers Squad Lineup",
       category: "Team Leadership",
-      caption: "Pre-match tactical huddle and bowling rotation planning with Eleven Chargers.",
+      caption: "Eleven Chargers tournament squad assembled around the trophy. Unity, tactical discipline, and collective ownership on the turf.",
       aspect: "landscape",
-      isPlaceholder: true,
-      imageAlt: "Editorial photo frame reserved for Eleven Chargers team huddle photograph",
-      technicalNote: "Replace with Eleven Chargers squad or captaincy photo",
+      imageSrc: "/images/cricket/eleven-chargers-team.jpg",
+      shutterMetadata: "SQUAD LINEUP · 1/1600s · f/2.8",
+      isPlaceholder: false,
+      imageAlt: "Eleven Chargers cricket team posing with the championship trophy",
     },
     {
       id: "photo-04",
-      title: "Leather-Ball Match Day",
+      title: "Championship Trophy Celebration",
       category: "Match Day",
-      caption: "Weekend league fixtures with the red and white leather ball.",
+      caption: "Leading Eleven Chargers to tournament glory. The culmination of resilient teamwork, fielding intensity, and match temperament.",
       aspect: "portrait",
-      isPlaceholder: true,
-      imageAlt: "Editorial photo frame reserved for leather ball match equipment photograph",
-      technicalNote: "Replace with match equipment or pitch celebration photo",
+      imageSrc: "/images/cricket/trophy-captain.jpg",
+      shutterMetadata: "CHAMPIONSHIP · 1/2500s · NATURAL LIGHT",
+      isPlaceholder: false,
+      imageAlt: "Dheeraj Vemula smiling with the golden cricket championship trophy in Eleven Chargers jersey",
     },
   ],
   personalQuote:
