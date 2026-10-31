@@ -57,7 +57,7 @@ test.describe('Dheeraj Vemula Portfolio QA Test Suite', () => {
     // Verify About section content
     await expect(page.locator('text=Beyond Automation. Engineering Quality.')).toBeVisible();
     await expect(page.locator('text=12 Years').first()).toBeVisible();
-    await expect(page.locator('text=MCA (Master of Computer Applications)')).toBeVisible();
+    await expect(page.locator('text=Bachelor of Science (BSc)')).toBeVisible();
 
     // Verify Expertise Domains
     await expect(page.locator('text=Automation Architecture').first()).toBeVisible();

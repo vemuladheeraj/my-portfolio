@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { EXPERIENCES } from '../data/experience';
 import { StatusBadge } from '../components/StatusBadge';
-import { Calendar, MapPin, ChevronDown, ChevronUp, Check, Award } from 'lucide-react';
+import { Calendar, MapPin, ChevronDown, ChevronUp, Check, Award, Sparkles } from 'lucide-react';
 
 export const Experience: React.FC = () => {
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({
@@ -89,6 +89,11 @@ export const Experience: React.FC = () => {
                     <p className="text-base sm:text-lg font-mono text-text-secondary font-medium">
                       {exp.designation}
                     </p>
+                    {exp.payrollNote && (
+                      <p className="text-xs font-mono text-text-muted italic">
+                        {exp.payrollNote}
+                      </p>
+                    )}
                   </div>
 
                   <div className="flex items-center gap-6 text-xs font-mono text-text-muted">
@@ -184,6 +189,29 @@ export const Experience: React.FC = () => {
                         </div>
                       ))}
                     </div>
+
+                    {/* AI-Driven Test Engineering Focus */}
+                    {exp.aiInitiatives && exp.aiInitiatives.length > 0 && (
+                      <div className="space-y-3 pt-3 border-t border-border-subtle/60">
+                        <div className="flex items-center gap-2">
+                          <Sparkles className="w-3.5 h-3.5 text-accent" />
+                          <h5 className="text-xs font-mono uppercase tracking-widest text-accent font-bold">
+                            AI-Driven Test Engineering Focus
+                          </h5>
+                        </div>
+                        <div className="grid grid-cols-1 gap-3">
+                          {exp.aiInitiatives.map((ai, aIdx) => (
+                            <div
+                              key={aIdx}
+                              className="flex items-start gap-2.5 text-xs text-text-primary leading-relaxed bg-[#1A1E26] p-4 rounded-sm border border-accent/30"
+                            >
+                              <Check className="w-3.5 h-3.5 text-accent shrink-0 mt-0.5" />
+                              <span>{ai}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>

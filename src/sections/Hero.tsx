@@ -27,73 +27,60 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onConnect }) => {
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
       tl.fromTo(
         eyebrowRef.current,
         { opacity: 0, y: 15 },
-        { opacity: 1, y: 0, duration: 0.6, delay: 0.1 }
+        { opacity: 1, y: 0, duration: 0.5, delay: 0.1 }
       )
         .fromTo(
           nameRef.current,
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.7 },
+          { opacity: 0, y: 15 },
+          { opacity: 1, y: 0, duration: 0.5 },
           '-=0.3'
         )
         .fromTo(
           headlineLine1Ref.current,
-          { opacity: 0, y: 35, scale: 0.90, filter: 'blur(8px)' },
-          { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.9 },
-          '-=0.4'
+          { opacity: 0, y: 25 },
+          { opacity: 1, y: 0, duration: 0.7 },
+          '-=0.2'
         )
         .fromTo(
           headlineLine2Ref.current,
-          { opacity: 0, y: 35, scale: 0.90, filter: 'blur(8px)' },
-          { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.9 },
-          '-=0.7'
-        )
-        .fromTo(
-          paragraphRef.current,
-          { opacity: 0, y: 20 },
+          { opacity: 0, y: 25 },
           { opacity: 1, y: 0, duration: 0.7 },
           '-=0.5'
         )
         .fromTo(
-          ctaGroupRef.current,
-          { opacity: 0, y: 20 },
+          paragraphRef.current,
+          { opacity: 0, y: 15 },
           { opacity: 1, y: 0, duration: 0.6 },
           '-=0.4'
         )
         .fromTo(
-          metricsBarRef.current,
+          ctaGroupRef.current,
           { opacity: 0, y: 15 },
-          { opacity: 1, y: 0, duration: 0.6 },
+          { opacity: 1, y: 0, duration: 0.5 },
           '-=0.3'
         )
         .fromTo(
+          metricsBarRef.current,
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.5 },
+          '-=0.2'
+        )
+        .fromTo(
           portraitColRef.current,
-          { opacity: 0, scale: 0.82, filter: 'blur(10px)' },
-          { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.15, ease: 'back.out(1.15)' },
-          '-=0.8'
+          { opacity: 0, scale: 0.90 },
+          { opacity: 1, scale: 1, duration: 0.9, ease: 'back.out(1.2)' },
+          '-=0.6'
         );
 
-      // Scroll-driven camera push/zoom on the hero portrait and headline depth
+      // Scroll-driven camera push/zoom on the hero portrait
       gsap.to(portraitColRef.current, {
-        scale: 1.15,
-        y: -35,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 1,
-        },
-      });
-
-      gsap.to([headlineLine1Ref.current, headlineLine2Ref.current], {
-        scale: 0.94,
-        opacity: 0.35,
-        y: -25,
+        scale: 1.12,
+        y: -30,
         ease: 'none',
         scrollTrigger: {
           trigger: containerRef.current,

@@ -15,14 +15,99 @@ export interface ExpertiseDomain {
   importantNote?: string;
 }
 
+export interface SkillCategory {
+  category: string;
+  skills: string[];
+}
+
+export const RESUME_SKILLS: SkillCategory[] = [
+  {
+    category: "Automation Architecture & Strategy",
+    skills: [
+      "Test Automation Architecture",
+      "Test Automation Strategy",
+      "Framework Design",
+      "QA Strategy",
+      "UI/API/Database Automation",
+      "End-to-End Business Process Automation",
+      "Reusable & Scalable Frameworks",
+      "Automation Governance",
+    ],
+  },
+  {
+    category: "Programming Languages",
+    skills: ["C#", "Java"],
+  },
+  {
+    category: "UI Automation",
+    skills: ["Selenium WebDriver", "Selenium Grid"],
+  },
+  {
+    category: "API Testing",
+    skills: ["Postman", "SOAP UI", "C# API Automation", "Rest-Assured"],
+  },
+  {
+    category: "Test Frameworks",
+    skills: ["NUnit", "MSTest"],
+  },
+  {
+    category: "Database & SQL",
+    skills: ["SQL Server", "SQL"],
+  },
+  {
+    category: "CI/CD & DevOps",
+    skills: [
+      "Azure DevOps",
+      "Jenkins",
+      "GitHub",
+      "TFS",
+      "CI/CD Pipeline Integration",
+    ],
+  },
+  {
+    category: "Test Management & ALM",
+    skills: ["Jira", "Rally"],
+  },
+  {
+    category: "Automation & Process Improvement",
+    skills: ["UiPath", "No-Code Automation", "Business Process Automation"],
+  },
+  {
+    category: "AI & Test Engineering",
+    skills: [
+      "AI Agents",
+      "AI-Assisted Test Automation",
+      "Requirement-to-Test Automation",
+      "Intelligent Locator Discovery",
+      "AI-Assisted QA Utilities",
+      "AI-Driven Visual Validation",
+      "Image Comparison",
+    ],
+  },
+  {
+    category: "Testing & Methodologies",
+    skills: [
+      "Functional Testing",
+      "Regression Testing",
+      "Integration Testing",
+      "SIT",
+      "UAT",
+      "Agile",
+      "Scrum",
+      "Shift-Left Testing",
+      "Continuous Testing",
+    ],
+  },
+];
+
 export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
   {
     id: "automation-architecture",
     number: "01",
-    title: "Automation Architecture",
+    title: "Automation Architecture & Strategy",
     subtitle: "Enterprise Framework Engineering",
     description:
-      "Designing modular, maintainable, and high-throughput automation infrastructures engineered for multi-tier enterprise systems.",
+      "Designing modular, maintainable, and high-throughput automation infrastructures engineered for multi-tier enterprise systems across UI, API, and database layers.",
     capabilities: [
       {
         name: "Test Automation Architecture",
@@ -41,15 +126,15 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
         detail: "Framework maintainability guidelines, coding standards, peer review checklists, and regression governance across distributed engineering teams.",
       },
       {
-        name: "Framework Maintainability",
-        detail: "Self-documenting APIs and fluent page-object wrappers minimizing locator drift and routine maintenance overhead.",
+        name: "UI / API / Database Automation",
+        detail: "End-to-end full stack validation spanning Selenium, Postman/C# API automation, and SQL Server data integrity verification.",
       },
       {
-        name: "Automation Governance",
-        detail: "Standardized quality gates, execution policies, and automation lifecycle oversight across multi-squad programs.",
+        name: "Business Process Automation",
+        detail: "Automating enterprise Change Request workflows and administrative bridges using UiPath and custom background services.",
       },
     ],
-    technologies: ["C#", "Selenium WebDriver", "NUnit", "MSTest", ".NET Core", "Object-Oriented Design"],
+    technologies: ["C#", "Java", "Selenium WebDriver", "NUnit", "MSTest", "SQL Server", "UiPath"],
   },
   {
     id: "ai-driven-testing",
@@ -57,128 +142,124 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
     title: "AI-Driven Test Engineering",
     subtitle: "Intelligent Testing & Automation Agents",
     description:
-      "Pioneering autonomous quality tooling, intelligent locator resolution heuristics, and requirement-to-code pipelines.",
+      "Pioneering autonomous quality tooling, intelligent locator resolution heuristics, visual validation, and requirement-to-code pipelines.",
     capabilities: [
       {
         name: "AI-Powered Test Automation Agents",
         detail: "Autonomous workflow agents that convert human-readable test requirements and templates directly into executable automation scripts.",
       },
       {
-        name: "Requirement-to-Automation Workflows",
-        detail: "Parsing natural language test specifications and extracting structured interaction steps with semantic intent verification.",
+        name: "Requirement-to-Test Automation",
+        detail: "Parsing natural language test specifications, identifying UI elements, and synthesizing executable test actions.",
       },
       {
         name: "Intelligent Locator Discovery",
-        detail: "Context-aware DOM inspection algorithms evaluating hierarchy, accessibility trees, and visual attributes to synthesize resilient selectors.",
-      },
-      {
-        name: "AI-Assisted Test Generation",
-        detail: "Generative prompt patterns for synthesizing edge-case test combinations, boundary scenarios, and exploratory test vectors.",
+        detail: "Context-aware DOM inspection evaluating hierarchy, accessibility trees, and visual attributes to synthesize resilient selectors.",
       },
       {
         name: "AI-Assisted QA Utilities",
-        detail: "Internal tooling accelerating engineer onboarding, test data generation, and rapid scenario scaffolding.",
+        detail: "Browser extensions and tooling capturing reproduction steps, user actions, error details, and logs into structured Jira defects.",
       },
       {
-        name: "Visual Validation & Image Comparison",
-        detail: "Computer vision and pixel-differential heuristics detecting unintended UI regressions and visual anomalies across viewport configurations.",
+        name: "AI-Driven Visual Validation",
+        detail: "Capturing UI screenshots through Selenium and detecting layout discrepancies using pixel-differential image comparison.",
+      },
+      {
+        name: "Autonomous Defect Creation",
+        detail: "Automated pipelines translating client submissions into structured defects in Rally and Jira without manual overhead.",
       },
     ],
     technologies: [
-      "Autonomous Agents",
-      "LLM Integration",
-      "Prompt Engineering",
-      "DOM Heuristics",
-      "Visual Regression",
-      "Automated Locator Synthesis",
+      "AI Agents",
+      "Requirement-to-Code",
+      "Intelligent Locators",
+      "Visual Validation",
+      "Image Comparison",
+      "Browser Extensions",
     ],
   },
   {
     id: "quality-strategy",
     number: "03",
     title: "Quality Engineering Strategy",
-    subtitle: "Full-Stack Strategy & Enterprise Integration",
+    subtitle: "Enterprise Delivery & Velocity Governance",
     description:
-      "Holistic quality governance spanning multi-tier application surfaces, no-code democratized testing, and continuous delivery pipelines.",
+      "Defining organizational quality gates, risk-based regression prioritization, and shift-left practices across multi-squad programs.",
     capabilities: [
       {
-        name: "UI, API & Database Testing",
-        detail: "Unified validation strategies integrating frontend user flows with deep transactional backend database and RESTful API state verification.",
+        name: "QA Strategy & Shift-Left",
+        detail: "Embedding test automation into sprint planning, user story acceptance criteria, and early design reviews.",
       },
       {
-        name: "End-to-End Business Process Testing",
-        detail: "Mapping and executing complex multi-system enterprise journeys spanning asynchronous processing and third-party gateways.",
+        name: "Release Health Dashboards",
+        detail: "Interactive metrics dashboards tracking execution pass-rates, flaky test trends, defect leakage, and deployment readiness.",
       },
       {
-        name: "Regression Strategy & Optimization",
-        detail: "Risk-based testing matrices, smoke test prioritization, and intelligent regression suite segmentation.",
+        name: "Continuous Testing & CI/CD",
+        detail: "Automating headless regression gates within Azure DevOps and Jenkins triggered on pull requests and nightly builds.",
       },
       {
-        name: "Integration Testing",
-        detail: "Comprehensive contract validation between distributed microservices and enterprise legacy systems.",
+        name: "Defect Triage & Resolution",
+        detail: "Cross-functional leadership coordinating between developers, product owners, and business users during UAT and release freezes.",
       },
       {
-        name: "No-Code Automation Enablement",
-        detail: "Engineered intuitive keyword and configuration-driven interfaces enabling 20+ manual testers to author and run automated tests independently.",
+        name: "End-to-End Business Integration",
+        detail: "Validating complex third-party workflows, data pipelines, and high-risk regulatory processes under strict compliance.",
       },
       {
-        name: "Quality Dashboards & CI/CD",
-        detail: "Real-time visibility into test health, defect trend analytics, and automated pipeline gates in Azure DevOps and Jenkins.",
-      },
-      {
-        name: "Defect Management & Triage",
-        detail: "Systematic root cause analysis, automated triage pipelines, and bidirectional tracking with Jira and Rally.",
+        name: "Zero Defect Leakage",
+        detail: "Robust regression suites consistently preventing critical escapes into production environments across enterprise releases.",
       },
     ],
     technologies: [
-      "Postman",
-      "C# API Automation",
-      "SQL Server",
       "Azure DevOps",
       "Jenkins",
+      "GitHub",
+      "TFS",
       "Jira",
       "Rally",
-      "RESTful APIs",
+      "CI/CD Integration",
     ],
   },
   {
-    id: "engineering-experiments",
+    id: "no-code-automation",
     number: "04",
-    title: "Engineering Experiments",
-    subtitle: "R&D, Modern Tooling & Prototypes",
+    title: "Engineering Experiments & No-Code",
+    subtitle: "Engineering Experiments & Self-Service Tooling",
     description:
-      "Continuous technical experimentation exploring modern browser protocols, developer ergonomics, and next-generation testing frameworks.",
-    badge: "Personal R&D Testbed",
-    importantNote:
-      "Playwright and modern tooling in this section reflect personal hands-on experimentation and research, not enterprise production engagements.",
+      "Empowering manual testers, business analysts, and domain experts to build and execute automated test suites without code friction.",
     capabilities: [
       {
-        name: "Playwright with C# (Personal Hands-on Experimentation)",
-        detail: "Deep exploration of Playwright's .NET bindings, async event loops, auto-waiting mechanisms, and multi-context test execution.",
+        name: "No-Code Automation Platforms",
+        detail: "Intuitive keyword and action abstraction layers enabling 20+ manual testers to independently author automated suites.",
       },
       {
-        name: "Modern Browser Automation",
-        detail: "Investigating Chrome DevTools Protocol (CDP), network request interception, WebSocket traffic inspection, and storage state mocking.",
+        name: "Defect Automation Services",
+        detail: "Processing client submissions from internal tools and automatically generating structured defect records in ALM platforms.",
       },
       {
-        name: "AI-Assisted Software Development",
-        detail: "Benchmarking code generation, semantic search for test codebases, and LLM-assisted code refactoring patterns.",
+        name: "Change Request (CR) Automation",
+        detail: "UiPath RPA robots converting manual 2-day submission procedures into automated 2-hour reliable workflows.",
       },
       {
-        name: "Technical Prototypes",
-        detail: "Rapid proof-of-concept harnesses evaluating emerging open-source libraries and automated reporting engines.",
+        name: "Modular Component Libraries",
+        detail: "Pre-validated test action blocks reducing new test authoring time by ~50% across functional teams.",
       },
       {
-        name: "Developer Tooling",
-        detail: "Custom productivity CLI scripts, browser helper extensions, and diagnostic capture utilities designed for engineer velocity.",
+        name: "Self-Service Execution Gates",
+        detail: "On-demand execution triggers allowing non-technical stakeholders to initiate regression runs and inspect visual reports.",
+      },
+      {
+        name: "Cross-Functional Enablement",
+        detail: "Mentoring manual QA analysts into automation contributors, expanding organizational test coverage by 40–50%.",
       },
     ],
     technologies: [
-      "Playwright (.NET)",
-      "Chromium DevTools Protocol",
-      "C# Async / Await",
-      "Node.js / TS Prototypes",
-      "Browser Extension Architecture",
+      "No-Code Systems",
+      "UiPath RPA",
+      "Selenium Abstractions",
+      "Jira Integration",
+      "Rally Services",
     ],
   },
 ];
