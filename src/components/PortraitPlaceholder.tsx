@@ -155,7 +155,7 @@ export const PortraitPlaceholder: React.FC<PortraitPlaceholderProps> = ({
         {/* Floating Editorial Badge & Note (Centered near bottom) */}
         <div className="absolute bottom-5 inset-x-4 z-20">
           <div className="bg-[#14161B]/95 border border-border-subtle/80 group-hover:border-accent/40 px-4 py-3 rounded-sm backdrop-blur-md shadow-xl transition-colors">
-            <div className="flex items-center justify-between mb-1.5">
+            <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5 text-accent text-[11px] font-mono font-semibold tracking-wider uppercase">
                 <Camera className="w-3.5 h-3.5" />
                 <span>Editorial Asset · {activeVariant === 'close' ? 'Frame 01' : 'Frame 02'}</span>
@@ -165,15 +165,6 @@ export const PortraitPlaceholder: React.FC<PortraitPlaceholderProps> = ({
                 DHEERAJ VEMULA
               </span>
             </div>
-
-            {/* Test 08 Target String */}
-            <p className="text-xs font-mono text-text-primary font-bold tracking-tight">
-              Replace with professional portrait
-            </p>
-
-            <p className="text-[10px] text-text-muted font-mono mt-0.5 leading-snug">
-              Verified identity preview asset · Toggle <strong>THIS / THAT</strong> above or swap with official studio shoot.
-            </p>
           </div>
         </div>
 

@@ -192,12 +192,13 @@ test.describe('Dheeraj Vemula Portfolio QA Test Suite', () => {
     }
   });
 
-  test('08: Portrait component contains editorial placeholder disclaimer', async ({ page }) => {
+  test('08: Portrait component displays without placeholder disclaimer', async ({ page }) => {
     await page.goto('/');
 
-    const portrait = page.locator('text=Replace with professional portrait').first();
-    await expect(portrait).toBeVisible();
+    await expect(page.getByText('Replace with professional portrait')).toHaveCount(0);
+    await expect(page.getByText('swap with official studio shoot')).toHaveCount(0);
     await expect(page.locator('text=Verified Profile').first()).toBeVisible();
+    await expect(page.locator('#hero img[alt="Dheeraj Vemula - Close Focus Portrait"]')).toBeVisible();
   });
 
   test('09: Reduced motion preference is respected without script exceptions', async ({ page }) => {
