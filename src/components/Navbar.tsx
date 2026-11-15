@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight, FileDown } from 'lucide-react';
+import { Menu, X, FileDown, ArrowUpRight } from 'lucide-react';
 import { PROFILE_DATA } from '../data/profile';
 
 interface NavbarProps {
@@ -10,11 +10,11 @@ interface NavbarProps {
 const NAV_ITEMS = [
   { label: 'Home', id: 'hero' },
   { label: 'About', id: 'about' },
-  { label: 'Expertise', id: 'expertise' },
+  { label: 'Capabilities', id: 'capabilities' },
+  { label: 'Selected Work', id: 'work' },
   { label: 'Experience', id: 'experience' },
-  { label: 'Work', id: 'work' },
-  { label: 'Engineering Lab', id: 'lab' },
-  { label: 'Journal', id: 'journal' },
+  { label: 'Lab', id: 'lab' },
+  { label: 'Notes', id: 'notes' },
   { label: 'Contact', id: 'contact' },
 ];
 
@@ -36,49 +36,57 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
     onNavigate(id);
   };
 
+  // Map legacy or alternate section IDs
+  const isItemActive = (itemId: string) => {
+    if (activeSection === itemId) return true;
+    if (itemId === 'capabilities' && activeSection === 'expertise') return true;
+    if (itemId === 'notes' && activeSection === 'journal') return true;
+    return false;
+  };
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         isScrolled
-          ? 'bg-[#17191D]/90 backdrop-blur-md border-b border-border-subtle py-3 shadow-lg shadow-black/20'
+          ? 'bg-[#0B0D0F]/92 backdrop-blur-md border-b border-[#2A3335] py-3 shadow-lg shadow-black/40'
           : 'bg-transparent py-5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Brand Monogram */}
+        {/* Brand Monogram & Title */}
         <button
           onClick={() => handleLinkClick('hero')}
-          className="group flex items-center gap-2.5 text-left focus:outline-none"
+          className="group flex items-center gap-2.5 text-left focus:outline-none focus:ring-1 focus:ring-accent rounded-sm p-1"
         >
-          <div className="w-8 h-8 rounded-sm bg-[#202329] border border-border-subtle group-hover:border-accent flex items-center justify-center transition-colors">
+          <div className="w-8 h-8 rounded-xs bg-[#121619] border border-[#2A3335] group-hover:border-accent flex items-center justify-center transition-colors">
             <span className="font-mono text-xs font-bold text-accent">DV</span>
           </div>
           <div>
-            <span className="text-sm font-bold tracking-tight text-text-primary group-hover:text-accent transition-colors">
-              DHEERAJ VEMULA
+            <span className="text-sm font-bold tracking-tight text-[#F2F4F1] group-hover:text-accent transition-colors font-display">
+              {PROFILE_DATA.name.toUpperCase()}
             </span>
-            <span className="hidden sm:block text-[10px] font-mono text-text-muted">
-              QA AUTOMATION ARCHITECT
+            <span className="hidden sm:block text-[10px] font-mono text-[#A0AAA7] uppercase tracking-wider">
+              {PROFILE_DATA.title}
             </span>
           </div>
         </button>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+        <nav className="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Main Navigation">
           {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id;
+            const active = isItemActive(item.id);
             return (
               <button
                 key={item.id}
                 onClick={() => handleLinkClick(item.id)}
-                className={`relative px-3 py-1.5 text-xs font-mono uppercase tracking-wider rounded-sm transition-colors ${
-                  isActive
+                className={`relative px-3 py-1.5 text-xs font-mono uppercase tracking-wider rounded-xs transition-colors focus:outline-none focus:ring-1 focus:ring-accent ${
+                  active
                     ? 'text-accent font-semibold'
-                    : 'text-text-secondary hover:text-text-primary hover:bg-[#202329]/60'
+                    : 'text-[#A0AAA7] hover:text-[#F2F4F1] hover:bg-[#121619]'
                 }`}
               >
                 {item.label}
-                {isActive && (
+                {active && (
                   <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-accent" />
                 )}
               </button>
@@ -86,12 +94,13 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
           })}
         </nav>
 
-        {/* Right CTA Button */}
+        {/* Primary Header Action: Resume */}
         <div className="hidden sm:flex items-center gap-3">
           <a
             href={PROFILE_DATA.contact.resumeUrl}
-            download="Dheeraj_Vemula_QA_Automation_Architect_Resume.pdf"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm border border-border-subtle hover:border-accent bg-[#202329] text-xs font-mono text-text-primary hover:text-accent transition-all duration-200"
+            download="Dheeraj_Vemula_Resume.pdf"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xs border border-[#2A3335] hover:border-accent bg-[#121619] hover:bg-[#1A2024] text-xs font-mono text-[#F2F4F1] hover:text-accent transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-accent"
+            aria-label="Download Dheeraj Vemula Résumé PDF"
           >
             <FileDown className="w-3.5 h-3.5 text-accent" />
             <span>RESUME</span>
@@ -99,61 +108,73 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
 
           <button
             onClick={() => handleLinkClick('contact')}
-            className="flex items-center gap-1 px-3.5 py-1.5 rounded-sm bg-accent hover:bg-accent-hover text-[#17191D] text-xs font-mono font-bold tracking-wide transition-all shadow-sm hover:shadow-[0_0_12px_rgba(163,230,53,0.3)]"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xs bg-accent hover:bg-accent-hover text-[#17200C] text-xs font-mono font-bold tracking-wider transition-all shadow-sm hover:shadow-[0_0_12px_rgba(197,244,103,0.35)]"
           >
             <span>CONNECT</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </button>
         </div>
 
-        {/* Mobile Menu Hamburger */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden p-2 rounded-sm border border-border-subtle bg-[#202329] text-text-secondary hover:text-text-primary focus:outline-none"
-          aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
-        >
-          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+        {/* Mobile Hamburger Toggle */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <a
+            href={PROFILE_DATA.contact.resumeUrl}
+            download="Dheeraj_Vemula_Resume.pdf"
+            className="sm:hidden flex items-center gap-1 px-2.5 py-1 rounded-xs border border-[#2A3335] bg-[#121619] text-[11px] font-mono text-accent"
+            aria-label="Resume"
+          >
+            <FileDown className="w-3 h-3" />
+            <span>CV</span>
+          </a>
+
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
+            className="p-2 rounded-xs border border-[#2A3335] bg-[#121619] text-[#A0AAA7] hover:text-accent focus:outline-none focus:ring-1 focus:ring-accent"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#1A1D23] border-b border-border-subtle px-4 pt-3 pb-6 animate-in slide-in-from-top-4 duration-200">
-          <div className="flex flex-col space-y-1">
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.id;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => handleLinkClick(item.id)}
-                  className={`text-left px-3 py-2.5 text-xs font-mono uppercase tracking-wider rounded-sm transition-colors flex items-center justify-between ${
-                    isActive
-                      ? 'bg-accent/10 text-accent font-bold border-l-2 border-accent'
-                      : 'text-text-secondary hover:text-text-primary hover:bg-[#22262F]'
-                  }`}
-                >
-                  <span>{item.label}</span>
-                  {isActive && <span className="w-1.5 h-1.5 rounded-full bg-accent" />}
-                </button>
-              );
-            })}
+        <div className="lg:hidden bg-[#0B0D0F]/98 border-b border-[#2A3335] px-4 pt-3 pb-6 space-y-2 animate-in fade-in duration-200">
+          <div className="text-[10px] font-mono text-[#727D7B] uppercase tracking-widest px-3 py-1">
+            Menu Navigation
           </div>
+          {NAV_ITEMS.map((item) => {
+            const active = isItemActive(item.id);
+            return (
+              <button
+                key={item.id}
+                onClick={() => handleLinkClick(item.id)}
+                className={`w-full text-left px-3 py-2.5 text-xs font-mono uppercase tracking-wider rounded-xs flex items-center justify-between transition-colors ${
+                  active
+                    ? 'bg-[#121619] text-accent font-semibold border-l-2 border-accent'
+                    : 'text-[#A0AAA7] hover:text-[#F2F4F1] hover:bg-[#121619]'
+                }`}
+              >
+                <span>{item.label}</span>
+                {active && <span className="w-1.5 h-1.5 rounded-full bg-accent" />}
+              </button>
+            );
+          })}
 
-          <div className="mt-5 pt-4 border-t border-border-subtle flex flex-col gap-2.5">
+          <div className="pt-4 border-t border-[#2A3335] flex items-center gap-3">
             <a
               href={PROFILE_DATA.contact.resumeUrl}
-              download="Dheeraj_Vemula_QA_Automation_Architect_Resume.pdf"
-              className="flex items-center justify-center gap-2 py-2 rounded-sm border border-border-subtle bg-[#202329] text-xs font-mono text-text-primary hover:text-accent"
+              download="Dheeraj_Vemula_Resume.pdf"
+              className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xs border border-[#2A3335] bg-[#121619] text-xs font-mono text-accent"
             >
-              <FileDown className="w-4 h-4 text-accent" />
+              <FileDown className="w-4 h-4" />
               <span>DOWNLOAD RESUME</span>
             </a>
             <button
               onClick={() => handleLinkClick('contact')}
-              className="flex items-center justify-center gap-1.5 py-2 rounded-sm bg-accent text-[#17191D] font-mono text-xs font-bold"
+              className="flex-1 py-2.5 rounded-xs bg-accent text-[#17200C] text-xs font-mono font-bold text-center"
             >
-              <span>CONNECT WITH DHEERAJ</span>
-              <ArrowUpRight className="w-4 h-4" />
+              GET IN TOUCH
             </button>
           </div>
         </div>

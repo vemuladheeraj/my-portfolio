@@ -3,19 +3,29 @@
 @tailwind utilities;
 
 :root {
-  --bg: #17191D;
-  --surface: #202329;
-  --surface-elevated: #262A32;
-  --surface-hover: #2C323B;
-  --text-primary: #F4F4F5;
-  --text-secondary: #A1A1AA;
-  --text-muted: #71717A;
-  --accent: #A3E635;
-  --accent-hover: #BEF264;
-  --accent-subtle: rgba(163, 230, 53, 0.12);
-  --accent-glow: rgba(163, 230, 53, 0.25);
-  --border-subtle: #383C43;
-  --border-strong: #4B515C;
+  --bg: #0B0D0F;
+  --surface: #121619;
+  --surface-raised: #1A2024;
+  --surface-hover: #1F262B;
+  --line: #2A3335;
+  --text: #F2F4F1;
+  --muted: #A0AAA7;
+  --accent: #C5F467;
+  --accent-ink: #17200C;
+  --accent-subtle: rgba(197, 244, 103, 0.12);
+  --accent-glow: rgba(197, 244, 103, 0.25);
+  --border-subtle: #2A3335;
+  --border-strong: #3D494B;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
 }
 
 /* Custom Scrollbar */
@@ -24,14 +34,14 @@
   height: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: #14161A;
+  background: #0B0D0F;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2D3139;
+  background: #2A3335;
   border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #A3E635;
+  background: #C5F467;
 }
 
 /* Lenis Recommended CSS */
@@ -55,32 +65,32 @@ html.lenis, html.lenis body {
 .bg-grid-pattern {
   background-size: 48px 48px;
   background-image: 
-    linear-gradient(to right, rgba(56, 60, 67, 0.18) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 60, 67, 0.18) 1px, transparent 1px);
+    linear-gradient(to right, rgba(42, 51, 53, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(42, 51, 53, 0.45) 1px, transparent 1px);
 }
 
 .bg-radial-grid {
-  background-image: radial-gradient(rgba(163, 230, 53, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(197, 244, 103, 0.08) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
 /* Atmospheric Gradients */
 .hero-glow {
   background: 
-    radial-gradient(circle at 65% 25%, rgba(163, 230, 53, 0.07) 0%, rgba(23, 25, 29, 0) 55%),
-    radial-gradient(circle at 20% 75%, rgba(32, 35, 41, 0.8) 0%, rgba(23, 25, 29, 0) 60%);
+    radial-gradient(circle at 70% 20%, rgba(197, 244, 103, 0.06) 0%, rgba(11, 13, 15, 0) 55%),
+    radial-gradient(circle at 15% 75%, rgba(18, 22, 25, 0.9) 0%, rgba(11, 13, 15, 0) 60%);
 }
 
 .case-study-glow {
-  background: radial-gradient(circle at 85% 15%, rgba(163, 230, 53, 0.05) 0%, rgba(23, 25, 29, 0) 60%);
+  background: radial-gradient(circle at 85% 15%, rgba(197, 244, 103, 0.05) 0%, rgba(18, 22, 25, 0) 60%);
 }
 
 /* Hairline borders and dividers */
 .hairline-top {
-  border-top: 1px solid rgba(56, 60, 67, 0.6);
+  border-top: 1px solid rgba(42, 51, 53, 0.7);
 }
 .hairline-bottom {
-  border-bottom: 1px solid rgba(56, 60, 67, 0.6);
+  border-bottom: 1px solid rgba(42, 51, 53, 0.7);
 }
 
 /* Editorial display typography */
@@ -92,9 +102,9 @@ html.lenis, html.lenis body {
 /* Animated Cyber Scanning Laser */
 @keyframes cyberScan {
   0% { transform: translateY(-100%); opacity: 0; }
-  25% { opacity: 0.6; }
-  50% { opacity: 0.8; }
-  75% { opacity: 0.6; }
+  25% { opacity: 0.5; }
+  50% { opacity: 0.7; }
+  75% { opacity: 0.5; }
   100% { transform: translateY(1000%); opacity: 0; }
 }
 

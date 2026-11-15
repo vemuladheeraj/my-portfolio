@@ -1,21 +1,21 @@
 import React from 'react';
 import { PROFILE_DATA } from '../data/profile';
-import { GraduationCap } from 'lucide-react';
+import { MapPin, Sparkles } from 'lucide-react';
 
 export const About: React.FC = () => {
   return (
-    <section id="about" className="py-32 border-t border-border-subtle/80 bg-[#17191D] relative">
+    <section id="about" className="py-32 border-t border-[#2A3335] bg-[#0B0D0F] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="mb-20">
           <div className="flex items-center gap-2 mb-3">
             <span className="font-mono text-xs text-accent uppercase tracking-[0.2em] font-semibold">
-              // 01 — Philosophy & Background
+              01 --- THE ENGINEER
             </span>
           </div>
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-text-primary">
-            Beyond Automation. Engineering Quality.
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-[#F2F4F1] font-display">
+            {PROFILE_DATA.aboutTitle}
           </h2>
         </div>
 
@@ -23,124 +23,97 @@ export const About: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20">
           
           {/* Main Biography Column (Editorial Prose) */}
-          <div className="lg:col-span-7 space-y-8 text-text-secondary leading-relaxed text-base sm:text-lg">
-            <p className="font-medium text-text-primary text-xl sm:text-2xl leading-relaxed border-l-2 border-accent pl-6 py-1">
-              I'm Dheeraj Vemula, a QA Automation Architect and SDET with 12 years of experience in software quality engineering, test automation, and automation architecture.
+          <div className="lg:col-span-7 space-y-8 text-[#A0AAA7] leading-relaxed text-base sm:text-lg">
+            <p className="font-medium text-[#F2F4F1] text-lg sm:text-xl md:text-2xl leading-relaxed border-l-2 border-accent pl-6 py-1 font-display">
+              {PROFILE_DATA.aboutParagraphs[0]}
             </p>
 
-            <p className="text-text-secondary leading-relaxed">
-              My professional journey has involved designing scalable automation frameworks, developing reusable engineering solutions, and driving automation initiatives across enterprise applications.
-            </p>
+            {PROFILE_DATA.aboutParagraphs.slice(1).map((para, idx) => (
+              <p key={idx} className="text-[#A0AAA7] leading-relaxed">
+                {para}
+              </p>
+            ))}
 
-            <p className="text-text-secondary leading-relaxed">
-              My core expertise lies in C#, Selenium, NUnit, API automation, and quality engineering strategy. Over the years, I've also focused on simplifying repetitive testing activities through no-code automation and intelligent engineering solutions.
-            </p>
-
-            <p className="text-text-secondary leading-relaxed">
-              More recently, I've been exploring AI-driven test engineering, including building an AI-powered automation agent that translates test requirements into executable UI automation.
-            </p>
-
-            <p className="text-text-secondary leading-relaxed">
-              I enjoy solving complex engineering problems, experimenting with emerging technologies, and building solutions that make software testing more efficient, reliable, and scalable.
-            </p>
-
-            {/* Philosophy Callout: Open, Unboxed Editorial Blockquote */}
-            <div className="pt-6">
+            {/* Pull Quote */}
+            <div className="pt-6 border-t border-[#2A3335]">
               <span className="text-[11px] font-mono text-accent uppercase tracking-widest font-semibold block mb-3">
                 Core Engineering Philosophy
               </span>
-              <blockquote className="text-xl sm:text-2xl font-serif italic text-text-primary leading-snug">
+              <blockquote className="text-xl sm:text-2xl font-display italic text-[#F2F4F1] leading-snug">
                 "{PROFILE_DATA.philosophy}"
               </blockquote>
             </div>
           </div>
 
-          {/* Side Editorial Dossier (Minimal, Ruled Lines Instead of Cards) */}
-          <div className="lg:col-span-5 space-y-12">
-            
-            {/* Dossier Metadata List */}
-            <div className="border-t border-border-subtle/80 pt-6 space-y-6">
-              <h3 className="font-mono text-xs uppercase tracking-widest text-text-muted font-bold">
-                Architect Dossier
-              </h3>
+          {/* Side Technical Dossier */}
+          <div className="lg:col-span-5 space-y-8">
+            <div className="bg-[#121619] border border-[#2A3335] rounded-xs p-8 space-y-6">
+              <div className="flex items-center justify-between pb-4 border-b border-[#2A3335]">
+                <span className="font-mono text-xs uppercase tracking-widest text-[#F2F4F1] font-bold">
+                  Engineer Dossier
+                </span>
+                <span className="text-[10px] font-mono text-accent bg-accent/10 px-2 py-0.5 rounded-xs border border-accent/25">
+                  12+ YRS ENTERPRISE
+                </span>
+              </div>
 
               <div className="space-y-6 text-sm font-mono">
-                <div className="border-b border-border-subtle/60 pb-5">
-                  <span className="text-text-muted text-xs block mb-1">TOTAL EXPERIENCE</span>
+                <div className="border-b border-[#2A3335] pb-5">
+                  <span className="text-[#727D7B] text-xs block mb-1">CAREER SPAN</span>
                   <div className="flex items-baseline gap-3">
-                    <span className="text-3xl font-extrabold text-accent font-sans">12 Years</span>
-                    <span className="text-text-secondary text-xs">(2014 – Present)</span>
+                    <span className="text-3xl font-extrabold text-accent font-sans">12+ Years</span>
+                    <span className="text-[#A0AAA7] text-xs">(August 2014 – Present)</span>
                   </div>
                 </div>
 
-                <div className="border-b border-border-subtle/60 pb-5">
-                  <span className="text-text-muted text-xs block mb-1">PRIMARY SPECIALIZATION</span>
-                  <p className="text-text-primary font-medium text-sm">
-                    Enterprise Automation Architecture · SDET
+                <div className="border-b border-[#2A3335] pb-5">
+                  <span className="text-[#727D7B] text-xs block mb-1">PRIMARY POSITIONING</span>
+                  <p className="text-[#F2F4F1] font-medium text-sm font-sans">
+                    {PROFILE_DATA.title}
+                  </p>
+                  <p className="text-xs text-accent mt-1">
+                    {PROFILE_DATA.supportingDescriptor}
                   </p>
                 </div>
 
-                <div className="border-b border-border-subtle/60 pb-5">
-                  <span className="text-text-muted text-xs block mb-1">EDUCATION</span>
-                  <div className="flex items-start gap-2.5">
-                    <GraduationCap className="w-4 h-4 text-accent shrink-0 mt-0.5" />
-                    <div>
-                      <p className="text-text-primary font-medium">{PROFILE_DATA.education.degree}</p>
-                      <p className="text-xs text-text-muted mt-1 leading-normal">
-                        {PROFILE_DATA.education.note}
-                      </p>
-                    </div>
+                <div className="border-b border-[#2A3335] pb-5">
+                  <span className="text-[#727D7B] text-xs block mb-2">CORE DISCIPLINES</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {[
+                      'Internal Tools',
+                      'Applied AI Workflows',
+                      'Enterprise Automation',
+                      'Developer Productivity',
+                      'C# / .NET Architecture',
+                      'Browser Diagnostics',
+                    ].map((item) => (
+                      <span
+                        key={item}
+                        className="px-2 py-0.5 rounded-xs bg-[#1A2024] text-[11px] font-mono text-[#A0AAA7] border border-[#2A3335]"
+                      >
+                        {item}
+                      </span>
+                    ))}
                   </div>
                 </div>
 
                 <div>
-                  <span className="text-text-muted text-xs block mb-1">LOCATION</span>
-                  <p className="text-text-primary font-medium">Hyderabad, India</p>
+                  <span className="text-[#727D7B] text-xs block mb-1">LOCATION & AVAILABILITY</span>
+                  <div className="flex items-center gap-2 text-[#F2F4F1]">
+                    <MapPin className="w-4 h-4 text-accent" />
+                    <span>{PROFILE_DATA.location} · Open to Engineering Collaboration</span>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Core Tenets (Open Numbered Editorial List) */}
-            <div className="border-t border-border-subtle/80 pt-6 space-y-6">
-              <h4 className="font-mono text-xs uppercase tracking-widest text-text-muted font-bold">
-                Core Engineering Tenets
-              </h4>
-
-              <div className="space-y-6">
-                {[
-                  {
-                    num: '01',
-                    title: 'Scalability Over Scripts',
-                    desc: 'Prioritizing architectural resilience, thread safety, and reusability over quick disposable test scripts.',
-                  },
-                  {
-                    num: '02',
-                    title: 'Democratized Quality',
-                    desc: 'Enabling manual testers through no-code abstractions to participate directly in automated execution.',
-                  },
-                  {
-                    num: '03',
-                    title: 'AI as an Intelligent Lever',
-                    desc: 'Applying agentic pipelines and computer vision where DOM maintenance causes friction.',
-                  },
-                ].map((pillar) => (
-                  <div key={pillar.title} className="flex items-start gap-4">
-                    <span className="font-mono text-sm font-bold text-accent shrink-0 pt-0.5">
-                      {pillar.num}
-                    </span>
-                    <div className="space-y-1">
-                      <h5 className="text-sm font-bold text-text-primary">
-                        {pillar.title}
-                      </h5>
-                      <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-                        {pillar.desc}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+            {/* Quick Summary Pill */}
+            <div className="p-4 bg-[#121619] border border-[#2A3335] rounded-xs flex items-start gap-3">
+              <Sparkles className="w-4 h-4 text-accent shrink-0 mt-0.5" />
+              <p className="text-xs text-[#A0AAA7] leading-relaxed">
+                <strong className="text-[#F2F4F1]">Engineering Mindset:</strong> Moving beyond single-purpose scripts to build reusable platforms, intelligent tools, and automation systems that make teams more autonomous.
+              </p>
             </div>
-
           </div>
 
         </div>

@@ -11,35 +11,35 @@ export interface AchievementItem {
 export const ACHIEVEMENTS: AchievementItem[] = [
   {
     id: "diamond-bravo",
-    metric: "5x",
+    metric: "5×",
     metricLabel: "Diamond Bravo Honors",
-    award: "Five Diamond Bravo Awards",
-    organization: "Optum Global Solutions",
+    award: "5× Diamond Bravo Recognitions",
+    organization: "Optum",
     summary:
-      "Awarded five individual Diamond Bravo recognitions for exceptional automation tool development, process automation, and high-impact quality engineering solutions.",
+      "Recognized for contributions to automation tool development, process automation, and quality engineering improvements.",
     context:
-      "Recognized by leadership for engineering no-code automation systems, AI-driven initiatives, and framework components that accelerated delivery across multi-squad programs.",
+      "Awarded across engagements for engineering internal low-code solutions, AI-assisted tools, and framework enhancements that streamlined delivery.",
   },
   {
     id: "productivity-improvement",
     metric: "40–50%",
-    metricLabel: "Productivity Acceleration",
-    award: "Reported Velocity Gain",
+    metricLabel: "Reported Velocity Gain",
+    award: "Reported Productivity Improvement",
     organization: "Enterprise Programs",
     summary:
-      "Reported 40% to 50% productivity improvement in test script development, execution cycle times, and automated defect processing through reusable engineering.",
+      "Reported improvement across selected automation and process workflows through reusable frameworks, internal tools, and workflow automation.",
     context:
-      "Driven by modular framework architecture, standardized component libraries, and automated submission-to-defect bridges in Rally and Jira.",
+      "Achieved through reusable architecture components, automated Change Request workflows, and self-service execution tooling.",
   },
   {
     id: "accenture-productivity",
     metric: "Award",
-    metricLabel: "Organizational Honor",
+    metricLabel: "Engineering Honor",
     award: "Productivity Award",
     organization: "Accenture",
     summary:
-      "Honored with the Accenture Productivity Award in recognition of outstanding automation solutions and regression stability.",
+      "Recognition for automation contributions that reduced testing cycle time and supported regression stability.",
     context:
-      "Awarded for designing high-reliability test automation suites and sustaining the QTrac regression infrastructure across mission-critical enterprise deliverables.",
+      "Recognized for developing high-reliability automation suites and sustaining the QTrac enterprise regression infrastructure for the Schlumberger project.",
   },
 ];

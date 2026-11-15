@@ -6,279 +6,298 @@ export interface WorkflowStep {
   technicalNote?: string;
 }
 
+export interface ArchitectureLayer {
+  layer: string;
+  components: string[];
+  description: string;
+}
+
 export interface CaseStudy {
   id: string;
   number: string;
-  badge: string;
-  headline: string;
+  category: string;
   title: string;
+  headline: string;
+  status: "Prototype" | "Internal Tool" | "Enterprise Architecture" | "Internal Platform";
+  statusBadge: string;
   summary: string;
   problem: string;
   approach: string;
-  engineeringDetails: string[];
-  workflow: WorkflowStep[];
-  architectureLayers?: {
-    layer: string;
-    components: string[];
-    description: string;
-  }[];
+  pipeline?: WorkflowStep[];
+  workflow?: WorkflowStep[];
+  architectureLayers?: ArchitectureLayer[];
+  engineeringThemes: string[];
   technologies: string[];
   outcomes: string[];
-  confidentialityNote?: string;
-  isPrototypeOrAgent?: boolean;
+  confidentialityNote: string;
+  isFlagship?: boolean;
 }
 
-export const CASE_STUDIES: CaseStudy[] = [
+export const SELECTED_PROJECTS: CaseStudy[] = [
   {
     id: "ai-automation-agent",
     number: "01",
-    badge: "AI Test Engineering · Autonomous Agent",
+    category: "AI Engineering · Browser Automation",
     title: "AI-Powered Test Automation Agent",
-    headline: "From Test Requirements to Executable Automation.",
+    headline: "From test intent to executable automation.",
+    status: "Prototype",
+    statusBadge: "R&D Prototype / Internal Tool",
     summary:
-      "An intelligent automation agent designed to ingest natural language test specifications and test-case templates, navigate target web applications autonomously, discover reliable UI locators, and synthesize robust executable test automation code.",
+      "An AI-powered test automation agent designed to interpret test requirements and test-case templates, navigate a target web application, inspect UI elements, identify suitable locators, and generate automation code.",
     problem:
-      "Traditional test automation authoring is manual, time-intensive, and brittle. Engineers spend substantial hours manually inspecting DOM trees, hand-crafting locators, and writing boilerplate automation code for repetitive application flows. When requirements shift, scripts require tedious line-by-line maintenance.",
+      "Traditional automation authoring can require repetitive requirement interpretation, DOM inspection, locator selection, and boilerplate coding. This creates friction between a documented test scenario and an executable automated check.",
     approach:
-      "Architected an agentic pipeline where high-level requirements are interpreted semantically, paired with live application DOM analysis to discover stable locators, and automatically converted into clean, maintainable automation scripts following standardized framework patterns.",
-    engineeringDetails: [
-      "Natural language requirement and test-case template interpretation into structured action sequences.",
-      "Autonomous application navigation orchestrating dynamic user interaction flows.",
-      "Context-aware UI element discovery leveraging DOM hierarchy, attributes, and accessibility characteristics.",
-      "Intelligent locator heuristic engine synthesizing resilient, drift-resistant selector strategies.",
-      "Automated source code generation outputting clean, framework-ready test scripts.",
-      "Technical implementation note: Proprietary internal implementation; specific model weights, backend orchestration protocols, and API connectors remain enterprise confidential.",
-    ],
-    workflow: [
+      "The solution explores a pipeline that connects test requirements with application context. It interprets the requested workflow, navigates the application, examines available UI information, identifies candidate locators, and produces automation code.",
+    pipeline: [
       {
         step: 1,
         title: "Test Requirement",
-        subtext: "Specification & Templates",
+        subtext: "User Story / Template",
         description:
-          "Accepts user story criteria, manual test cases, or structured test-case templates.",
+          "Accepts user story criteria, acceptance conditions, or standardized test-case templates.",
       },
       {
         step: 2,
         title: "AI Interpretation",
-        subtext: "Intent Parsing & Planning",
+        subtext: "Intent & Action Parsing",
         description:
-          "Extracts target actions, expected outcomes, state pre-conditions, and validation assertions.",
+          "Extracts user intent, sequence of steps, state preconditions, and expected validation outcomes.",
       },
       {
         step: 3,
         title: "Application Navigation",
-        subtext: "Autonomous Flow Traversal",
+        subtext: "Target Traversal",
         description:
-          "Launches target application session and navigates through the required business journey.",
+          "Orchestrates browser navigation through the target web application workflow.",
       },
       {
         step: 4,
-        title: "UI Element Discovery",
-        subtext: "Live DOM & Accessibility Scan",
+        title: "UI Discovery",
+        subtext: "DOM & Accessibility Scan",
         description:
-          "Inspects rendered elements, interactive controls, and visual boundaries in real time.",
+          "Inspects rendered DOM nodes, interactive element boundaries, and accessibility tree data.",
       },
       {
         step: 5,
-        title: "Locator Identification",
-        subtext: "Resilient Selector Heuristics",
+        title: "Locator Selection",
+        subtext: "Resilient Selector Scoring",
         description:
-          "Evaluates uniqueness, stability, and hierarchical resilience to select optimal locators.",
+          "Evaluates candidate CSS/XPath selectors and reliability signals to pick stable targets.",
       },
       {
         step: 6,
-        title: "Automation Code Generation",
-        subtext: "Framework-Ready Script Output",
+        title: "Code Generation",
+        subtext: "Executable Script Output",
         description:
-          "Synthesizes clean, modular test scripts compatible with enterprise test frameworks.",
+          "Synthesizes clean, framework-ready C# automation code ready for engineer review and execution.",
       },
+    ],
+    engineeringThemes: [
+      "AI-assisted test engineering",
+      "Browser automation",
+      "DOM analysis",
+      "Locator discovery",
+      "C# code generation",
     ],
     technologies: [
       "AI Automation Agents",
       "DOM Heuristic Engines",
-      "Automated Locator Synthesis",
+      "Automated Locator Discovery",
       "Contextual Intent Parsing",
-      "C# Script Generation",
-      "Test Architecture",
+      "C# Script Synthesis",
+      "Selenium WebDriver",
     ],
     outcomes: [
-      "Demonstrated ability to transition directly from functional requirements to working automation code.",
-      "Eliminated manual DOM hunting and repetitive boilerplate scripting for covered workflows.",
-      "Pioneered a forward-looking paradigm for intelligent, assisted test authoring.",
+      "Designed to reduce repetitive locator discovery and test-script authoring for supported workflows.",
+      "Demonstrates practical transition from natural-language specification to structured automation code.",
+      "Reduces manual element inspection and boilerplate test scaffolding.",
     ],
     confidentialityNote:
-      "Enterprise internal project. Specific proprietary AI model architectures, fine-tuned endpoints, and private infrastructure have been abstracted to honor confidentiality.",
-    isPrototypeOrAgent: true,
+      "Specific proprietary AI models, private endpoints, and internal infrastructure are intentionally not disclosed.",
+    isFlagship: true,
   },
   {
     id: "intelligent-defect-reporting",
     number: "02",
-    badge: "Developer Tooling · Browser Diagnostics",
+    category: "Developer Tooling · Browser Diagnostics",
     title: "Intelligent Defect Reporting Platform",
-    headline: "Turning Browser Activity into Actionable Defects.",
+    headline: "Turn browser activity into actionable diagnostic context.",
+    status: "Internal Tool",
+    statusBadge: "Internal Engineering Tool",
     summary:
-      "A browser-integrated engineering utility that captures full-fidelity user interaction sequences, console logs, network payloads, and diagnostic states to automatically formulate perfectly structured defect records directly in Jira.",
+      "A browser-based engineering utility that captures testing context—including user actions, console errors, network activity, and relevant application diagnostics—and organizes it into structured defect information for Jira.",
     problem:
-      "Defect reporting across distributed QA and business testing teams is often inconsistent, incomplete, and missing critical diagnostic traces. Developers routinely struggle with 'cannot reproduce' tickets due to missing reproduction steps, omitted console exceptions, or untracked asynchronous API failures.",
+      "Defect reports can lack clear reproduction steps and diagnostic evidence. Developers may need to spend additional time reproducing an issue and collecting logs or network details.",
     approach:
-      "Developed a browser-based diagnostic extension that operates unobtrusively during testing. Upon encountering an issue, it gathers the complete chronological context—user gestures, console errors, HTTP request/response metrics, and environmental metadata—and automatically structures a reproducible, rich ticket in Jira.",
-    engineeringDetails: [
-      "Client-side event listener capturing chronological user gestures, navigation events, and input state changes.",
-      "Diagnostic log buffering capturing uncaught JavaScript exceptions, warnings, and network waterfall logs.",
-      "Network payload introspection logging failing API status codes, response headers, and latency metrics.",
-      "Automated markdown-formatted reproduction step generator.",
-      "Seamless REST integration with Jira API to dispatch structured defect payloads with attached telemetry artifacts.",
-    ],
+      "The browser utility records relevant interaction context during testing. When a defect is reported, it assembles a chronological account of user actions and available diagnostics, then structures the information for Jira defect creation.",
     workflow: [
       {
         step: 1,
-        title: "User Action",
-        subtext: "Natural Testing Interaction",
+        title: "User Interaction",
+        subtext: "Natural Testing",
         description:
-          "Tester navigates and interacts with the web application under test during exploratory or manual runs.",
+          "Tester interacts with the web application during manual or exploratory test sessions.",
       },
       {
         step: 2,
-        title: "Browser Capture",
-        subtext: "Continuous Event Buffering",
+        title: "Action Recording",
+        subtext: "Event Buffering",
         description:
-          "Extension tracks clicks, form entries, page transitions, and browser state in an in-memory ring buffer.",
+          "Browser utility continuously records relevant user clicks, typing, navigation, and state shifts.",
       },
       {
         step: 3,
-        title: "Diagnostic Collection",
-        subtext: "Logs, Network & Console",
+        title: "Diagnostic Layer",
+        subtext: "Console & Telemetry",
         description:
-          "Gathers full console error traces, failed HTTP status codes, response payloads, and environmental metadata.",
+          "Diagnostic layer captures console errors, uncaught exceptions, and failing network HTTP payloads.",
       },
       {
         step: 4,
-        title: "Defect Structuring",
-        subtext: "Automated Ticket Synthesis",
+        title: "Report Builder",
+        subtext: "Structured Context",
         description:
-          "Compiles chronological reproduction steps, expected vs actual behavior, and technical diagnostics.",
+          "Assembles chronological reproduction steps and attaches relevant diagnostic evidence.",
       },
       {
         step: 5,
         title: "Jira Integration",
-        subtext: "Direct REST API Dispatch",
+        subtext: "REST API Ticket Creation",
         description:
-          "Instantly creates formatted Jira issues with pre-populated severity, priority, and diagnostic attachments.",
+          "Dispatches a rich, structured defect ticket directly into Jira through secure REST APIs.",
       },
+    ],
+    engineeringThemes: [
+      "Browser extension architecture",
+      "JavaScript / DOM events",
+      "Network diagnostics",
+      "Console logs",
+      "Jira REST API",
     ],
     technologies: [
       "Browser Extension Architecture",
       "JavaScript / DOM Events",
       "Network Telemetry Inspection",
+      "Console Diagnostics",
       "Jira REST API",
-      "Diagnostic Log Processing",
-      "QA Productivity Tooling",
+      "Telemetry Buffering",
     ],
     outcomes: [
-      "Dramatically reduced the time required for testers to document complex defect tickets.",
-      "Substantially lowered defect bounce rates by providing developers with full reproduction telemetry on first submission.",
-      "Bridged the communication divide between manual testers and core software engineering teams.",
+      "Designed to improve defect reproducibility and reduce time spent manually documenting diagnostic context.",
+      "Eliminates defect bounce loops between QA testers and core developers.",
+      "Provides developers with immediate stack traces and network logs on first submission.",
     ],
     confidentialityNote:
-      "Internal enterprise tool developed to accelerate QA workflows. Specific backend service endpoints and proprietary system integrations remain confidential.",
+      "Internal service endpoints and proprietary integrations are not disclosed.",
   },
   {
     id: "enterprise-automation-framework",
     number: "03",
-    badge: "Core Architecture · Scalable Engineering",
+    category: "Software Architecture · Enterprise Engineering",
     title: "Enterprise Automation Framework",
-    headline: "Building Automation That Scales Beyond Individual Test Scripts.",
+    headline: "Automation architecture built for reuse, not just execution.",
+    status: "Enterprise Architecture",
+    statusBadge: "Enterprise Production Architecture",
     summary:
-      "A modular, multi-tier enterprise test automation architecture engineered in C#, Selenium WebDriver, and NUnit, integrating UI, REST APIs, and SQL Server databases into a unified, high-reliability execution pipeline.",
+      "A modular automation architecture using C#, Selenium WebDriver, and NUnit, with UI, API, and SQL Server validation integrated into a reusable testing approach.",
     problem:
-      "Enterprise systems with multiple interconnected platforms frequently suffer from fragmented test automation scripts, flaky synchronization, locator duplication, and brittle tests that take too long to author, execute, and maintain across release cycles.",
+      "Enterprise automation can become difficult to maintain when scripts duplicate locators, mix test intent with implementation, rely on fragile synchronization, or lack consistent execution and reporting patterns.",
     approach:
-      "Architected a layered, reusable enterprise automation framework separating test logic from driver orchestration, encapsulating resilient Page Object wrappers, embedding dynamic synchronization, and integrating backend database and API validations into cohesive end-to-end regression suites.",
-    engineeringDetails: [
-      "Layered architecture strictly separating test specifications, reusable framework components, execution engines, and reporting adapters.",
-      "Resilient Selenium WebDriver driver management with auto-synchronization and custom retry policies.",
-      "Dual UI and API automation engines enabling fast-feedback API validations preceding heavyweight UI executions.",
-      "Deep SQL Server database validation library verifying transactional integrity across asynchronous workflows.",
-      "Full CI/CD pipeline integration with automated execution triggers, artifact archival, and Jira issue tracking.",
-      "Designed no-code automation abstractions that enabled 20+ manual testers to independently author and trigger automated regression suites.",
-    ],
-    workflow: [
-      {
-        step: 1,
-        title: "Test Layer",
-        subtext: "NUnit Test Specs & No-Code DSL",
-        description:
-          "High-level business scenarios and assertions authored in C# or via no-code keyword interfaces.",
-      },
-      {
-        step: 2,
-        title: "Automation Framework",
-        subtext: "Core Architecture & Abstractions",
-        description:
-          "Base test fixtures, configuration injectors, lifecycle hooks, and cross-browser driver factory.",
-      },
-      {
-        step: 3,
-        title: "Reusable Components",
-        subtext: "Page Objects, API & DB Modules",
-        description:
-          "Standardized UI component wrappers, RESTful API client libraries, and SQL query helpers.",
-      },
-      {
-        step: 4,
-        title: "Execution Engine",
-        subtext: "Parallel Runner & Sync Guards",
-        description:
-          "Orchestrates parallel test execution, explicit waits, dynamic synchronization, and retry mechanisms.",
-      },
-      {
-        step: 5,
-        title: "Reporting & Integration",
-        subtext: "CI/CD Gates & Jira Dashboards",
-        description:
-          "Dispatches rich execution telemetry, failure screenshots, and test results directly to Jira/Azure DevOps.",
-      },
-    ],
+      "The framework separates test scenarios from browser orchestration and shared components. It uses reusable page abstractions, configuration management, synchronization utilities, API clients, and database validation to support maintainable end-to-end checks.",
     architectureLayers: [
       {
         layer: "Layer 01: Test Specification",
-        components: ["NUnit Test Fixtures", "No-Code Keyword Scenarios", "Data-Driven Test Providers"],
-        description: "Declarative test intent decoupled from DOM or underlying network mechanisms.",
+        components: ["NUnit Fixtures", "Data-Driven Scenarios", "Test Assertions"],
+        description:
+          "Declarative business intent decoupled from DOM or underlying network mechanisms.",
       },
       {
         layer: "Layer 02: Framework Core",
-        components: ["Driver Lifecycle Factory", "Configuration & Environment Manager", "Synchronization Engine"],
-        description: "Standardized orchestration handling cross-browser lifecycles and thread-safe execution.",
+        components: ["Driver Lifecycle", "Configuration Management", "Synchronization Engine"],
+        description:
+          "Thread-safe browser lifecycle management with explicit auto-synchronization guards.",
       },
       {
-        layer: "Layer 03: Reusable Domain Libraries",
-        components: ["Page Object Models", "C# API Client Handlers", "SQL Server Data Validation Helpers"],
-        description: "Shared engineering components eliminating duplicate code and locator drift.",
+        layer: "Layer 03: Reusable Components",
+        components: ["Page Abstractions (POM)", "REST API Clients", "SQL Server Validation"],
+        description:
+          "High-reusability modules that prevent locator duplication and verify data consistency.",
       },
       {
-        layer: "Layer 04: Execution & CI/CD Telemetry",
-        components: ["Azure DevOps / Jenkins Pipelines", "Jira & Rally Sync Services", "Real-time Quality Dashboards"],
-        description: "Continuous feedback loops gating deployments and surfacing defect trends.",
+        layer: "Layer 04: Execution",
+        components: ["Parallel Test Execution", "Failure Evidence", "Runtime Error Handling"],
+        description:
+          "High-throughput concurrent test execution with automated screenshot and state capture.",
       },
+      {
+        layer: "Layer 05: Integration",
+        components: ["CI/CD Pipeline Feedback", "Issue Synchronization", "Quality Reporting"],
+        description:
+          "Direct integration into Azure DevOps/Jenkins and automated issue syncing to Jira/Rally.",
+      },
+    ],
+    engineeringThemes: [
+      "C# / .NET",
+      "Selenium WebDriver",
+      "NUnit",
+      "REST APIs",
+      "SQL Server",
+      "CI/CD Integration",
+      "Jira / Rally",
     ],
     technologies: [
       "C#",
       ".NET",
       "Selenium WebDriver",
       "NUnit",
-      "Postman / REST APIs",
+      "REST APIs",
       "SQL Server",
       "Azure DevOps",
       "Jenkins",
-      "Jira",
-      "Rally",
+      "Jira / Rally",
     ],
     outcomes: [
-      "Reported approximately 50% reduction in test script development time through component reusability.",
-      "Enabled 20+ manual testers to independently author and trigger automated test suites via no-code tooling.",
-      "Delivered reliable regression coverage across high-frequency enterprise release cycles.",
+      "Approximately 50% reduction in test-script development time through reusable components.",
+      "Enabled 20+ manual testers to execute automated suites through no-code tooling.",
+      "Sustained stable regression execution across enterprise releases.",
     ],
     confidentialityNote:
-      "Enterprise framework architecture implemented across production systems. Internal class structures and proprietary client configurations are represented at an architectural level to preserve intellectual property.",
+      "Internal class structures and proprietary client configurations are represented at an architectural level to preserve intellectual property.",
   },
 ];
+
+export const LOW_CODE_ENABLEMENT: CaseStudy = {
+  id: "low-code-automation-enablement",
+  number: "04",
+  category: "Internal Platforms · Workflow Engineering",
+  title: "Low-Code Automation Enablement",
+  headline: "Making automation accessible beyond code authors.",
+  status: "Internal Platform",
+  statusBadge: "Internal Platform / Enablement",
+  summary:
+    "Internal low-code solutions designed to let manual testers create or execute automated checks through an approachable interface, reducing the need for every tester to write automation code.",
+  problem:
+    "Automation adoption can be limited when test execution depends on a small group of engineers who write and maintain scripts.",
+  approach:
+    "Reusable automation capabilities are exposed through simpler workflows and interfaces so a wider testing group can participate in automated execution.",
+  engineeringThemes: [
+    "No-code / low-code tooling",
+    "Self-service test execution",
+    "Reusable action blocks",
+    "Cross-functional enablement",
+  ],
+  technologies: [
+    "Low-Code Systems",
+    "Selenium Abstractions",
+    "Action Block DSL",
+    "Self-Service Runner",
+    "Jira Integration",
+  ],
+  outcomes: [
+    "Enabled 20+ manual testers to independently execute automated tests.",
+    "Expanded automation adoption beyond dedicated automation engineers.",
+    "Accelerated team-wide regression test turnaround.",
+  ],
+  confidentialityNote:
+    "Proprietary workflow interfaces and internal orchestration details are abstracted.",
+};

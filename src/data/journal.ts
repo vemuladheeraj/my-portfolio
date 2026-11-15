@@ -1,36 +1,38 @@
-export interface JournalArticleIdea {
+export interface ArticleOutlineSection {
+  sectionTitle: string;
+  points: string[];
+}
+
+export interface JournalArticle {
   id: string;
   number: string;
   title: string;
   topic: string;
-  status: "Draft Article Idea" | "Outline in Progress" | "Concept Note";
-  readTimeEstimate: string;
-  abstract: string;
-  outline: {
-    sectionTitle: string;
-    points: string[];
-  }[];
+  status: "Idea" | "Draft" | "Published";
+  estimatedReadTime: string;
+  summary: string;
+  outline: ArticleOutlineSection[];
   keyTakeaways: string[];
   targetAudience: string;
 }
 
-export const JOURNAL_IDEAS: JournalArticleIdea[] = [
+export const JOURNAL_ARTICLES: JournalArticle[] = [
   {
     id: "scalable-selenium-csharp",
     number: "01",
-    title: "Designing Scalable Selenium Automation Frameworks with C#",
+    title: "Designing scalable Selenium automation frameworks with C#",
     topic: "Architecture & .NET",
-    status: "Draft Article Idea",
-    readTimeEstimate: "8 min read (Planned)",
-    abstract:
+    status: "Draft",
+    estimatedReadTime: "8 min read (Planned)",
+    summary:
       "A deep architectural exploration of how to structure C# Selenium frameworks for enterprise-grade scalability, decoupling test fixtures from underlying WebDriver instances and establishing robust dependency injection patterns.",
     outline: [
       {
         sectionTitle: "I. The Anatomy of Enterprise Test Suites",
         points: [
-          "Pitfalls of monolithic test runner classes.",
-          "Thread safety and ParallelScope considerations in NUnit.",
-          "Separation of concerns between Page Objects, Fluent Actions, and Assertions.",
+          "Pitfalls of monolithic test runner classes and static shared state.",
+          "Thread safety and ParallelScope considerations in NUnit runners.",
+          "Separation of concerns: Page Objects, Fluent Actions, and Assertions.",
         ],
       },
       {
@@ -54,22 +56,22 @@ export const JOURNAL_IDEAS: JournalArticleIdea[] = [
       "Dynamic polling strategies reduce flakiness by up to 90% compared to arbitrary sleeps.",
       "Decoupled architecture allows upgrading browser engines without rewriting business test logic.",
     ],
-    targetAudience: "SDETs, Test Automation Architects, and .NET Quality Engineers",
+    targetAudience: "Engineers, Architects, and .NET Technical Leads",
   },
   {
     id: "engineering-reliable-ui-automation",
     number: "02",
-    title: "Engineering Reliable UI Automation",
+    title: "Engineering reliable UI automation",
     topic: "Engineering Discipline",
-    status: "Draft Article Idea",
-    readTimeEstimate: "7 min read (Planned)",
-    abstract:
+    status: "Draft",
+    estimatedReadTime: "7 min read (Planned)",
+    summary:
       "Why UI tests fail unpredictably, and how disciplined engineering principles—deterministic state setup, locator durability, and synchronization guards—eliminate flakiness.",
     outline: [
       {
         sectionTitle: "I. Root Causes of UI Test Instability",
         points: [
-          "Asynchronous state transitions in modern reactive SPAs.",
+          "Asynchronous state transitions in modern reactive single-page apps.",
           "Network latency variance and third-party script delays.",
           "Brittle CSS/XPath selectors tied to visual layouts instead of semantic contracts.",
         ],
@@ -87,16 +89,16 @@ export const JOURNAL_IDEAS: JournalArticleIdea[] = [
       "State setup through APIs significantly accelerates suite runtime and removes flaky UI setup paths.",
       "Semantic and accessible locators survive UI redesigns far better than structural DOM paths.",
     ],
-    targetAudience: "Quality Engineers and Frontend Automation Developers",
+    targetAudience: "Full-Stack Developers, SDETs, and Frontend Engineers",
   },
   {
     id: "test-requirements-to-ai-automation",
     number: "03",
-    title: "From Test Requirements to AI-Generated Automation",
-    topic: "AI in Testing",
-    status: "Draft Article Idea",
-    readTimeEstimate: "10 min read (Planned)",
-    abstract:
+    title: "From test requirements to AI-assisted automation",
+    topic: "Applied AI",
+    status: "Draft",
+    estimatedReadTime: "10 min read (Planned)",
+    summary:
       "Bridging the divide between user story specifications and executable code through autonomous agents, contextual DOM exploration, and resilient locator synthesis.",
     outline: [
       {
@@ -119,16 +121,16 @@ export const JOURNAL_IDEAS: JournalArticleIdea[] = [
       "AI is most potent as an accelerator for locator discovery and boilerplate synthesis.",
       "Strict schema enforcement is mandatory to prevent hallucinated assertions.",
     ],
-    targetAudience: "Automation Architects, QA Directors, and AI Tooling Researchers",
+    targetAudience: "Solutions Architects, Engineering Managers, and Applied AI Researchers",
   },
   {
     id: "intelligent-defect-reporting",
     number: "04",
-    title: "Intelligent Defect Reporting and Browser Diagnostics",
-    topic: "Tooling & Diagnostics",
-    status: "Draft Article Idea",
-    readTimeEstimate: "6 min read (Planned)",
-    abstract:
+    title: "Building useful browser diagnostics for defect reporting",
+    topic: "Developer Tooling",
+    status: "Idea",
+    estimatedReadTime: "6 min read (Planned)",
+    summary:
       "How capturing in-flight browser telemetry, console exceptions, and network waterfalls transforms vague bug tickets into reproducible, high-context developer reports.",
     outline: [
       {
@@ -150,16 +152,16 @@ export const JOURNAL_IDEAS: JournalArticleIdea[] = [
       "Full network and console telemetry eliminates over 70% of defect triage ambiguity.",
       "Automated Jira payload formatting guarantees consistent bug report standards.",
     ],
-    targetAudience: "QA Leads, Engineering Managers, and Frontend Developers",
+    targetAudience: "Engineering Leads, QA Leads, and Internal Tool Developers",
   },
   {
     id: "selenium-vs-playwright-dotnet",
     number: "05",
-    title: "Selenium vs Playwright with .NET",
+    title: "Selenium vs Playwright with .NET: a hands-on comparison",
     topic: "Hands-on Benchmarks",
-    status: "Draft Article Idea",
-    readTimeEstimate: "9 min read (Planned)",
-    abstract:
+    status: "Idea",
+    estimatedReadTime: "9 min read (Planned)",
+    summary:
       "An objective, hands-on comparison of traditional Selenium WebDriver vs Microsoft Playwright within the C#/.NET ecosystem, examining execution speed, auto-waiting, and architecture.",
     outline: [
       {
@@ -177,29 +179,21 @@ export const JOURNAL_IDEAS: JournalArticleIdea[] = [
           "Tracing, video recording, and snapshot debugging workflows.",
         ],
       },
-      {
-        sectionTitle: "III. Migration Considerations",
-        points: [
-          "When it makes sense to migrate legacy enterprise suites.",
-          "Coexistence strategies within enterprise test infrastructures.",
-        ],
-      },
     ],
     keyTakeaways: [
       "Playwright offers superior built-in auto-waiting and modern async ergonomics.",
       "Selenium retains massive enterprise ecosystem stability, legacy grid compatibility, and proven track records.",
-      "Architecture selection must be dictated by project maturity, team skill sets, and infrastructure constraints.",
     ],
-    targetAudience: "SDETs, .NET Architects, and Engineering Leadership evaluating test stacks",
+    targetAudience: "Engineering Architects and .NET Developers evaluating test stacks",
   },
   {
     id: "maintainable-automation-frameworks",
     number: "06",
-    title: "Building Maintainable Automation Frameworks",
+    title: "Building maintainable automation frameworks with software design principles",
     topic: "Software Design",
-    status: "Draft Article Idea",
-    readTimeEstimate: "8 min read (Planned)",
-    abstract:
+    status: "Idea",
+    estimatedReadTime: "8 min read (Planned)",
+    summary:
       "Treating test code as first-class production software: applying SOLID principles, DRY, and clean architecture patterns to prevent framework decay.",
     outline: [
       {
@@ -210,7 +204,7 @@ export const JOURNAL_IDEAS: JournalArticleIdea[] = [
         ],
       },
       {
-        sectionTitle: "II. Design Patterns for SDETs",
+        sectionTitle: "II. Design Patterns for Automation",
         points: [
           "Beyond standard Page Object: Component Object Models and Screenplay patterns.",
           "Builder pattern for readable test data construction.",
@@ -221,38 +215,38 @@ export const JOURNAL_IDEAS: JournalArticleIdea[] = [
       "Applying clean software engineering standards directly to test code reduces long-term maintenance costs.",
       "Modular component encapsulation keeps locator changes isolated to single files.",
     ],
-    targetAudience: "All Quality Engineers, Automation Developers, and Engineering Leads",
+    targetAudience: "Software Engineers, System Architects, and Quality Engineers",
   },
   {
     id: "evolution-qa-to-qe",
     number: "07",
-    title: "The Evolution from Test Automation to Quality Engineering",
+    title: "The evolution from test automation to broader engineering solutions",
     topic: "Industry Perspective",
-    status: "Draft Article Idea",
-    readTimeEstimate: "7 min read (Planned)",
-    abstract:
-      "A reflective perspective on how the role of the tester has transformed over the past decade—from manual verification to automated checks, and now to holistic quality engineering strategy.",
+    status: "Idea",
+    estimatedReadTime: "7 min read (Planned)",
+    summary:
+      "A reflective perspective on how the role of the automation engineer has expanded into systems architecture, internal tooling, and intelligent workflow acceleration.",
     outline: [
       {
         sectionTitle: "I. The Historical Shift",
         points: [
-          "The transition from end-of-cycle manual QA to continuous automated regression.",
-          "Why automation scripts alone do not guarantee software quality.",
+          "The transition from isolated test script authoring to platform engineering.",
+          "Why automation scripts alone do not solve engineering bottlenecks.",
         ],
       },
       {
-        sectionTitle: "II. The Modern Quality Engineer",
+        sectionTitle: "II. The Solutions Architect Mindset",
         points: [
-          "Partnering with architects early in system design (Shift-Left).",
-          "Building internal developer platforms and no-code tools to democratize testing.",
-          "Harnessing AI to augment human exploratory insight.",
+          "Identifying friction points across the developer feedback loop.",
+          "Building internal developer platforms and no-code tools to democratize capabilities.",
+          "Applying AI to remove repetitive friction while retaining human oversight.",
         ],
       },
     ],
     keyTakeaways: [
-      "Quality Engineering is about building systems that make reliable software easier to construct.",
-      "The highest leverage SDETs build tools that enable the entire organization to deliver with confidence.",
+      "Modern engineering is about building systems that make reliable software easier to construct.",
+      "The highest leverage engineers build tools that enable the entire organization to deliver with confidence.",
     ],
-    targetAudience: "Software Engineers, Product Managers, and Quality Leadership",
+    targetAudience: "Engineering Leaders, Architects, and Senior Engineers",
   },
 ];

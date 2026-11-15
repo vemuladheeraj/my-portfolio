@@ -9,8 +9,8 @@ import { ForegroundHUD } from './components/ForegroundHUD';
 import { Hero } from './sections/Hero';
 import { About } from './sections/About';
 import { Expertise } from './sections/Expertise';
-import { Experience } from './sections/Experience';
 import { FeaturedCaseStudies } from './sections/FeaturedCaseStudies';
+import { Experience } from './sections/Experience';
 import { EngineeringLab } from './sections/EngineeringLab';
 import { Achievements } from './sections/Achievements';
 import { Journal } from './sections/Journal';
@@ -20,11 +20,15 @@ import { Contact } from './sections/Contact';
 const SECTIONS = [
   'hero',
   'about',
+  'capabilities',
   'expertise',
-  'experience',
   'work',
+  'experience',
   'lab',
+  'recognition',
+  'notes',
   'journal',
+  'beyond-engineering',
   'contact',
 ];
 
@@ -33,11 +37,13 @@ export function App() {
   const activeSection = useActiveSection(SECTIONS, 0.25);
 
   const handleNavigate = (sectionId: string) => {
-    scrollTo(`#${sectionId}`, { offset: -60 });
+    // Handle aliases
+    const targetId = sectionId === 'capabilities' ? 'capabilities' : sectionId;
+    scrollTo(`#${targetId}`, { offset: -60 });
   };
 
   return (
-    <div className="bg-[#17191D] text-[#F4F4F5] min-h-screen flex flex-col selection:bg-[#A3E635] selection:text-[#17191D] overflow-x-hidden w-full relative">
+    <div className="bg-[#0B0D0F] text-[#F2F4F1] min-h-screen flex flex-col selection:bg-accent selection:text-[#17200C] overflow-x-hidden w-full relative">
       {/* Dynamic Interactive Neural/Constellation Background Canvas */}
       <InteractiveBackground />
 
@@ -47,30 +53,49 @@ export function App() {
       {/* Pinned Top Reading Progress */}
       <ScrollProgress />
 
-      {/* Primary Fixed Navigation (Focused on Professional Content) */}
+      {/* Primary Fixed Navigation */}
       <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
 
-      {/* Main Content Sections */}
+      {/* Main Content Sections adhering to IA Specification */}
       <main className="flex-1 w-full overflow-x-hidden relative z-10">
+        {/* 1. Hero */}
         <Hero
           onExploreWork={() => handleNavigate('work')}
           onConnect={() => handleNavigate('contact')}
         />
+
+        {/* 2. Short introduction / positioning */}
         <About />
+
+        {/* 3. Capability pillars */}
         <Expertise />
-        <Experience />
+
+        {/* 4. Selected engineering work */}
         <FeaturedCaseStudies />
+
+        {/* 5. Career timeline */}
+        <Experience />
+
+        {/* 6. Independent engineering lab */}
         <EngineeringLab />
+
+        {/* 7. Recognition and impact */}
         <Achievements />
+
+        {/* 8. Notes / writing */}
         <Journal />
+
+        {/* 9. Beyond engineering */}
         <BeyondEngineering />
+
+        {/* 10. Contact */}
         <Contact />
       </main>
 
-      {/* Foreground Studio Telemetry HUD Dock */}
+      {/* Foreground Telemetry HUD Dock */}
       <ForegroundHUD activeSection={activeSection} />
 
-      {/* Premium Studio Footer */}
+      {/* 11. Footer */}
       <Footer onNavigate={handleNavigate} />
     </div>
   );

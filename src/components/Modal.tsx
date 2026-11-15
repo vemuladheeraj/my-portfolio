@@ -44,7 +44,7 @@ export const Modal: React.FC<ModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-[#121417]/85 backdrop-blur-md transition-opacity duration-300"
+        className="fixed inset-0 bg-[#0B0D0F]/88 backdrop-blur-md transition-opacity duration-300"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -54,28 +54,28 @@ export const Modal: React.FC<ModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
-        className="relative z-10 w-full max-w-4xl max-h-[90vh] bg-[#1E2127] border border-border-subtle rounded-sm shadow-2xl flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200"
+        className="relative z-10 w-full max-w-4xl max-h-[90vh] bg-[#121619] border border-[#2A3335] rounded-xs shadow-2xl flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200"
       >
         {/* Modal Header */}
-        <div className="p-6 md:p-8 border-b border-border-subtle flex items-start justify-between bg-[#191C21]">
+        <div className="p-6 md:p-8 border-b border-[#2A3335] flex items-start justify-between bg-[#0B0D0F]/95">
           <div className="pr-4">
             {badge && (
               <span className="inline-block font-mono text-xs uppercase tracking-wider text-accent mb-2">
                 {badge}
               </span>
             )}
-            <h2 id="modal-title" className="text-xl md:text-2xl font-bold text-text-primary tracking-tight">
+            <h2 id="modal-title" className="text-xl md:text-2xl font-bold text-[#F2F4F1] tracking-tight font-display">
               {title}
             </h2>
             {subtitle && (
-              <p className="text-sm text-text-secondary mt-1 font-normal">
+              <p className="text-sm text-[#A0AAA7] mt-1 font-normal">
                 {subtitle}
               </p>
             )}
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-text-muted hover:text-text-primary hover:bg-[#252A32] rounded-sm transition-colors"
+            className="p-2 text-[#A0AAA7] hover:text-[#F2F4F1] hover:bg-[#1A2024] rounded-xs transition-colors focus:outline-none focus:ring-1 focus:ring-accent"
             aria-label="Close dialog"
           >
             <X className="w-5 h-5" />

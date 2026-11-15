@@ -1,30 +1,32 @@
 import React, { useState } from 'react';
-import { EXPERTISE_DOMAINS } from '../data/expertise';
-import { StatusBadge } from '../components/StatusBadge';
-import { Layers, Bot, Cpu, FlaskConical, CheckCircle2, AlertCircle } from 'lucide-react';
+import { CAPABILITY_PILLARS } from '../data/expertise';
+import { Wrench, Bot, Layers, CheckCircle2, ShieldCheck } from 'lucide-react';
 
 export const Expertise: React.FC = () => {
-  const [activeDomainId, setActiveDomainId] = useState<string>(EXPERTISE_DOMAINS[0].id);
+  const [activePillarId, setActivePillarId] = useState<string>(CAPABILITY_PILLARS[0].id);
 
-  const activeDomain =
-    EXPERTISE_DOMAINS.find((d) => d.id === activeDomainId) || EXPERTISE_DOMAINS[0];
+  const activePillar =
+    CAPABILITY_PILLARS.find((p) => p.id === activePillarId) || CAPABILITY_PILLARS[0];
 
-  const getDomainIcon = (id: string) => {
+  const getPillarIcon = (id: string) => {
     switch (id) {
-      case 'automation-architecture':
-        return Layers;
-      case 'ai-driven-testing':
+      case 'engineering-tools':
+        return Wrench;
+      case 'ai-intelligent-systems':
         return Bot;
-      case 'quality-strategy':
-        return Cpu;
-      case 'engineering-experiments':
+      case 'software-automation-architecture':
+        return Layers;
+      case 'quality-delivery-engineering':
       default:
-        return FlaskConical;
+        return ShieldCheck;
     }
   };
 
   return (
-    <section id="expertise" className="py-32 border-t border-border-subtle/80 bg-[#15171B] relative">
+    <section id="capabilities" className="py-32 border-t border-[#2A3335] bg-[#0B0D0F] relative">
+      {/* Anchor bridge for backwards compatibility with tests / links */}
+      <span id="expertise" className="sr-only">Capabilities</span>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -32,60 +34,68 @@ export const Expertise: React.FC = () => {
           <div>
             <div className="flex items-center gap-2 mb-3">
               <span className="font-mono text-xs text-accent uppercase tracking-[0.2em] font-semibold">
-                // 02 — Technical Domains
+                02 --- WHAT I WORK ON
               </span>
             </div>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-text-primary">
-              Engineering Capabilities
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-[#F2F4F1] font-display">
+              Four connected engineering disciplines.
             </h2>
           </div>
-          <p className="text-sm font-mono text-text-secondary max-w-md leading-relaxed">
-            Four specialized disciplines developed across 12 years of enterprise automation engineering and modern experimentation.
+          <p className="text-sm font-mono text-[#A0AAA7] max-w-md leading-relaxed">
+            Bridging architecture, implementation, automation, and developer productivity across the engineering lifecycle.
           </p>
         </div>
 
-        {/* Editorial 2-Column Showcase */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        {/* 4 Pillars Interactive Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           
-          {/* Left Column: Domain Selector Menu */}
+          {/* Pillar Selector Nav */}
           <div className="lg:col-span-4 space-y-3">
-            <span className="text-[11px] font-mono text-text-muted uppercase tracking-widest block mb-4">
-              Select Core Discipline
+            <span className="text-[11px] font-mono text-[#727D7B] uppercase tracking-widest block mb-4">
+              Select Discipline
             </span>
 
-            {EXPERTISE_DOMAINS.map((domain) => {
-              const Icon = getDomainIcon(domain.id);
-              const isActive = activeDomainId === domain.id;
+            {CAPABILITY_PILLARS.map((pillar) => {
+              const Icon = getPillarIcon(pillar.id);
+              const isActive = activePillarId === pillar.id;
+
               return (
                 <button
-                  key={domain.id}
-                  onClick={() => setActiveDomainId(domain.id)}
-                  className={`w-full text-left p-5 rounded-sm transition-all duration-300 relative group flex items-start gap-4 ${
+                  key={pillar.id}
+                  onClick={() => setActivePillarId(pillar.id)}
+                  className={`w-full text-left p-5 rounded-xs transition-all duration-200 relative group flex items-start gap-4 border focus:outline-none focus:ring-1 focus:ring-accent ${
                     isActive
-                      ? 'bg-[#1D2129] border-l-2 border-accent text-text-primary shadow-lg'
-                      : 'hover:bg-[#181B22] border-l-2 border-transparent text-text-secondary'
+                      ? 'bg-[#121619] border-accent shadow-lg text-[#F2F4F1]'
+                      : 'bg-[#0B0D0F] border-[#2A3335] hover:border-accent/40 hover:bg-[#121619]/60 text-[#A0AAA7]'
                   }`}
                 >
-                  <Icon
-                    className={`w-5 h-5 shrink-0 mt-0.5 transition-colors ${
-                      isActive ? 'text-accent' : 'text-text-muted group-hover:text-text-primary'
+                  <div
+                    className={`p-2 rounded-xs border transition-colors ${
+                      isActive
+                        ? 'bg-[#1A2024] border-accent text-accent'
+                        : 'bg-[#121619] border-[#2A3335] text-[#727D7B] group-hover:text-[#F2F4F1]'
                     }`}
-                  />
+                  >
+                    <Icon className="w-5 h-5 shrink-0" />
+                  </div>
+
                   <div className="space-y-1">
-                    <div className="flex items-center gap-2">
-                      <span className={`text-[10px] font-mono uppercase tracking-widest ${
-                        isActive ? 'text-accent font-semibold' : 'text-text-muted'
-                      }`}>
-                        DOMAIN {domain.number}
-                      </span>
-                    </div>
-                    <h3 className={`text-base font-bold tracking-tight ${
-                      isActive ? 'text-text-primary' : 'text-text-secondary group-hover:text-text-primary'
-                    }`}>
-                      {domain.title}
+                    <span
+                      className={`text-[10px] font-mono uppercase tracking-widest block ${
+                        isActive ? 'text-accent font-semibold' : 'text-[#727D7B]'
+                      }`}
+                    >
+                      PILLAR 0{pillar.number}
+                    </span>
+                    <h3
+                      className={`text-base font-bold tracking-tight font-display ${
+                        isActive ? 'text-[#F2F4F1]' : 'text-[#A0AAA7] group-hover:text-[#F2F4F1]'
+                      }`}
+                    >
+                      {pillar.title}
                     </h3>
-                    <p className="text-xs text-text-muted font-mono">
-                      {domain.subtitle}
+                    <p className="text-xs text-[#727D7B] font-mono line-clamp-1">
+                      {pillar.subtitle}
                     </p>
                   </div>
                 </button>
@@ -93,80 +103,83 @@ export const Expertise: React.FC = () => {
             })}
           </div>
 
-          {/* Right Column: Dynamic Deep-Dive Canvas */}
-          <div className="lg:col-span-8 bg-[#1A1D24] border border-border-subtle/80 rounded-sm p-8 sm:p-10 lg:p-12 relative overflow-hidden transition-all duration-300">
-            {/* Ambient subtle glow based on domain */}
-            <div className="absolute top-0 right-0 w-80 h-80 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
+          {/* Deep-Dive Canvas for Active Pillar */}
+          <div className="lg:col-span-8 bg-[#121619] border border-[#2A3335] rounded-xs p-8 sm:p-10 lg:p-12 relative overflow-hidden transition-all duration-300">
+            {/* Subtle corner light */}
+            <div className="absolute top-0 right-0 w-80 h-80 bg-accent/[0.04] rounded-full blur-3xl pointer-events-none" />
 
-            {/* Header of Active Domain */}
-            <div className="pb-8 border-b border-border-subtle/60 mb-8 space-y-3 relative z-10">
-              <div className="flex items-center justify-between gap-4">
-                <span className="text-xs font-mono uppercase tracking-widest text-accent font-semibold">
-                  DISCIPLINE 0{activeDomain.number} ARCHITECTURE
-                </span>
-                {activeDomain.badge && (
-                  <StatusBadge label={activeDomain.badge} variant="warning" />
-                )}
+            <div className="relative z-10 space-y-8">
+              {/* Header */}
+              <div className="border-b border-[#2A3335] pb-6">
+                <div className="flex items-center gap-3 mb-2">
+                  <span className="font-mono text-xs text-accent uppercase tracking-widest font-semibold">
+                    DISCIPLINE 0{activePillar.number}
+                  </span>
+                  <span className="text-[#3D494B]">•</span>
+                  <span className="font-mono text-xs text-[#A0AAA7] uppercase">
+                    {activePillar.subtitle}
+                  </span>
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-black text-[#F2F4F1] tracking-tight font-display mb-3">
+                  {activePillar.title}
+                </h3>
+                <p className="text-base text-[#A0AAA7] leading-relaxed max-w-2xl">
+                  {activePillar.description}
+                </p>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-text-primary tracking-tight">
-                {activeDomain.title}
-              </h3>
-
-              <p className="text-sm sm:text-base text-text-secondary leading-relaxed max-w-2xl">
-                {activeDomain.description}
-              </p>
-            </div>
-
-            {/* Important Scope Transparency Note */}
-            {activeDomain.importantNote && (
-              <div className="mb-8 p-4 bg-[#23271A] border border-accent/40 rounded-sm flex items-start gap-3">
-                <AlertCircle className="w-5 h-5 text-accent shrink-0 mt-0.5" />
-                <div>
-                  <span className="text-xs font-mono uppercase font-bold text-accent tracking-wider block mb-0.5">
-                    Scope & Verification Transparency
-                  </span>
-                  <p className="text-xs text-text-secondary leading-relaxed">
-                    {activeDomain.importantNote}
-                  </p>
+              {/* Focus Areas Pills */}
+              <div>
+                <span className="text-[11px] font-mono text-[#727D7B] uppercase tracking-wider block mb-3">
+                  Focus Areas:
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {activePillar.focusAreas.map((area) => (
+                    <span
+                      key={area}
+                      className="px-3 py-1 text-xs font-mono text-[#F2F4F1] bg-[#1A2024] border border-[#2A3335] rounded-xs"
+                    >
+                      {area}
+                    </span>
+                  ))}
                 </div>
               </div>
-            )}
 
-            {/* Capabilities Open Grid */}
-            <div className="space-y-6 mb-10">
-              <h4 className="text-xs font-mono uppercase tracking-widest text-text-primary font-bold">
-                Key Engineering Competencies
-              </h4>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {activeDomain.capabilities.map((cap) => (
-                  <div key={cap.name} className="space-y-1.5">
-                    <div className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-accent shrink-0" />
-                      <h5 className="text-sm font-bold text-text-primary">
-                        {cap.name}
-                      </h5>
-                    </div>
-                    <p className="text-xs text-text-secondary leading-relaxed pl-6">
-                      {cap.detail}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Curated Technology Stack (Clean Inline List, Not a Cluttered Badge Cloud) */}
-            <div className="pt-6 border-t border-border-subtle/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <span className="text-[11px] font-mono uppercase tracking-widest text-text-muted block mb-2">
-                  Verified Technologies & Frameworks
+              {/* Specific Engineering Capabilities */}
+              <div className="space-y-4 pt-2">
+                <span className="text-[11px] font-mono text-[#727D7B] uppercase tracking-wider block">
+                  Engineered Capabilities & Real-World Implementations:
                 </span>
-                <div className="flex flex-wrap items-center gap-2">
-                  {activeDomain.technologies.map((tech) => (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {activePillar.capabilities.map((cap, cIdx) => (
+                    <div
+                      key={cIdx}
+                      className="p-4 bg-[#1A2024] border border-[#2A3335] rounded-xs hover:border-accent/40 transition-colors"
+                    >
+                      <div className="flex items-center gap-2 mb-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-accent shrink-0" />
+                        <h4 className="text-xs font-bold text-[#F2F4F1] font-display">
+                          {cap.name}
+                        </h4>
+                      </div>
+                      <p className="text-xs text-[#A0AAA7] leading-relaxed">
+                        {cap.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Technologies */}
+              <div className="pt-6 border-t border-[#2A3335]">
+                <span className="text-[11px] font-mono text-[#727D7B] uppercase tracking-wider block mb-3">
+                  Technical Stack & Protocols:
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {activePillar.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="px-2.5 py-1 rounded-sm bg-[#16181F] border border-border-subtle/80 text-xs font-mono text-text-primary"
+                      className="px-2.5 py-1 text-[11px] font-mono text-accent bg-accent/10 border border-accent/25 rounded-xs"
                     >
                       {tech}
                     </span>
@@ -174,7 +187,6 @@ export const Expertise: React.FC = () => {
                 </div>
               </div>
             </div>
-
           </div>
 
         </div>

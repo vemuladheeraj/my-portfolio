@@ -3,263 +3,202 @@ export interface CapabilityItem {
   detail: string;
 }
 
-export interface ExpertiseDomain {
+export interface CapabilityPillar {
   id: string;
   number: string;
   title: string;
   subtitle: string;
   description: string;
+  focusAreas: string[];
   capabilities: CapabilityItem[];
   technologies: string[];
-  badge?: string;
-  importantNote?: string;
 }
 
-export interface SkillCategory {
-  category: string;
-  skills: string[];
-}
-
-export const RESUME_SKILLS: SkillCategory[] = [
+export const CAPABILITY_PILLARS: CapabilityPillar[] = [
   {
-    category: "Automation Architecture & Strategy",
-    skills: [
-      "Test Automation Architecture",
-      "Test Automation Strategy",
-      "Framework Design",
-      "QA Strategy",
-      "UI/API/Database Automation",
-      "End-to-End Business Process Automation",
-      "Reusable & Scalable Frameworks",
-      "Automation Governance",
-    ],
-  },
-  {
-    category: "Programming Languages",
-    skills: ["C#", "Java"],
-  },
-  {
-    category: "UI Automation",
-    skills: ["Selenium WebDriver", "Selenium Grid"],
-  },
-  {
-    category: "API Testing",
-    skills: ["Postman", "SOAP UI", "C# API Automation", "Rest-Assured"],
-  },
-  {
-    category: "Test Frameworks",
-    skills: ["NUnit", "MSTest"],
-  },
-  {
-    category: "Database & SQL",
-    skills: ["SQL Server", "SQL"],
-  },
-  {
-    category: "CI/CD & DevOps",
-    skills: [
-      "Azure DevOps",
-      "Jenkins",
-      "GitHub",
-      "TFS",
-      "CI/CD Pipeline Integration",
-    ],
-  },
-  {
-    category: "Test Management & ALM",
-    skills: ["Jira", "Rally"],
-  },
-  {
-    category: "Automation & Process Improvement",
-    skills: ["UiPath", "No-Code Automation", "Business Process Automation"],
-  },
-  {
-    category: "AI & Test Engineering",
-    skills: [
-      "AI Agents",
-      "AI-Assisted Test Automation",
-      "Requirement-to-Test Automation",
-      "Intelligent Locator Discovery",
-      "AI-Assisted QA Utilities",
-      "AI-Driven Visual Validation",
-      "Image Comparison",
-    ],
-  },
-  {
-    category: "Testing & Methodologies",
-    skills: [
-      "Functional Testing",
-      "Regression Testing",
-      "Integration Testing",
-      "SIT",
-      "UAT",
-      "Agile",
-      "Scrum",
-      "Shift-Left Testing",
-      "Continuous Testing",
-    ],
-  },
-];
-
-export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
-  {
-    id: "automation-architecture",
+    id: "engineering-tools",
     number: "01",
-    title: "Automation Architecture & Strategy",
-    subtitle: "Enterprise Framework Engineering",
+    title: "Engineering Tools & Platforms",
+    subtitle: "Internal Tools & Developer Productivity",
     description:
-      "Designing modular, maintainable, and high-throughput automation infrastructures engineered for multi-tier enterprise systems across UI, API, and database layers.",
+      "Building internal tools, utilities, browser extensions, and workflow integrations that remove repetitive work and make useful capabilities accessible to more people.",
+    focusAreas: [
+      "Internal tools",
+      "Developer productivity",
+      "Browser extensions",
+      "Workflow integration",
+      "Low-code platforms",
+    ],
     capabilities: [
       {
-        name: "Test Automation Architecture",
-        detail: "Decoupled architectural patterns separating test intent, business logic, element interaction, and test harness execution.",
+        name: "Browser Diagnostic Extensions",
+        detail:
+          "Telemetry tools recording user interaction steps, console logs, and network events into structured, reproducible issue reports.",
       },
       {
-        name: "Reusable Framework Design",
-        detail: "Custom core libraries standardizing driver management, dynamic synchronization, config binding, and robust error recovery.",
+        name: "Low-Code & Self-Service Tooling",
+        detail:
+          "Accessible interfaces and abstractions enabling manual testers and team members to author and execute automated suites without code friction.",
       },
       {
-        name: "Scalable Automation Solutions",
-        detail: "Architected test suites structured for high concurrency, parallel test runner execution, and enterprise cross-browser environments.",
+        name: "Workflow & ALM Bridges",
+        detail:
+          "Seamless background utilities connecting client submissions and test outputs directly to Jira and Rally through robust REST APIs.",
       },
       {
-        name: "Automation Strategy & Governance",
-        detail: "Framework maintainability guidelines, coding standards, peer review checklists, and regression governance across distributed engineering teams.",
-      },
-      {
-        name: "UI / API / Database Automation",
-        detail: "End-to-end full stack validation spanning Selenium, Postman/C# API automation, and SQL Server data integrity verification.",
-      },
-      {
-        name: "Business Process Automation",
-        detail: "Automating enterprise Change Request workflows and administrative bridges using UiPath and custom background services.",
+        name: "Developer Velocity Utilities",
+        detail:
+          "Lightweight command-line scripts and mock utilities for rapid local environment checks, synthetic data generation, and API diffing.",
       },
     ],
-    technologies: ["C#", "Java", "Selenium WebDriver", "NUnit", "MSTest", "SQL Server", "UiPath"],
+    technologies: [
+      "Browser Extensions",
+      "JavaScript / DOM Events",
+      "REST APIs",
+      "Jira / Rally APIs",
+      "PowerShell",
+      "C# CLI",
+      "Low-Code Platforms",
+    ],
   },
   {
-    id: "ai-driven-testing",
+    id: "ai-intelligent-systems",
     number: "02",
-    title: "AI-Driven Test Engineering",
-    subtitle: "Intelligent Testing & Automation Agents",
+    title: "AI & Intelligent Systems",
+    subtitle: "Applied AI & Agentic Workflows",
     description:
-      "Pioneering autonomous quality tooling, intelligent locator resolution heuristics, visual validation, and requirement-to-code pipelines.",
+      "Exploring practical AI applications that connect natural-language intent with structured engineering workflows, including AI-assisted test design and automation generation.",
+    focusAreas: [
+      "AI-assisted workflows",
+      "LLM integration",
+      "Agentic prototypes",
+      "Test generation",
+      "Structured outputs",
+    ],
     capabilities: [
       {
-        name: "AI-Powered Test Automation Agents",
-        detail: "Autonomous workflow agents that convert human-readable test requirements and templates directly into executable automation scripts.",
-      },
-      {
-        name: "Requirement-to-Test Automation",
-        detail: "Parsing natural language test specifications, identifying UI elements, and synthesizing executable test actions.",
+        name: "Requirement-to-Code Pipeline",
+        detail:
+          "Autonomous workflows interpreting user stories and templates to navigate target apps and synthesize executable code.",
       },
       {
         name: "Intelligent Locator Discovery",
-        detail: "Context-aware DOM inspection evaluating hierarchy, accessibility trees, and visual attributes to synthesize resilient selectors.",
+        detail:
+          "Heuristic DOM analysis examining visual boundaries, accessibility trees, and structural stability to generate resilient selectors.",
       },
       {
-        name: "AI-Assisted QA Utilities",
-        detail: "Browser extensions and tooling capturing reproduction steps, user actions, error details, and logs into structured Jira defects.",
+        name: "AI Test Scenario Synthesis",
+        detail:
+          "Prompt architectures expanding brief acceptance criteria into combinatorial edge cases and JSON schema-constrained test matrices.",
       },
       {
-        name: "AI-Driven Visual Validation",
-        detail: "Capturing UI screenshots through Selenium and detecting layout discrepancies using pixel-differential image comparison.",
-      },
-      {
-        name: "Autonomous Defect Creation",
-        detail: "Automated pipelines translating client submissions into structured defects in Rally and Jira without manual overhead.",
+        name: "Computer Vision UI Validation",
+        detail:
+          "Pixel-differential image comparison models detecting unexpected visual regressions and layout shifts across viewport breakpoints.",
       },
     ],
     technologies: [
-      "AI Agents",
-      "Requirement-to-Code",
-      "Intelligent Locators",
-      "Visual Validation",
-      "Image Comparison",
-      "Browser Extensions",
+      "AI Automation Agents",
+      "LLM Prompting",
+      "JSON Schema",
+      "DOM Heuristics",
+      "Computer Vision",
+      "TypeScript",
+      "Python Prototyping",
     ],
   },
   {
-    id: "quality-strategy",
+    id: "software-automation-architecture",
     number: "03",
-    title: "Quality Engineering Strategy",
-    subtitle: "Enterprise Delivery & Velocity Governance",
+    title: "Software & Automation Architecture",
+    subtitle: "Clean Abstractions & Scalable Execution",
     description:
-      "Defining organizational quality gates, risk-based regression prioritization, and shift-left practices across multi-squad programs.",
+      "Designing reusable, maintainable systems across browser, API, and data layers, with an emphasis on clean abstractions, reliability, and scalable execution.",
+    focusAreas: [
+      "C# / .NET",
+      "Selenium",
+      "NUnit",
+      "Playwright exploration",
+      "REST APIs",
+      "SQL Server",
+    ],
     capabilities: [
       {
-        name: "QA Strategy & Shift-Left",
-        detail: "Embedding test automation into sprint planning, user story acceptance criteria, and early design reviews.",
+        name: "Layered Architectural Patterns",
+        detail:
+          "Strict separation of concerns isolating test intent, Page Object Models, configuration management, and execution engines.",
       },
       {
-        name: "Release Health Dashboards",
-        detail: "Interactive metrics dashboards tracking execution pass-rates, flaky test trends, defect leakage, and deployment readiness.",
+        name: "Resilient Synchronization Core",
+        detail:
+          "Dynamic polling guards, explicit waiting policies, and custom stale-element recovery replacing arbitrary sleep anti-patterns.",
       },
       {
-        name: "Continuous Testing & CI/CD",
-        detail: "Automating headless regression gates within Azure DevOps and Jenkins triggered on pull requests and nightly builds.",
+        name: "High-Concurrency Parallel Harnesses",
+        detail:
+          "Thread-safe driver factories engineered for concurrent test runner execution across distributed CI/CD grid nodes.",
       },
       {
-        name: "Defect Triage & Resolution",
-        detail: "Cross-functional leadership coordinating between developers, product owners, and business users during UAT and release freezes.",
+        name: "Full-Stack Data & API Validation",
+        detail:
+          "Integrated RESTful client handlers and direct SQL Server transactional verification ensuring end-to-end data integrity.",
+      },
+    ],
+    technologies: [
+      "C#",
+      ".NET",
+      "Selenium WebDriver",
+      "NUnit",
+      "Playwright .NET",
+      "REST APIs",
+      "SQL Server",
+      "Object-Oriented Design",
+    ],
+  },
+  {
+    id: "quality-delivery-engineering",
+    number: "04",
+    title: "Quality & Delivery Engineering",
+    subtitle: "Enterprise Delivery & Regression Strategy",
+    description:
+      "Applying quality engineering practices across the development lifecycle, helping teams improve feedback, regression confidence, diagnostics, and delivery workflows.",
+    focusAreas: [
+      "Test strategy",
+      "UI / API / database validation",
+      "CI/CD integration",
+      "Regression engineering",
+      "Defect diagnostics",
+    ],
+    capabilities: [
+      {
+        name: "Shift-Left Quality Strategy",
+        detail:
+          "Partnering early in sprint planning and design stages to establish testability, risk profiles, and acceptance test vectors.",
       },
       {
-        name: "End-to-End Business Integration",
-        detail: "Validating complex third-party workflows, data pipelines, and high-risk regulatory processes under strict compliance.",
+        name: "Continuous CI/CD Delivery Gates",
+        detail:
+          "Automated headless regression checks integrated into Azure DevOps and Jenkins pipelines triggered on PR commits.",
       },
       {
-        name: "Zero Defect Leakage",
-        detail: "Robust regression suites consistently preventing critical escapes into production environments across enterprise releases.",
+        name: "Defect Diagnostics & Triage",
+        detail:
+          "Rapid root-cause triage isolating whether issues stem from frontend state drift, downstream API failures, or database schemas.",
+      },
+      {
+        name: "Zero Defect Leakage Governance",
+        detail:
+          "Disciplined test pyramids protecting critical enterprise business workflows and maintaining zero critical production escapes.",
       },
     ],
     technologies: [
       "Azure DevOps",
       "Jenkins",
-      "GitHub",
-      "TFS",
+      "GitHub Actions",
       "Jira",
       "Rally",
-      "CI/CD Integration",
-    ],
-  },
-  {
-    id: "no-code-automation",
-    number: "04",
-    title: "Engineering Experiments & No-Code",
-    subtitle: "Engineering Experiments & Self-Service Tooling",
-    description:
-      "Empowering manual testers, business analysts, and domain experts to build and execute automated test suites without code friction.",
-    capabilities: [
-      {
-        name: "No-Code Automation Platforms",
-        detail: "Intuitive keyword and action abstraction layers enabling 20+ manual testers to independently author automated suites.",
-      },
-      {
-        name: "Defect Automation Services",
-        detail: "Processing client submissions from internal tools and automatically generating structured defect records in ALM platforms.",
-      },
-      {
-        name: "Change Request (CR) Automation",
-        detail: "UiPath RPA robots converting manual 2-day submission procedures into automated 2-hour reliable workflows.",
-      },
-      {
-        name: "Modular Component Libraries",
-        detail: "Pre-validated test action blocks reducing new test authoring time by ~50% across functional teams.",
-      },
-      {
-        name: "Self-Service Execution Gates",
-        detail: "On-demand execution triggers allowing non-technical stakeholders to initiate regression runs and inspect visual reports.",
-      },
-      {
-        name: "Cross-Functional Enablement",
-        detail: "Mentoring manual QA analysts into automation contributors, expanding organizational test coverage by 40–50%.",
-      },
-    ],
-    technologies: [
-      "No-Code Systems",
-      "UiPath RPA",
-      "Selenium Abstractions",
-      "Jira Integration",
-      "Rally Services",
+      "Continuous Testing",
+      "Risk-Based Testing",
     ],
   },
 ];

@@ -174,11 +174,11 @@ export const InteractiveBackground: React.FC = () => {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         if (p.isAccent) {
-          ctx.fillStyle = `rgba(163, 230, 53, ${0.45 + pulse * 0.25})`;
-          ctx.shadowColor = '#A3E635';
+          ctx.fillStyle = `rgba(197, 244, 103, ${0.45 + pulse * 0.25})`;
+          ctx.shadowColor = '#C5F467';
           ctx.shadowBlur = 8;
         } else {
-          ctx.fillStyle = `rgba(161, 161, 170, ${p.alpha})`;
+          ctx.fillStyle = `rgba(160, 170, 167, ${p.alpha})`;
           ctx.shadowBlur = 0;
         }
         ctx.fill();
@@ -198,8 +198,8 @@ export const InteractiveBackground: React.FC = () => {
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
             ctx.strokeStyle = p.isAccent || p2.isAccent
-              ? `rgba(163, 230, 53, ${lineAlpha})`
-              : `rgba(82, 82, 91, ${lineAlpha})`;
+              ? `rgba(197, 244, 103, ${lineAlpha})`
+              : `rgba(42, 51, 53, ${lineAlpha * 1.5})`;
             ctx.lineWidth = 0.75;
             ctx.stroke();
 
@@ -221,7 +221,7 @@ export const InteractiveBackground: React.FC = () => {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(mouseX, mouseY);
-          ctx.strokeStyle = `rgba(163, 230, 53, ${mouseLineAlpha})`;
+          ctx.strokeStyle = `rgba(197, 244, 103, ${mouseLineAlpha})`;
           ctx.lineWidth = 0.85;
           ctx.stroke();
         }
@@ -245,8 +245,8 @@ export const InteractiveBackground: React.FC = () => {
 
         ctx.beginPath();
         ctx.arc(pktX, pktY, 1.8, 0, Math.PI * 2);
-        ctx.fillStyle = '#A3E635';
-        ctx.shadowColor = '#A3E635';
+        ctx.fillStyle = '#C5F467';
+        ctx.shadowColor = '#C5F467';
         ctx.shadowBlur = 6;
         ctx.fill();
         ctx.shadowBlur = 0;

@@ -120,7 +120,7 @@ export const CustomCursor: React.FC = () => {
       {/* Precision Center Pinpoint Dot */}
       <div
         ref={dotRef}
-        className={`fixed top-0 left-0 w-2 h-2 -ml-1 -mt-1 rounded-full bg-accent pointer-events-none will-change-transform transition-opacity duration-200 shadow-[0_0_8px_#A3E635] ${
+        className={`fixed top-0 left-0 w-2 h-2 -ml-1 -mt-1 rounded-full bg-accent pointer-events-none will-change-transform transition-opacity duration-200 shadow-[0_0_8px_#C5F467] ${
           cursorMode === 'card' ? 'opacity-0' : 'opacity-100'
         }`}
       />
@@ -130,9 +130,9 @@ export const CustomCursor: React.FC = () => {
         ref={ringRef}
         className={`fixed top-0 left-0 pointer-events-none will-change-transform flex items-center justify-center transition-all duration-300 ease-out ${
           cursorMode === 'card'
-            ? 'w-16 h-16 -ml-8 -mt-8 rounded-full bg-accent text-[#17191D] font-mono text-[9px] font-black uppercase tracking-wider shadow-[0_0_20px_rgba(163,230,53,0.5)] scale-100'
+            ? 'w-16 h-16 -ml-8 -mt-8 rounded-full bg-accent text-[#17200C] font-mono text-[9px] font-black uppercase tracking-wider shadow-[0_0_20px_rgba(197,244,103,0.5)] scale-100'
             : cursorMode === 'link'
-            ? 'w-10 h-10 -ml-5 -mt-5 rounded-full border-2 border-accent bg-accent/15 scale-110 shadow-[0_0_12px_rgba(163,230,53,0.3)]'
+            ? 'w-10 h-10 -ml-5 -mt-5 rounded-full border-2 border-accent bg-accent/15 scale-110 shadow-[0_0_12px_rgba(197,244,103,0.3)]'
             : 'w-7 h-7 -ml-3.5 -mt-3.5 rounded-full border border-accent/60 bg-transparent scale-100'
         }`}
       >

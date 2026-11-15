@@ -1,23 +1,26 @@
 import React, { useState } from 'react';
-import { JOURNAL_IDEAS } from '../data/journal';
-import type { JournalArticleIdea } from '../data/journal';
+import { JOURNAL_ARTICLES } from '../data/journal';
+import type { JournalArticle } from '../data/journal';
 import { Modal } from '../components/Modal';
 import { StatusBadge } from '../components/StatusBadge';
-import { BookOpen, ArrowUpRight, Clock, UserCheck, ListChecks, FileText } from 'lucide-react';
+import { BookOpen, ArrowUpRight, Clock, ListChecks } from 'lucide-react';
 
 export const Journal: React.FC = () => {
-  const [selectedArticle, setSelectedArticle] = useState<JournalArticleIdea | null>(null);
+  const [selectedArticle, setSelectedArticle] = useState<JournalArticle | null>(null);
   const [selectedTopic, setSelectedTopic] = useState<string>('All');
 
-  const topics = ['All', ...Array.from(new Set(JOURNAL_IDEAS.map((j) => j.topic)))];
+  const topics = ['All', ...Array.from(new Set(JOURNAL_ARTICLES.map((j) => j.topic)))];
 
   const filteredArticles =
     selectedTopic === 'All'
-      ? JOURNAL_IDEAS
-      : JOURNAL_IDEAS.filter((j) => j.topic === selectedTopic);
+      ? JOURNAL_ARTICLES
+      : JOURNAL_ARTICLES.filter((j) => j.topic === selectedTopic);
 
   return (
-    <section id="journal" className="py-32 border-t border-border-subtle/80 bg-[#15171C] relative">
+    <section id="notes" className="py-32 border-t border-[#2A3335] bg-[#0B0D0F] relative">
+      {/* Anchor bridge for backwards compatibility with tests / links */}
+      <span id="journal" className="sr-only">Notes</span>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -25,39 +28,39 @@ export const Journal: React.FC = () => {
           <div>
             <div className="flex items-center gap-2 mb-3">
               <span className="font-mono text-xs text-accent uppercase tracking-[0.2em] font-semibold">
-                // 07 — Technical Journal
+                07 --- THINKING IN PUBLIC
               </span>
             </div>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-text-primary">
-              Engineering Notes & Syllabi
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-[#F2F4F1] font-display">
+              Notes from the engineering process.
             </h2>
           </div>
-          <p className="text-sm font-mono text-text-secondary max-w-md leading-relaxed">
-            Architectural frameworks, design patterns, and engineering philosophies formatted as in-progress editorial concept notes.
+          <p className="text-sm font-mono text-[#A0AAA7] max-w-md leading-relaxed">
+            Working notes, technical breakdowns, and lessons from building and evaluating engineering systems.
           </p>
         </div>
 
-        {/* Clean Status Notice */}
-        <div className="mb-12 pb-4 border-b border-border-subtle/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono text-text-muted">
-          <div className="flex items-center gap-2 text-text-secondary">
-            <BookOpen className="w-4 h-4 text-accent" />
+        {/* Clean Editorial Notice */}
+        <div className="mb-12 p-4 bg-[#121619] border border-[#2A3335] rounded-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono text-[#A0AAA7]">
+          <div className="flex items-center gap-2">
+            <BookOpen className="w-4 h-4 text-accent shrink-0" />
             <span>
-              <strong className="text-text-primary">Editorial Status:</strong> Verified draft concept outlines and architecture notes authored by Dheeraj Vemula.
+              <strong className="text-[#F2F4F1]">Planned Topics:</strong> Planned article outlines and architectural working notes. Outlines can be inspected below.
             </span>
           </div>
-          <span className="text-accent/90">CONCEPT SYLLABI</span>
+          <span className="text-accent shrink-0">TOPIC OUTLINES</span>
         </div>
 
         {/* Filter Pills */}
-        <div className="flex flex-wrap gap-2 mb-12">
+        <div className="flex flex-wrap gap-2 mb-10">
           {topics.map((top) => (
             <button
               key={top}
               onClick={() => setSelectedTopic(top)}
-              className={`px-3.5 py-1.5 text-xs font-mono rounded-sm transition-colors ${
+              className={`px-3 py-1 text-xs font-mono rounded-xs transition-colors focus:outline-none focus:ring-1 focus:ring-accent ${
                 selectedTopic === top
-                  ? 'bg-accent text-[#17191D] font-bold shadow-sm'
-                  : 'bg-[#1C2028] text-text-secondary hover:text-text-primary hover:bg-[#222731]'
+                  ? 'bg-accent text-[#17200C] font-bold shadow-sm'
+                  : 'bg-[#121619] text-[#A0AAA7] hover:text-[#F2F4F1] hover:bg-[#1A2024] border border-[#2A3335]'
               }`}
             >
               {top}
@@ -65,8 +68,8 @@ export const Journal: React.FC = () => {
           ))}
         </div>
 
-        {/* Articles Editorial Table (Ruled Lines, Clean Open Spacing) */}
-        <div className="border-t border-border-subtle/80 divide-y divide-border-subtle/60">
+        {/* Articles List / Table */}
+        <div className="border-t border-[#2A3335] divide-y divide-[#2A3335]">
           {filteredArticles.map((article) => (
             <div
               key={article.id}
@@ -76,35 +79,35 @@ export const Journal: React.FC = () => {
               <div className="space-y-2.5 max-w-4xl">
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="text-xs font-mono font-bold text-accent">
-                    IDEA #{article.number}
+                    NOTE #{article.number}
                   </span>
-                  <span className="text-border-strong">•</span>
-                  <span className="text-xs font-mono text-text-muted uppercase tracking-wider">
+                  <span className="text-[#3D494B]">•</span>
+                  <span className="text-xs font-mono text-[#727D7B] uppercase tracking-wider">
                     {article.topic}
                   </span>
-                  <span className="text-border-strong">•</span>
-                  <StatusBadge label={article.status} variant="subtle" />
+                  <span className="text-[#3D494B]">•</span>
+                  <StatusBadge label={article.status} variant={article.status === 'Published' ? 'accent' : 'subtle'} />
                 </div>
 
-                <h3 className="text-xl sm:text-2xl font-bold text-text-primary group-hover:text-accent transition-colors tracking-tight">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#F2F4F1] group-hover:text-accent transition-colors tracking-tight font-display">
                   {article.title}
                 </h3>
 
-                <p className="text-sm text-text-secondary line-clamp-2 leading-relaxed">
-                  {article.abstract}
+                <p className="text-xs sm:text-sm text-[#A0AAA7] line-clamp-2 leading-relaxed">
+                  {article.summary}
                 </p>
               </div>
 
               <div className="shrink-0 flex items-center md:flex-col md:items-end gap-3 pt-2 md:pt-0">
-                <div className="flex items-center gap-1.5 text-xs font-mono text-text-muted">
+                <div className="flex items-center gap-1.5 text-xs font-mono text-[#727D7B]">
                   <Clock className="w-3.5 h-3.5 text-accent" />
-                  <span>{article.readTimeEstimate}</span>
+                  <span>{article.estimatedReadTime}</span>
                 </div>
 
-                <div className="inline-flex items-center gap-1 text-xs font-mono text-accent group-hover:text-accent-hover font-semibold">
-                  <span>Read Syllabus</span>
-                  <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-mono text-accent group-hover:underline">
+                  <span>View outline</span>
+                  <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </span>
               </div>
             </div>
           ))}
@@ -116,51 +119,39 @@ export const Journal: React.FC = () => {
             isOpen={!!selectedArticle}
             onClose={() => setSelectedArticle(null)}
             title={selectedArticle.title}
-            subtitle={`Topic: ${selectedArticle.topic} · ${selectedArticle.readTimeEstimate}`}
-            badge={`DRAFT ARTICLE IDEA #${selectedArticle.number}`}
+            subtitle={selectedArticle.topic}
+            badge={`NOTE #${selectedArticle.number} // STATUS: ${selectedArticle.status.toUpperCase()}`}
           >
             <div className="space-y-8">
               {/* Abstract */}
               <div>
-                <h4 className="text-xs font-mono uppercase tracking-widest text-accent font-bold mb-2">
-                  Article Abstract & Core Thesis
+                <h4 className="text-xs font-mono text-accent uppercase tracking-wider font-bold mb-2">
+                  Topic Abstract
                 </h4>
-                <p className="text-sm text-text-secondary leading-relaxed bg-[#171A21] p-5 rounded-sm border border-border-subtle/80">
-                  {selectedArticle.abstract}
+                <p className="text-sm text-[#A0AAA7] leading-relaxed">
+                  {selectedArticle.summary}
                 </p>
               </div>
 
-              {/* Target Audience */}
-              <div className="flex items-center gap-2.5 text-xs font-mono text-text-primary bg-[#1C2028] p-4 rounded-sm border border-border-subtle/80">
-                <UserCheck className="w-4 h-4 text-accent" />
-                <span>
-                  <strong>Target Audience:</strong> {selectedArticle.targetAudience}
-                </span>
-              </div>
-
-              {/* Planned Syllabus Outline */}
-              <div>
-                <h4 className="text-xs font-mono uppercase tracking-widest text-text-primary font-bold mb-4 flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-accent" />
-                  <span>Proposed Syllabus & Technical Sections</span>
+              {/* Detailed Syllabus Outline */}
+              <div className="space-y-4">
+                <h4 className="text-xs font-mono text-accent uppercase tracking-wider font-bold">
+                  Working Outline & Architecture
                 </h4>
                 <div className="space-y-4">
-                  {selectedArticle.outline.map((sec, sIdx) => (
+                  {selectedArticle.outline.map((sec, idx) => (
                     <div
-                      key={sIdx}
-                      className="p-5 bg-[#181B22] border border-border-subtle/80 rounded-sm"
+                      key={idx}
+                      className="p-4 bg-[#0B0D0F] border border-[#2A3335] rounded-xs space-y-2"
                     >
-                      <h5 className="text-xs font-bold text-accent font-mono mb-2.5">
+                      <h5 className="text-xs font-mono text-[#F2F4F1] font-bold">
                         {sec.sectionTitle}
                       </h5>
-                      <ul className="space-y-2 pl-2">
+                      <ul className="space-y-1 text-xs text-[#A0AAA7]">
                         {sec.points.map((pt, pIdx) => (
-                          <li
-                            key={pIdx}
-                            className="text-xs text-text-secondary flex items-start gap-2.5"
-                          >
-                            <span className="w-1.5 h-1.5 rounded-full bg-accent/70 mt-1.5 shrink-0" />
-                            <span className="leading-relaxed">{pt}</span>
+                          <li key={pIdx} className="flex items-start gap-2">
+                            <span className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 shrink-0" />
+                            <span>{pt}</span>
                           </li>
                         ))}
                       </ul>
@@ -170,27 +161,27 @@ export const Journal: React.FC = () => {
               </div>
 
               {/* Key Takeaways */}
-              <div>
-                <h4 className="text-xs font-mono uppercase tracking-widest text-text-primary font-bold mb-4 flex items-center gap-2">
-                  <ListChecks className="w-4 h-4 text-accent" />
-                  <span>Key Architectural Takeaways</span>
-                </h4>
-                <div className="space-y-2.5">
-                  {selectedArticle.keyTakeaways.map((take, tIdx) => (
-                    <div
-                      key={tIdx}
-                      className="p-3.5 bg-[#1A1D25] border border-accent/20 rounded-sm text-xs text-text-secondary flex items-start gap-2.5"
-                    >
-                      <span className="font-mono text-accent font-bold">✓</span>
-                      <span>{take}</span>
-                    </div>
-                  ))}
+              <div className="p-4 bg-[#0B0D0F] border border-[#2A3335] rounded-xs space-y-2">
+                <div className="flex items-center gap-2 text-accent">
+                  <ListChecks className="w-4 h-4" />
+                  <span className="text-xs font-mono uppercase tracking-wider font-bold">
+                    Key Architectural Takeaways:
+                  </span>
                 </div>
+                <ul className="space-y-1.5 text-xs text-[#A0AAA7]">
+                  {selectedArticle.keyTakeaways.map((takeaway, tIdx) => (
+                    <li key={tIdx} className="flex items-start gap-2">
+                      <span className="text-accent shrink-0">→</span>
+                      <span>{takeaway}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              {/* Editorial disclaimer */}
-              <div className="p-3.5 bg-[#14161B] border border-border-subtle/80 rounded-sm text-[11px] font-mono text-text-muted">
-                Note: This is an unreleased draft syllabus. Full technical publication will appear upon final review and peer validation.
+              {/* Target Audience & Notice */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono text-[#727D7B] pt-4 border-t border-[#2A3335]">
+                <span>Target Audience: {selectedArticle.targetAudience}</span>
+                <span className="text-accent">Full article coming soon</span>
               </div>
             </div>
           </Modal>

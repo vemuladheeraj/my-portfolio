@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { PROFILE_DATA } from '../data/profile';
-import { Mail, FileDown, Send, Check, Copy, ArrowUpRight, MessageSquare } from 'lucide-react';
+import { Mail, FileDown, Send, Check, Copy, ArrowUpRight, MessageSquare, Globe } from 'lucide-react';
 import { LinkedInIcon, GitHubIcon } from '../components/SocialIcons';
 
 export const Contact: React.FC = () => {
@@ -33,7 +33,7 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-32 border-t border-border-subtle/80 bg-[#17191D] relative">
+    <section id="contact" className="py-32 border-t border-[#2A3335] bg-[#0B0D0F] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -41,15 +41,15 @@ export const Contact: React.FC = () => {
           <div>
             <div className="flex items-center gap-2 mb-3">
               <span className="font-mono text-xs text-accent uppercase tracking-[0.2em] font-semibold">
-                // 09 — Direct Communication
+                08 --- LET'S CONNECT
               </span>
             </div>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-text-primary">
-              Let's Build Something Meaningful.
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-[#F2F4F1] font-display">
+              Have an interesting problem to solve?
             </h2>
           </div>
-          <p className="text-sm font-mono text-text-secondary max-w-md leading-relaxed">
-            Interested in quality engineering, automation architecture, intelligent testing or interesting engineering challenges? I'd be happy to connect.
+          <p className="text-sm font-mono text-[#A0AAA7] max-w-md leading-relaxed">
+            I'm interested in conversations around engineering tools, applied AI, intelligent automation, developer productivity, and challenging software problems.
           </p>
         </div>
 
@@ -57,23 +57,26 @@ export const Contact: React.FC = () => {
           
           {/* Left Column: Direct Connect Channels */}
           <div className="lg:col-span-5 space-y-8">
-            
+            <p className="text-base text-[#A0AAA7] leading-relaxed">
+              For professional opportunities, engineering collaboration, or a thoughtful technical conversation, feel free to reach out.
+            </p>
+
             {/* Direct Email Display */}
             <div className="space-y-3">
               <span className="text-[11px] font-mono text-accent uppercase tracking-widest font-bold block">
-                Primary Transmission Channel
+                Direct Email
               </span>
 
-              <div className="flex items-center justify-between gap-3 p-4 bg-[#1C2028] border border-border-subtle/80 rounded-sm">
+              <div className="flex items-center justify-between gap-3 p-4 bg-[#121619] border border-[#2A3335] rounded-xs">
                 <div className="flex items-center gap-3 truncate">
                   <Mail className="w-4 h-4 text-accent shrink-0" />
-                  <span className="text-sm sm:text-base font-mono text-text-primary truncate">
+                  <span className="text-sm sm:text-base font-mono text-[#F2F4F1] truncate">
                     {PROFILE_DATA.contact.email}
                   </span>
                 </div>
                 <button
                   onClick={handleCopyEmail}
-                  className="px-3 py-1.5 text-xs font-mono text-text-secondary hover:text-accent bg-[#222731] border border-border-subtle rounded-sm transition-colors flex items-center gap-1.5 shrink-0"
+                  className="px-3 py-1.5 text-xs font-mono text-[#A0AAA7] hover:text-accent bg-[#1A2024] border border-[#2A3335] rounded-xs transition-colors flex items-center gap-1.5 shrink-0 focus:outline-none focus:ring-1 focus:ring-accent"
                   title="Copy email to clipboard"
                 >
                   {copiedEmail ? (
@@ -92,176 +95,228 @@ export const Contact: React.FC = () => {
             </div>
 
             {/* Direct Links List */}
-            <div className="border-t border-border-subtle/80 pt-6 space-y-3">
+            <div className="border-t border-[#2A3335] pt-6 space-y-3">
+              <span className="text-[11px] font-mono text-[#727D7B] uppercase tracking-widest block mb-2">
+                Profiles & Portfolio
+              </span>
+
               {/* LinkedIn */}
               <a
                 href={PROFILE_DATA.contact.linkedIn}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-4 bg-[#1A1D24] hover:bg-[#202530] border border-border-subtle/80 hover:border-accent rounded-sm flex items-center justify-between transition-all group"
+                className="flex items-center justify-between p-4 bg-[#121619] hover:bg-[#1A2024] border border-[#2A3335] hover:border-accent/60 rounded-xs transition-all duration-200 group"
               >
-                <div className="flex items-center gap-3.5">
+                <div className="flex items-center gap-3">
                   <LinkedInIcon className="w-5 h-5 text-accent" />
                   <div>
-                    <span className="text-sm font-bold text-text-primary block font-mono">
-                      LinkedIn Network
-                    </span>
-                    <span className="text-xs text-text-muted">
-                      Connect professionally & view references
-                    </span>
+                    <p className="text-sm font-bold text-[#F2F4F1] group-hover:text-accent transition-colors font-display">
+                      LinkedIn
+                    </p>
+                    <p className="text-xs font-mono text-[#727D7B]">
+                      Professional trajectory & network
+                    </p>
                   </div>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-text-muted group-hover:text-accent transition-colors" />
-              </a>
-
-              {/* Resume Download */}
-              <a
-                href={PROFILE_DATA.contact.resumeUrl}
-                download="Dheeraj_Vemula_QA_Automation_Architect_Resume.pdf"
-                className="p-4 bg-[#1A1D24] hover:bg-[#202530] border border-border-subtle/80 hover:border-accent rounded-sm flex items-center justify-between transition-all group"
-              >
-                <div className="flex items-center gap-3.5">
-                  <FileDown className="w-5 h-5 text-accent" />
-                  <div>
-                    <span className="text-sm font-bold text-text-primary block font-mono">
-                      Download Comprehensive Resume
-                    </span>
-                    <span className="text-xs text-text-muted">
-                      Verified 12-Year Quality Engineering History (PDF)
-                    </span>
-                  </div>
-                </div>
-                <ArrowUpRight className="w-4 h-4 text-text-muted group-hover:text-accent transition-colors" />
+                <ArrowUpRight className="w-4 h-4 text-[#727D7B] group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </a>
 
               {/* GitHub */}
+              {PROFILE_DATA.contact.githubUrl && (
+                <a
+                  href={PROFILE_DATA.contact.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between p-4 bg-[#121619] hover:bg-[#1A2024] border border-[#2A3335] hover:border-accent/60 rounded-xs transition-all duration-200 group"
+                >
+                  <div className="flex items-center gap-3">
+                    <GitHubIcon className="w-5 h-5 text-accent" />
+                    <div>
+                      <p className="text-sm font-bold text-[#F2F4F1] group-hover:text-accent transition-colors font-display">
+                        GitHub
+                      </p>
+                      <p className="text-xs font-mono text-[#727D7B]">
+                        Repositories & technical experiments
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-[#727D7B] group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                </a>
+              )}
+
+              {/* Portfolio Domain */}
               <a
-                href={PROFILE_DATA.contact.githubPlaceholder}
+                href={PROFILE_DATA.contact.portfolioUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-4 bg-[#1A1D24] hover:bg-[#202530] border border-border-subtle/80 hover:border-accent rounded-sm flex items-center justify-between transition-all group"
+                className="flex items-center justify-between p-4 bg-[#121619] hover:bg-[#1A2024] border border-[#2A3335] hover:border-accent/60 rounded-xs transition-all duration-200 group"
               >
-                <div className="flex items-center gap-3.5">
-                  <GitHubIcon className="w-5 h-5 text-accent" />
+                <div className="flex items-center gap-3">
+                  <Globe className="w-5 h-5 text-accent" />
                   <div>
-                    <span className="text-sm font-bold text-text-primary block font-mono">
-                      GitHub Repositories
-                    </span>
-                    <span className="text-xs text-text-muted font-mono">
-                      Configurable code repository placeholder
-                    </span>
+                    <p className="text-sm font-bold text-[#F2F4F1] group-hover:text-accent transition-colors font-display">
+                      Live Portfolio
+                    </p>
+                    <p className="text-xs font-mono text-[#727D7B]">
+                      vemuladheeraj.netlify.app
+                    </p>
                   </div>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-text-muted group-hover:text-accent transition-colors" />
+                <ArrowUpRight className="w-4 h-4 text-[#727D7B] group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </a>
             </div>
 
-            {/* Privacy Policy Callout */}
-            <div className="p-4 bg-[#17191E] border border-border-subtle/60 rounded-sm text-xs font-mono text-text-muted">
-              <span className="text-text-primary font-semibold block mb-1">
-                Communication Policy:
-              </span>
-              Direct phone number is withheld from public indexation. Legitimate recruitment, consulting, and engineering dialogue is actively answered via email and LinkedIn.
+            {/* Resume CTA Card */}
+            <div className="p-6 bg-[#121619] border border-[#2A3335] rounded-xs space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-mono text-accent uppercase tracking-wider font-semibold">
+                  Official Résumé
+                </span>
+                <span className="text-[10px] font-mono text-[#727D7B]">PDF FORMAT</span>
+              </div>
+              <p className="text-xs text-[#A0AAA7] leading-relaxed">
+                Download a current copy of my comprehensive professional résumé reflecting official employer roles, architecture deliverables, and verified honors.
+              </p>
+              <a
+                href={PROFILE_DATA.contact.resumeUrl}
+                download="Dheeraj_Vemula_Resume.pdf"
+                className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xs border border-[#2A3335] hover:border-accent bg-[#1A2024] text-xs font-mono text-[#F2F4F1] hover:text-accent transition-all duration-200"
+              >
+                <FileDown className="w-4 h-4 text-accent" />
+                <span>DOWNLOAD RÉSUMÉ</span>
+              </a>
             </div>
-
           </div>
 
-          {/* Right Column: Clean Editorial Form */}
+          {/* Right Column: Interactive Contact Form */}
           <div className="lg:col-span-7">
-            <div className="bg-[#1A1D24] border border-border-subtle/80 rounded-sm p-8 sm:p-10">
-              <div className="flex items-center gap-2 mb-8">
-                <MessageSquare className="w-4 h-4 text-accent" />
-                <h3 className="text-sm font-bold text-text-primary font-mono uppercase tracking-widest">
-                  Transmit Engineering Inquiry
-                </h3>
+            <div className="bg-[#121619] border border-[#2A3335] rounded-xs p-8 sm:p-10 relative overflow-hidden">
+              <div className="flex items-center justify-between pb-6 mb-8 border-b border-[#2A3335]">
+                <div className="flex items-center gap-2">
+                  <MessageSquare className="w-4 h-4 text-accent" />
+                  <span className="text-xs font-mono uppercase tracking-wider text-[#F2F4F1] font-bold">
+                    Start a Conversation
+                  </span>
+                </div>
+                <span className="text-[10px] font-mono text-[#727D7B]">
+                  Direct Dispatch
+                </span>
               </div>
 
               {isSubmitted ? (
-                <div className="p-10 text-center bg-[#17191E] border border-accent/40 rounded-sm space-y-4 animate-in fade-in duration-300">
-                  <div className="w-12 h-12 rounded-full bg-accent/10 border border-accent flex items-center justify-center mx-auto text-accent">
+                <div className="py-16 text-center space-y-4 animate-in fade-in duration-300">
+                  <div className="w-12 h-12 rounded-full bg-accent/10 border border-accent/30 text-accent flex items-center justify-center mx-auto">
                     <Check className="w-6 h-6" />
                   </div>
-                  <h4 className="text-lg font-bold text-text-primary">
-                    Transmission Formulated
-                  </h4>
-                  <p className="text-sm text-text-secondary max-w-md mx-auto leading-relaxed">
-                    Your inquiry has been prepared for dispatch to <strong>{PROFILE_DATA.contact.email}</strong>. Thank you for connecting!
+                  <h3 className="text-2xl font-bold text-[#F2F4F1] font-display">
+                    Message Dispatched
+                  </h3>
+                  <p className="text-sm text-[#A0AAA7] max-w-md mx-auto">
+                    Thank you for reaching out. Your default email client was opened with your message context. I look forward to connecting with you.
                   </p>
                   <button
-                    onClick={() => {
-                      setIsSubmitted(false);
-                      setFormData({ name: '', email: '', subject: '', message: '' });
-                    }}
-                    className="px-5 py-2.5 bg-[#202530] border border-border-subtle text-xs font-mono text-accent hover:border-accent rounded-sm transition-colors"
+                    onClick={() => setIsSubmitted(false)}
+                    className="mt-4 px-6 py-2 rounded-xs border border-[#2A3335] text-xs font-mono text-accent hover:bg-[#1A2024]"
                   >
-                    Send Another Transmission
+                    Send another message
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label className="block text-xs font-mono text-text-muted mb-2 uppercase tracking-wider">
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label
+                        htmlFor="contact-name"
+                        className="text-xs font-mono text-[#A0AAA7] uppercase tracking-wider block"
+                      >
                         Your Name *
                       </label>
                       <input
+                        id="contact-name"
                         type="text"
                         required
                         value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        placeholder="e.g. Jane Doe"
-                        className="w-full bg-[#16181F] border border-border-subtle focus:border-accent text-text-primary text-sm p-3.5 rounded-sm outline-none transition-colors"
+                        onChange={(e) =>
+                          setFormData({ ...formData, name: e.target.value })
+                        }
+                        placeholder="e.g. Alex Morgan"
+                        className="w-full px-4 py-3 bg-[#0B0D0F] border border-[#2A3335] rounded-xs text-sm text-[#F2F4F1] placeholder-[#727D7B] focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors font-mono"
                       />
                     </div>
-                    <div>
-                      <label className="block text-xs font-mono text-text-muted mb-2 uppercase tracking-wider">
-                        Email Address *
+
+                    <div className="space-y-2">
+                      <label
+                        htmlFor="contact-email"
+                        className="text-xs font-mono text-[#A0AAA7] uppercase tracking-wider block"
+                      >
+                        Your Email *
                       </label>
                       <input
+                        id="contact-email"
                         type="email"
                         required
                         value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="e.g. jane@company.com"
-                        className="w-full bg-[#16181F] border border-border-subtle focus:border-accent text-text-primary text-sm p-3.5 rounded-sm outline-none transition-colors"
+                        onChange={(e) =>
+                          setFormData({ ...formData, email: e.target.value })
+                        }
+                        placeholder="e.g. alex@company.com"
+                        className="w-full px-4 py-3 bg-[#0B0D0F] border border-[#2A3335] rounded-xs text-sm text-[#F2F4F1] placeholder-[#727D7B] focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors font-mono"
                       />
                     </div>
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-mono text-text-muted mb-2 uppercase tracking-wider">
-                      Topic / Subject
+                  <div className="space-y-2">
+                    <label
+                      htmlFor="contact-subject"
+                      className="text-xs font-mono text-[#A0AAA7] uppercase tracking-wider block"
+                    >
+                      Subject
                     </label>
                     <input
+                      id="contact-subject"
                       type="text"
                       value={formData.subject}
-                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      placeholder="e.g. Enterprise Automation Architecture Consultation"
-                      className="w-full bg-[#16181F] border border-border-subtle focus:border-accent text-text-primary text-sm p-3.5 rounded-sm outline-none transition-colors"
+                      onChange={(e) =>
+                        setFormData({ ...formData, subject: e.target.value })
+                      }
+                      placeholder="e.g. Architectural Consultation / Engineering Collaboration"
+                      className="w-full px-4 py-3 bg-[#0B0D0F] border border-[#2A3335] rounded-xs text-sm text-[#F2F4F1] placeholder-[#727D7B] focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors font-mono"
                     />
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-mono text-text-muted mb-2 uppercase tracking-wider">
-                      Engineering Message *
+                  <div className="space-y-2">
+                    <label
+                      htmlFor="contact-message"
+                      className="text-xs font-mono text-[#A0AAA7] uppercase tracking-wider block"
+                    >
+                      Message *
                     </label>
                     <textarea
+                      id="contact-message"
                       required
                       rows={5}
                       value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Detail your engineering requirements, quality challenges, or consultation scope..."
-                      className="w-full bg-[#16181F] border border-border-subtle focus:border-accent text-text-primary text-sm p-3.5 rounded-sm outline-none transition-colors resize-none"
+                      onChange={(e) =>
+                        setFormData({ ...formData, message: e.target.value })
+                      }
+                      placeholder="Describe your engineering problem, initiative, or role..."
+                      className="w-full px-4 py-3 bg-[#0B0D0F] border border-[#2A3335] rounded-xs text-sm text-[#F2F4F1] placeholder-[#727D7B] focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors font-mono resize-none"
                     />
                   </div>
 
-                  <button
-                    type="submit"
-                    className="w-full sm:w-auto px-7 py-4 bg-accent hover:bg-accent-hover text-[#17191D] font-mono text-xs uppercase tracking-wider font-bold rounded-sm transition-all shadow-md hover:shadow-[0_0_18px_rgba(163,230,53,0.3)] flex items-center justify-center gap-2"
-                  >
-                    <span>TRANSMIT MESSAGE</span>
-                    <Send className="w-4 h-4" />
-                  </button>
+                  <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <button
+                      type="submit"
+                      className="w-full sm:w-auto px-8 py-3.5 rounded-xs bg-accent hover:bg-accent-hover text-[#17200C] font-mono text-xs uppercase tracking-wider font-bold transition-all shadow-md hover:shadow-[0_0_16px_rgba(197,244,103,0.35)] flex items-center justify-center gap-2 group"
+                    >
+                      <span>Start a conversation</span>
+                      <Send className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                    </button>
+
+                    <p className="text-[11px] font-mono text-[#727D7B]">
+                      Direct message to vemula.dheeraj@gmail.com
+                    </p>
+                  </div>
                 </form>
               )}
             </div>

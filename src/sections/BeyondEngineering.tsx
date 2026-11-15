@@ -1,20 +1,7 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { CRICKET_DATA } from '../data/cricket';
 import type { CricketGalleryItem } from '../data/cricket';
-import { StatusBadge } from '../components/StatusBadge';
-import {
-  Sparkles,
-  Camera,
-  Users,
-  Zap,
-  Eye,
-  Compass,
-  Trophy,
-  Maximize2,
-  X,
-  ChevronLeft,
-  ChevronRight,
-} from 'lucide-react';
+import { Camera, Maximize2, X } from 'lucide-react';
 import { gsap } from '../animations/gsapInit';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
@@ -33,33 +20,17 @@ export const BeyondEngineering: React.FC = () => {
       // Zoom-in entrance for the gallery cards
       gsap.fromTo(
         '.cricket-card',
-        { opacity: 0, scale: 0.88, y: 40 },
+        { opacity: 0, scale: 0.92, y: 30 },
         {
           opacity: 1,
           scale: 1,
           y: 0,
-          duration: 0.85,
-          stagger: 0.12,
+          duration: 0.7,
+          stagger: 0.1,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: galleryRef.current,
             start: 'top 85%',
-          },
-        }
-      );
-
-      // Scroll-driven camera zoom scrub on inner match photos
-      gsap.fromTo(
-        '.cricket-card img',
-        { scale: 1.22 },
-        {
-          scale: 1.0,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: galleryRef.current,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 1.2,
           },
         }
       );
@@ -81,7 +52,8 @@ export const BeyondEngineering: React.FC = () => {
         setSelectedPhoto(CRICKET_DATA.gallery[nextIndex]);
       } else if (e.key === 'ArrowLeft') {
         const currentIndex = CRICKET_DATA.gallery.findIndex((p) => p.id === selectedPhoto.id);
-        const prevIndex = (currentIndex - 1 + CRICKET_DATA.gallery.length) % CRICKET_DATA.gallery.length;
+        const prevIndex =
+          (currentIndex - 1 + CRICKET_DATA.gallery.length) % CRICKET_DATA.gallery.length;
         setSelectedPhoto(CRICKET_DATA.gallery[prevIndex]);
       }
     },
@@ -101,360 +73,216 @@ export const BeyondEngineering: React.FC = () => {
     };
   }, [selectedPhoto, handleKeyDown]);
 
-  const handleNextPhoto = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (!selectedPhoto) return;
-    const currentIndex = CRICKET_DATA.gallery.findIndex((p) => p.id === selectedPhoto.id);
-    const nextIndex = (currentIndex + 1) % CRICKET_DATA.gallery.length;
-    setSelectedPhoto(CRICKET_DATA.gallery[nextIndex]);
-  };
-
-  const handlePrevPhoto = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (!selectedPhoto) return;
-    const currentIndex = CRICKET_DATA.gallery.findIndex((p) => p.id === selectedPhoto.id);
-    const prevIndex = (currentIndex - 1 + CRICKET_DATA.gallery.length) % CRICKET_DATA.gallery.length;
-    setSelectedPhoto(CRICKET_DATA.gallery[prevIndex]);
-  };
-
   return (
     <section
       id="beyond-engineering"
       ref={sectionRef}
-      className="py-32 border-t border-border-subtle/80 bg-[#16181D] relative overflow-hidden"
+      className="py-32 border-t border-[#2A3335] bg-[#0B0D0F] relative overflow-hidden"
     >
-      <div className="absolute inset-0 bg-grid-pattern opacity-15 pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
           <div>
             <div className="flex items-center gap-2 mb-3">
               <span className="font-mono text-xs text-accent uppercase tracking-[0.2em] font-semibold">
-                {CRICKET_DATA.eyebrow}
+                PERSONAL
               </span>
             </div>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-text-primary">
-              {CRICKET_DATA.sectionTitle}
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-[#F2F4F1] font-display">
+              {CRICKET_DATA.headline}
             </h2>
           </div>
-          <p className="text-sm font-mono text-text-secondary max-w-md leading-relaxed">
-            The mindset, discipline, and competitive spirit developed on the pitch that informs leadership in quality engineering.
+          <p className="text-sm font-mono text-[#A0AAA7] max-w-md leading-relaxed">
+            Competitive leather-ball cricket, team captaincy, and the parallels between match temperament and engineering under pressure.
           </p>
         </div>
 
-        {/* Hero Editorial Concept Banner */}
-        <div className="border-t border-b border-border-subtle/80 py-12 mb-16 relative">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-8 space-y-5">
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-accent font-semibold">
-                <Trophy className="w-3.5 h-3.5" />
-                <span>Athletic Passion · Leather-Ball Cricket</span>
-              </span>
+        {/* Narrative & Team Dossier Row */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-16">
+          <div className="lg:col-span-7 space-y-6">
+            <p className="text-base sm:text-lg text-[#F2F4F1] leading-relaxed font-display">
+              {CRICKET_DATA.intro}
+            </p>
 
-              <h3 className="text-3xl sm:text-4xl lg:text-5xl font-black text-text-primary tracking-tight">
-                "{CRICKET_DATA.headline}"
-              </h3>
+            <blockquote className="border-l-2 border-accent pl-5 py-2 my-4 text-base italic text-[#A0AAA7]">
+              "{CRICKET_DATA.reflection}"
+            </blockquote>
 
-              <p className="text-base sm:text-lg text-text-secondary leading-relaxed max-w-3xl">
-                {CRICKET_DATA.supportingText}
-              </p>
-
-              <blockquote className="text-sm font-serif italic text-text-muted border-l-2 border-accent pl-4 py-0.5">
-                "{CRICKET_DATA.personalQuote}"
-              </blockquote>
-            </div>
-
-            {/* Team Callout Card: Eleven Chargers */}
-            <div className="lg:col-span-4">
-              <div className="bg-[#1C2028] border border-border-subtle/80 p-6 sm:p-7 rounded-sm space-y-4 hover:border-accent/40 transition-colors">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-text-muted">
-                    Squad Affiliation
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+              {CRICKET_DATA.roles.map((r) => (
+                <div
+                  key={r.role}
+                  className="p-4 bg-[#121619] border border-[#2A3335] rounded-xs space-y-1.5"
+                >
+                  <span className="text-xs font-mono text-accent uppercase tracking-wider font-bold block">
+                    {r.role}
                   </span>
-                  <StatusBadge label={CRICKET_DATA.team.format} variant="accent" />
+                  <p className="text-xs text-[#F2F4F1] font-medium font-mono">
+                    {r.focus}
+                  </p>
+                  <p className="text-[11px] text-[#A0AAA7] leading-relaxed pt-1">
+                    {r.description}
+                  </p>
                 </div>
+              ))}
+            </div>
+          </div>
 
+          {/* Team Profile Box */}
+          <div className="lg:col-span-5">
+            <div className="p-6 bg-[#121619] border border-[#2A3335] rounded-xs space-y-6">
+              <div className="flex items-center justify-between pb-4 border-b border-[#2A3335]">
+                <span className="font-mono text-xs uppercase tracking-widest text-[#F2F4F1] font-bold">
+                  Cricket Profile
+                </span>
+                <span className="text-[10px] font-mono text-accent bg-accent/10 px-2 py-0.5 rounded-xs border border-accent/25">
+                  LEATHER-BALL CRICKET
+                </span>
+              </div>
+
+              <div className="space-y-4 font-mono text-xs">
                 <div>
-                  <h4 className="text-2xl font-bold text-text-primary font-mono tracking-tight">
+                  <span className="text-[#727D7B] block mb-1">TEAM NAME</span>
+                  <p className="text-lg font-bold text-[#F2F4F1] font-sans">
                     {CRICKET_DATA.team.name}
-                  </h4>
-                  <p className="text-xs font-mono text-accent font-semibold mt-1">
-                    {CRICKET_DATA.team.role}
                   </p>
                 </div>
 
-                <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-                  {CRICKET_DATA.team.description}
-                </p>
+                <div className="border-t border-[#2A3335] pt-4">
+                  <span className="text-[#727D7B] block mb-1">ROLES</span>
+                  <p className="text-sm font-semibold text-accent font-sans">
+                    {CRICKET_DATA.team.role}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 mt-2">
+                    {CRICKET_DATA.team.rolesList.map((rl) => (
+                      <span
+                        key={rl}
+                        className="px-2 py-0.5 rounded-xs bg-[#1A2024] text-[11px] text-[#A0AAA7] border border-[#2A3335]"
+                      >
+                        {rl}
+                      </span>
+                    ))}
+                  </div>
+                </div>
 
-                <div className="pt-3 border-t border-border-subtle/60 flex items-center justify-between text-[11px] font-mono text-text-muted">
-                  <span className="flex items-center gap-1.5">
-                    <Users className="w-3.5 h-3.5 text-accent" />
-                    Weekend Leagues
-                  </span>
-                  <span>Captaincy & Tactics</span>
+                <div className="border-t border-[#2A3335] pt-4">
+                  <span className="text-[#727D7B] block mb-1">TEAM ENVIRONMENT</span>
+                  <p className="text-xs text-[#A0AAA7] leading-relaxed">
+                    {CRICKET_DATA.team.description}
+                  </p>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Roles Breakdown (Wicketkeeping, Batting, Captaincy) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
-          {CRICKET_DATA.roles.map((item, idx) => (
+        {/* Authentic Photo Gallery */}
+        <div className="mb-6 flex items-center justify-between pb-3 border-b border-[#2A3335]">
+          <div className="flex items-center gap-2">
+            <Camera className="w-4 h-4 text-accent" />
+            <span className="text-xs font-mono uppercase tracking-wider text-[#F2F4F1] font-bold">
+              Editorial Match Gallery
+            </span>
+          </div>
+          <span className="text-[11px] font-mono text-[#727D7B]">
+            Authentic match photography · Click to expand
+          </span>
+        </div>
+
+        <div
+          ref={galleryRef}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+        >
+          {CRICKET_DATA.gallery.map((photo) => (
             <div
-              key={idx}
-              className="border-t border-border-subtle/80 pt-6 flex flex-col justify-between space-y-4"
+              key={photo.id}
+              onClick={() => setSelectedPhoto(photo)}
+              className="cricket-card group relative bg-[#121619] border border-[#2A3335] hover:border-accent/60 rounded-xs overflow-hidden cursor-pointer transition-all duration-300 flex flex-col"
             >
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-mono font-bold text-accent uppercase tracking-widest">
-                    ROLE 0{idx + 1}
+              {/* Image Frame */}
+              <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#0B0D0F]">
+                <img
+                  src={photo.imageSrc}
+                  alt={photo.imageAlt}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#121619] via-transparent to-transparent opacity-80" />
+
+                {/* Shutter metadata overlay */}
+                <div className="absolute top-2.5 left-2.5">
+                  <span className="px-2 py-0.5 text-[9px] font-mono rounded-xs bg-[#0B0D0F]/85 text-accent border border-[#2A3335] backdrop-blur-sm">
+                    {photo.category}
                   </span>
-                  {idx === 0 && <Eye className="w-4 h-4 text-accent" />}
-                  {idx === 1 && <Zap className="w-4 h-4 text-accent" />}
-                  {idx === 2 && <Compass className="w-4 h-4 text-accent" />}
                 </div>
 
-                <h4 className="text-xl font-bold text-text-primary mb-1">
-                  {item.role}
-                </h4>
-                <p className="text-xs font-mono text-text-muted mb-3">
-                  {item.focus}
-                </p>
-
-                <p className="text-sm text-text-secondary leading-relaxed">
-                  {item.description}
-                </p>
+                <div className="absolute top-2.5 right-2.5 p-1 rounded-xs bg-[#0B0D0F]/70 text-[#A0AAA7] group-hover:text-accent opacity-0 group-hover:opacity-100 transition-opacity">
+                  <Maximize2 className="w-3.5 h-3.5" />
+                </div>
               </div>
 
-              <div className="pt-4 border-t border-border-subtle/40 flex items-center justify-between text-[10px] font-mono text-text-muted">
-                <span>DISCIPLINE</span>
-                <span className="text-accent/90">ELEVEN CHARGERS</span>
+              {/* Caption */}
+              <div className="p-4 space-y-1 bg-[#121619] flex-1 flex flex-col justify-between">
+                <div>
+                  <h4 className="text-sm font-bold text-[#F2F4F1] font-display group-hover:text-accent transition-colors">
+                    {photo.title}
+                  </h4>
+                  <p className="text-xs text-[#A0AAA7] line-clamp-2 mt-1 leading-relaxed">
+                    {photo.caption}
+                  </p>
+                </div>
+                <span className="text-[10px] font-mono text-[#727D7B] block pt-2 border-t border-[#2A3335] mt-3">
+                  {photo.shutterMetadata}
+                </span>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Editorial Photo Gallery with Real Blended Match Photographs */}
-        <div className="mb-20">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8 pb-4 border-b border-border-subtle/60">
-            <div>
-              <h3 className="text-lg font-bold text-text-primary font-mono uppercase tracking-wider flex items-center gap-2">
-                <Camera className="w-4 h-4 text-accent" />
-                <span>Editorial Match Gallery & Field Journal</span>
-              </h3>
-              <p className="text-xs text-text-muted font-mono mt-1">
-                Authentic match photography featuring Dheeraj Vemula and Eleven Chargers fixtures.
-              </p>
-            </div>
-            <span className="text-[11px] font-mono text-accent bg-[#1F242C] px-3 py-1 rounded border border-border-subtle flex items-center gap-1.5 self-start sm:self-auto">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-              Verified Match Photography
-            </span>
-          </div>
-
-          <div
-            ref={galleryRef}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-          >
-            {CRICKET_DATA.gallery.map((photo) => (
-              <div
-                key={photo.id}
-                onClick={() => setSelectedPhoto(photo)}
-                className="cricket-card group relative bg-[#181B21] border border-border-subtle/80 hover:border-accent/60 rounded-sm overflow-hidden cursor-pointer transition-all duration-500 flex flex-col min-h-[420px] shadow-lg hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
-              >
-                {/* Technical Corner Crosshairs */}
-                <div className="absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t border-l border-accent/70 z-20 pointer-events-none" />
-                <div className="absolute top-2.5 right-2.5 w-2.5 h-2.5 border-t border-r border-accent/70 z-20 pointer-events-none" />
-                <div className="absolute bottom-2.5 left-2.5 w-2.5 h-2.5 border-b border-l border-accent/70 z-20 pointer-events-none" />
-                <div className="absolute bottom-2.5 right-2.5 w-2.5 h-2.5 border-b border-r border-accent/70 z-20 pointer-events-none" />
-
-                {/* Top Overlay Bar */}
-                <div className="absolute top-0 inset-x-0 pt-3.5 px-4 pb-8 bg-gradient-to-b from-[#16181D]/90 via-[#16181D]/40 to-transparent z-10 flex items-center justify-between">
-                  <span className="text-[10px] font-mono font-bold text-accent uppercase tracking-wider bg-[#16181D]/80 backdrop-blur-sm px-2 py-0.5 rounded border border-border-subtle/40">
-                    {photo.category}
-                  </span>
-                  <span className="text-[10px] font-mono text-text-muted bg-[#16181D]/80 backdrop-blur-sm px-2 py-0.5 rounded border border-border-subtle/40">
-                    FRAME #{photo.id.replace('photo-', '')}
-                  </span>
-                </div>
-
-                {/* Image Canvas with Filmic Tone Grading & Edge Blends */}
-                <div className="relative w-full flex-1 overflow-hidden bg-[#14161B]">
-                  <img
-                    src={photo.imageSrc}
-                    alt={photo.imageAlt}
-                    loading="lazy"
-                    className="w-full h-full object-cover object-center filter contrast-[1.06] brightness-[0.88] saturate-[0.88] group-hover:brightness-100 group-hover:saturate-100 group-hover:scale-105 transition-all duration-700 ease-out"
-                  />
-
-                  {/* Top-down edge blend */}
-                  <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#16181D]/70 to-transparent pointer-events-none" />
-
-                  {/* Deep bottom fade blend: smoothly fades into the dark card bottom */}
-                  <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#16181D] via-[#16181D]/85 via-50% to-transparent pointer-events-none" />
-
-                  {/* Soft Perimeter Vignette */}
-                  <div className="absolute inset-0 shadow-[inset_0_0_35px_rgba(22,24,29,0.75)] pointer-events-none" />
-
-                  {/* Hover Inspect Icon Prompt */}
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-                    <span className="bg-[#121418]/90 text-accent font-mono text-xs uppercase px-3 py-1.5 rounded-sm border border-accent/40 shadow-xl backdrop-blur-sm flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-                      <Maximize2 className="w-3.5 h-3.5" />
-                      <span>Inspect Frame</span>
-                    </span>
-                  </div>
-                </div>
-
-                {/* Bottom Content & Shutter Metadata Overlay */}
-                <div className="relative z-10 px-4 pb-4 pt-1 bg-[#16181D] border-t border-border-subtle/40 space-y-2">
-                  <div className="flex items-center justify-between text-[10px] font-mono text-accent/90">
-                    <span className="truncate max-w-[170px]">{photo.shutterMetadata}</span>
-                    <span className="text-text-muted text-[9px]">ELEVEN CHARGERS</span>
-                  </div>
-
-                  <div>
-                    <h5 className="text-xs font-bold text-text-primary tracking-tight group-hover:text-accent transition-colors">
-                      {photo.title}
-                    </h5>
-                    <p className="text-[11px] text-text-secondary leading-snug line-clamp-2 mt-1">
-                      {photo.caption}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Subtle Engineering & Cricket Parallels (Open, Ruled Grid) */}
-        <div className="border-t border-border-subtle/80 pt-10">
-          <div className="flex items-center gap-2 mb-8">
-            <Sparkles className="w-4 h-4 text-accent" />
-            <h4 className="text-xs font-mono uppercase tracking-widest text-text-primary font-bold">
-              Cognitive Parallels: Pitch Dynamics ⇄ Quality Engineering
-            </h4>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {CRICKET_DATA.parallels.map((p, pIdx) => (
-              <div key={pIdx} className="space-y-2">
-                <span className="text-xs font-bold text-accent font-mono uppercase tracking-wider block">
-                  0{pIdx + 1}. {p.title}
-                </span>
-
-                <div className="flex items-center gap-2 text-xs font-mono text-text-muted py-1">
-                  <span className="text-text-primary font-medium">{p.cricketAspect}</span>
-                  <span className="text-accent">→</span>
-                  <span className="text-text-primary font-medium">{p.engineeringAspect}</span>
-                </div>
-
-                <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-                  {p.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-      </div>
-
-      {/* Lightbox Modal for Full Resolution Photo Inspection */}
-      {selectedPhoto && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedPhoto.title}
-          onClick={() => setSelectedPhoto(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-10 bg-black/85 backdrop-blur-md animate-fade-in"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl bg-[#17191E] border border-border-subtle/80 rounded-sm shadow-2xl overflow-hidden flex flex-col md:flex-row max-h-[90vh]"
-          >
-            {/* Modal Close Button */}
-            <button
-              onClick={() => setSelectedPhoto(null)}
-              aria-label="Close dialog"
-              className="absolute top-4 right-4 z-30 p-2 rounded-sm bg-[#121417]/80 hover:bg-[#1E222A] text-text-secondary hover:text-text-primary border border-border-subtle transition-colors"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            {/* Left/Main: Full Image Display with Subtle Edge Vignette */}
-            <div className="relative md:w-3/5 bg-black flex items-center justify-center overflow-hidden min-h-[300px] md:min-h-[500px]">
-              <img
-                src={selectedPhoto.imageSrc}
-                alt={selectedPhoto.imageAlt}
-                className="w-full h-full object-contain max-h-[70vh] filter contrast-[1.04]"
-              />
-
-              {/* Navigation Arrows */}
-              <button
-                onClick={handlePrevPhoto}
-                aria-label="Previous photograph"
-                className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-[#121418]/70 hover:bg-accent hover:text-[#17191D] text-text-primary border border-border-subtle transition-all"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-              <button
-                onClick={handleNextPhoto}
-                aria-label="Next photograph"
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-[#121418]/70 hover:bg-accent hover:text-[#17191D] text-text-primary border border-border-subtle transition-all"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Right: Editorial Metadata & Tactical Commentary */}
-            <div className="md:w-2/5 p-6 sm:p-8 flex flex-col justify-between border-t md:border-t-0 md:border-l border-border-subtle/80 bg-[#17191E] overflow-y-auto">
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono text-accent uppercase font-semibold">
+        {/* Lightbox Modal */}
+        {selectedPhoto && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0B0D0F]/95 backdrop-blur-md">
+            <div className="relative max-w-4xl w-full bg-[#121619] border border-[#2A3335] rounded-xs overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
+              <div className="flex items-center justify-between p-4 border-b border-[#2A3335] bg-[#0B0D0F]">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-mono text-accent uppercase font-bold">
                     {selectedPhoto.category}
                   </span>
-                  <span className="text-xs font-mono text-text-muted">
-                    FRAME #{selectedPhoto.id.replace('photo-', '')}
+                  <span className="text-[#3D494B]">•</span>
+                  <span className="text-xs font-mono text-[#F2F4F1]">
+                    {selectedPhoto.title}
                   </span>
                 </div>
-
-                <h3 className="text-xl sm:text-2xl font-bold text-text-primary tracking-tight">
-                  {selectedPhoto.title}
-                </h3>
-
-                <p className="text-sm text-text-secondary leading-relaxed">
-                  {selectedPhoto.caption}
-                </p>
-
-                <div className="pt-4 border-t border-border-subtle/60 space-y-3">
-                  <div className="text-xs font-mono text-text-muted">
-                    <span className="block text-[10px] uppercase tracking-wider text-text-muted mb-0.5">CAMERA METADATA</span>
-                    <span className="text-text-primary font-medium">{selectedPhoto.shutterMetadata}</span>
-                  </div>
-
-                  <div className="text-xs font-mono text-text-muted">
-                    <span className="block text-[10px] uppercase tracking-wider text-text-muted mb-0.5">TEAM</span>
-                    <span className="text-accent font-semibold">Eleven Chargers · Leather-Ball Cricket</span>
-                  </div>
-
-                  <div className="text-xs font-mono text-text-muted">
-                    <span className="block text-[10px] uppercase tracking-wider text-text-muted mb-0.5">ATHLETIC DISCIPLINE</span>
-                    <span className="text-text-secondary">Wicketkeeping, batting composure & tactical field captaincy.</span>
-                  </div>
-                </div>
+                <button
+                  onClick={() => setSelectedPhoto(null)}
+                  className="p-1.5 text-[#A0AAA7] hover:text-[#F2F4F1] rounded-xs hover:bg-[#1A2024]"
+                  aria-label="Close photo"
+                >
+                  <X className="w-5 h-5" />
+                </button>
               </div>
 
-              <div className="pt-6 border-t border-border-subtle/60 mt-6 flex items-center justify-between text-[11px] font-mono text-text-muted">
-                <span>PRESS ESC TO CLOSE</span>
-                <span className="text-accent font-medium">← → KEYS TO BROWSE</span>
+              <div className="relative max-h-[70vh] flex items-center justify-center bg-[#0B0D0F]">
+                <img
+                  src={selectedPhoto.imageSrc}
+                  alt={selectedPhoto.imageAlt}
+                  className="max-h-[70vh] max-w-full object-contain"
+                />
+              </div>
+
+              <div className="p-4 bg-[#121619] border-t border-[#2A3335] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                <p className="text-[#A0AAA7]">
+                  {selectedPhoto.caption}
+                </p>
+                <span className="font-mono text-[#727D7B] shrink-0">
+                  {selectedPhoto.shutterMetadata}
+                </span>
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+
+      </div>
     </section>
   );
 };

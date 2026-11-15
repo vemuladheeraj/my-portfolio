@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Dheeraj Vemula Portfolio QA Test Suite', () => {
+test.describe('Dheeraj Vemula Portfolio Redesign QA Test Suite', () => {
 
   test('01: Homepage loads successfully with correct metadata and no console errors', async ({ page }) => {
     const consoleErrors: string[] = [];
@@ -13,37 +13,38 @@ test.describe('Dheeraj Vemula Portfolio QA Test Suite', () => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
 
-    // Title check with the check
-    await expect(page).toHaveTitle(/Dheeraj Vemula.*QA Automation Architect/);
+    // Title check: Engineering Solutions Architect
+    await expect(page).toHaveTitle(/Dheeraj Vemula \| Engineering Solutions Architect/);
 
-    // Meta check
+    // Meta description check
     const metaDescription = page.locator('meta[name="description"]');
     await expect(metaDescription).toHaveAttribute(
       'content',
-      /12\+ years of experience designing enterprise automation frameworks/
+      /Dheeraj Vemula is an engineering professional focused on intelligent tools/
     );
 
     // Hero content checks
-    await expect(page.locator('h1')).toContainText('ENGINEERING QUALITY.');
-    await expect(page.locator('h1')).toContainText('BUILDING CONFIDENCE.');
+    await expect(page.locator('h1')).toContainText('I BUILD TOOLS THAT');
+    await expect(page.locator('h1')).toContainText('MOVE ENGINEERING FORWARD.');
     await expect(page.locator('text=DHEERAJ VEMULA').first()).toBeVisible();
-    await expect(page.locator('text=QA Automation Architect | SDET').first()).toBeVisible();
+    await expect(page.locator('text=ENGINEERING SOLUTIONS ARCHITECT').first()).toBeVisible();
 
     // Verify zero console errors
     expect(consoleErrors).toEqual([]);
   });
 
-  test('02: Every major section is rendered and accessible', async ({ page }) => {
+  test('02: Every major section is rendered and accessible with updated copy and data rules', async ({ page }) => {
     await page.goto('/');
 
     const expectedSections = [
       '#hero',
       '#about',
-      '#expertise',
-      '#experience',
+      '#capabilities',
       '#work',
+      '#experience',
       '#lab',
-      '#journal',
+      '#recognition',
+      '#notes',
       '#beyond-engineering',
       '#contact',
     ];
@@ -55,18 +56,24 @@ test.describe('Dheeraj Vemula Portfolio QA Test Suite', () => {
     }
 
     // Verify About section content
-    await expect(page.locator('text=Beyond Automation. Engineering Quality.')).toBeVisible();
-    await expect(page.locator('text=12 Years').first()).toBeVisible();
-    await expect(page.locator('text=Bachelor of Science (BSc)')).toBeVisible();
+    await expect(page.locator('text=Beyond a job title. Focused on solving engineering problems.')).toBeVisible();
+    await expect(page.locator('text=12+ Years').first()).toBeVisible();
 
-    // Verify Expertise Domains
-    await expect(page.locator('text=Automation Architecture').first()).toBeVisible();
-    await expect(page.locator('text=AI-Driven Test Engineering').first()).toBeVisible();
-    await expect(page.locator('text=Quality Engineering Strategy').first()).toBeVisible();
-    await expect(page.locator('text=Engineering Experiments').first()).toBeVisible();
+    // Section 5 Rule Check: Education must be omitted until confirmed
+    await expect(page.locator('text=Bachelor of Science (BSc)')).toHaveCount(0);
+    await expect(page.locator('text=Avanthi Degree')).toHaveCount(0);
 
-    // Verify Experience Timeline companies scoped with exact match
-    await expect(page.locator('#experience').getByText('Optum Global Solutions', { exact: true })).toBeVisible();
+    // Section 4.1 & 5 Rule Check: No "Verified Profile" or implied verification
+    await expect(page.locator('text=Verified Profile')).toHaveCount(0);
+
+    // Verify Capabilities Pillars
+    await expect(page.locator('text=Engineering Tools & Platforms').first()).toBeVisible();
+    await expect(page.locator('text=AI & Intelligent Systems').first()).toBeVisible();
+    await expect(page.locator('text=Software & Automation Architecture').first()).toBeVisible();
+    await expect(page.locator('text=Quality & Delivery Engineering').first()).toBeVisible();
+
+    // Verify Experience Timeline companies scoped
+    await expect(page.locator('#experience').getByText('Optum', { exact: true }).first()).toBeVisible();
     await expect(page.locator('#experience').getByText('Wells Fargo', { exact: true })).toBeVisible();
     await expect(page.locator('#experience').getByText('Accenture', { exact: true })).toBeVisible();
 
@@ -74,16 +81,17 @@ test.describe('Dheeraj Vemula Portfolio QA Test Suite', () => {
     await expect(page.locator('text=AI-Powered Test Automation Agent').first()).toBeVisible();
     await expect(page.locator('text=Intelligent Defect Reporting Platform').first()).toBeVisible();
     await expect(page.locator('text=Enterprise Automation Framework').first()).toBeVisible();
+    await expect(page.locator('text=Low-Code Automation Enablement').first()).toBeVisible();
 
     // Verify Lab headline
-    await expect(page.locator('text=Curiosity Builds Better Engineers.')).toBeVisible();
+    await expect(page.locator('text=Experiments beyond the day job.')).toBeVisible();
 
-    // Verify Achievements
-    await expect(page.locator('text=Five Diamond Bravo Awards').first()).toBeVisible();
+    // Verify Recognition
+    await expect(page.locator('text=5× Diamond Bravo Recognitions').first()).toBeVisible();
     await expect(page.locator('text=Productivity Award').first()).toBeVisible();
 
     // Verify Beyond Engineering section content
-    await expect(page.locator('text=When I\'m not engineering, I\'m on the field.')).toBeVisible();
+    await expect(page.locator('text=A different kind of problem-solving happens on the field.')).toBeVisible();
     await expect(page.locator('text=Eleven Chargers').first()).toBeVisible();
     await expect(page.locator('text=Wicketkeeping').first()).toBeVisible();
     await expect(page.locator('text=Batting').first()).toBeVisible();
@@ -93,12 +101,12 @@ test.describe('Dheeraj Vemula Portfolio QA Test Suite', () => {
     await page.goto('/');
     await page.waitForLoadState('domcontentloaded');
 
-    // Click on "Expertise" link
-    await page.locator('header button:has-text("EXPERTISE")').click();
+    // Click on "Capabilities" link
+    await page.locator('header button:has-text("CAPABILITIES")').click();
     await page.waitForTimeout(600);
 
-    const expertiseSection = page.locator('#expertise');
-    await expect(expertiseSection).toBeInViewport();
+    const capabilitiesSection = page.locator('#capabilities');
+    await expect(capabilitiesSection).toBeInViewport();
   });
 
   test('04: Mobile navigation menu works on small viewports', async ({ page }) => {
@@ -110,7 +118,7 @@ test.describe('Dheeraj Vemula Portfolio QA Test Suite', () => {
     await hamburger.click();
 
     // Verify drawer links appear
-    const aboutMobileLink = page.locator('header button:has-text("ABOUT")').last();
+    const aboutMobileLink = page.locator('header button:has-text("About")').last();
     await expect(aboutMobileLink).toBeVisible();
     await aboutMobileLink.click();
 
@@ -122,7 +130,7 @@ test.describe('Dheeraj Vemula Portfolio QA Test Suite', () => {
     await page.goto('/');
 
     // Primary CTA click scrolls to work
-    const exploreWorkBtn = page.locator('button:has-text("EXPLORE MY WORK")');
+    const exploreWorkBtn = page.locator('button:has-text("EXPLORE SELECTED WORK")');
     await expect(exploreWorkBtn).toBeVisible();
     await exploreWorkBtn.click();
     await page.waitForTimeout(600);
@@ -141,12 +149,12 @@ test.describe('Dheeraj Vemula Portfolio QA Test Suite', () => {
     expect(body.toString()).toContain('%PDF');
   });
 
-  test('06: Interactive Case Study and Journal Modals open and close', async ({ page }) => {
+  test('06: Interactive Case Study and Notes Modals open and close', async ({ page }) => {
     await page.goto('/');
 
     // Open Case Study modal
-    const fullSpecBtn = page.locator('button:has-text("FULL ARCHITECTURAL SPEC")').first();
-    await fullSpecBtn.click();
+    const exploreCaseStudyBtn = page.locator('button:has-text("Explore case study")').first();
+    await exploreCaseStudyBtn.click();
 
     const dialog = page.locator('div[role="dialog"]');
     await expect(dialog).toBeVisible();
@@ -156,13 +164,13 @@ test.describe('Dheeraj Vemula Portfolio QA Test Suite', () => {
     await page.keyboard.press('Escape');
     await expect(dialog).not.toBeVisible();
 
-    // Open Journal modal
-    const journalArticle = page.locator('text=Designing Scalable Selenium Automation Frameworks with C#');
-    await journalArticle.scrollIntoViewIfNeeded();
-    await journalArticle.click();
+    // Open Note outline modal
+    const noteArticle = page.locator('text=Designing scalable Selenium automation frameworks with C#');
+    await noteArticle.scrollIntoViewIfNeeded();
+    await noteArticle.click();
 
     await expect(dialog).toBeVisible();
-    await expect(dialog).toContainText('Article Abstract');
+    await expect(dialog).toContainText('Topic Abstract');
 
     // Close via Close button
     await page.locator('button[aria-label="Close dialog"]').click();
@@ -192,13 +200,17 @@ test.describe('Dheeraj Vemula Portfolio QA Test Suite', () => {
     }
   });
 
-  test('08: Portrait component displays without placeholder disclaimer', async ({ page }) => {
+  test('08: Portrait component displays authentic photo frames without placeholders', async ({ page }) => {
     await page.goto('/');
 
     await expect(page.getByText('Replace with professional portrait')).toHaveCount(0);
     await expect(page.getByText('swap with official studio shoot')).toHaveCount(0);
-    await expect(page.locator('text=Verified Profile').first()).toBeVisible();
+    await expect(page.locator('text=Verified Profile')).toHaveCount(0);
     await expect(page.locator('#hero img[alt="Dheeraj Vemula - Close Focus Portrait"]')).toBeVisible();
+
+    // Switch to Frame 02
+    await page.locator('button:has-text("FRAME 02")').click();
+    await expect(page.locator('#hero img[alt="Dheeraj Vemula - Executive Studio Portrait"]')).toBeVisible();
   });
 
   test('09: Reduced motion preference is respected without script exceptions', async ({ page }) => {
@@ -206,20 +218,30 @@ test.describe('Dheeraj Vemula Portfolio QA Test Suite', () => {
     await page.goto('/');
 
     // Page must still render cleanly
-    await expect(page.locator('h1')).toContainText('ENGINEERING QUALITY.');
+    await expect(page.locator('h1')).toContainText('I BUILD TOOLS THAT');
     await expect(page.locator('#work')).toBeVisible();
   });
 
-  test('10: Beyond Engineering section displays cricket leadership and gallery', async ({ page }) => {
+  test('10: Beyond Engineering section displays cricket leadership and gallery lightbox', async ({ page }) => {
     await page.goto('/');
 
     const cricketSection = page.locator('#beyond-engineering');
     await expect(cricketSection).toBeVisible();
     await expect(cricketSection.locator('text=Eleven Chargers').first()).toBeVisible();
-    await expect(cricketSection.locator('text=Player & Team Captain').first()).toBeVisible();
+    await expect(cricketSection.locator('text=Player and Team Captain').first()).toBeVisible();
     await expect(cricketSection.locator('text=Wicketkeeping').first()).toBeVisible();
     await expect(cricketSection.locator('text=Batting').first()).toBeVisible();
     await expect(cricketSection.locator('text=Editorial Match Gallery').first()).toBeVisible();
+
+    // Click photo to open lightbox
+    const firstPhoto = cricketSection.locator('.cricket-card').first();
+    await firstPhoto.scrollIntoViewIfNeeded();
+    await firstPhoto.click();
+
+    const lightboxClose = page.locator('button[aria-label="Close photo"]');
+    await expect(lightboxClose).toBeVisible();
+    await lightboxClose.click();
+    await expect(lightboxClose).not.toBeVisible();
   });
 
 });
