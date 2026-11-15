@@ -13,7 +13,7 @@ test.describe('Dheeraj Vemula Portfolio QA Test Suite', () => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
 
-    // Title check
+    // Title check with the check
     await expect(page).toHaveTitle(/Dheeraj Vemula.*QA Automation Architect/);
 
     // Meta check
