@@ -70,7 +70,7 @@ test.describe('Dheeraj Vemula portfolio', () => {
     await expect(page.locator('#about')).toBeInViewport();
   });
 
-  test('CTA scrolls to work and résumé link serves a PDF', async ({ page, request }) => {
+  test('CTA scrolls to work and resume link serves a PDF', async ({ page, request }) => {
     await page.goto('/');
 
     await page.locator('#hero a:has-text("See my work")').click();
@@ -91,7 +91,7 @@ test.describe('Dheeraj Vemula portfolio', () => {
     await expect(contact.locator('a[href*="github.com"]')).toBeAttached();
   });
 
-  test('side projects are labelled personal, with no forks, copies or AI-tool name-dropping', async ({ page }) => {
+  test('fun projects are labelled personal, with no forks, copies or AI-tool name-dropping', async ({ page }) => {
     await page.goto('/');
     const builds = page.locator('#builds');
     for (const title of ['Operation Skyfall', 'SmartExpenses', 'CCTV-TV']) {

@@ -285,7 +285,7 @@ async function generatePdf() {
   const page = await browser.newPage();
   await page.setContent(resumeHtml, { waitUntil: 'networkidle' });
 
-  const outputPath = path.resolve('public', 'Dheeraj_Vemula_QA_Automation_Architect_Resume.pdf');
+  const outputPath = path.resolve('public', 'Dheeraj_Vemula_Resume.pdf');
   await page.pdf({
     path: outputPath,
     format: 'A4',

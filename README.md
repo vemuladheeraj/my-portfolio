@@ -65,7 +65,7 @@ my-portfolio/
 │   ├── favicon.svg            # Custom DV monogram vector favicon
 │   ├── robots.txt             # Search crawler directives
 │   ├── sitemap.xml            # Search index sitemap
-│   └── Dheeraj_Vemula_QA_Automation_Architect_Resume.pdf  # Valid resume PDF
+│   └── Dheeraj_Vemula_Resume.pdf  # Valid resume PDF
 ├── src/
 │   ├── animations/            # GSAP plugins & ticker configuration
 │   ├── assets/                # Icons & visual media
@@ -141,7 +141,7 @@ npm run test
 3. **GitHub Profile**:
    Update `contact.githubPlaceholder` inside `src/data/profile.ts` with your confirmed profile URL.
 4. **Resume File**:
-   Replace `public/Dheeraj_Vemula_QA_Automation_Architect_Resume.pdf` with your updated resume document.
+   Replace `public/Dheeraj_Vemula_Resume.pdf` with your updated resume document.
 
 ---
 

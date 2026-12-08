@@ -87,7 +87,7 @@ export function Hero() {
               See my work <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
             <a href={PROFILE.contact.resume} download className="btn-ghost">
-              <FileDown className="h-4 w-4" /> Download résumé
+              <FileDown className="h-4 w-4" /> Download resume
             </a>
           </div>
 

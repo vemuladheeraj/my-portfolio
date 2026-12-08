@@ -100,7 +100,7 @@ export function Builds() {
       <div className="container-page">
         <div className="reveal flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <p className="eyebrow">Side projects · Open source</p>
+            <p className="eyebrow">Fun projects · Open source</p>
             <h2 className="mt-3 text-4xl font-semibold tracking-tight text-text-primary sm:text-5xl">
               What I build <span className="text-gradient">for fun.</span>
             </h2>
@@ -119,7 +119,7 @@ export function Builds() {
           ))}
         </div>
 
-        <h3 className="reveal mt-20 text-sm font-semibold uppercase tracking-wider text-text-muted">More side projects</h3>
+        <h3 className="reveal mt-20 text-sm font-semibold uppercase tracking-wider text-text-muted">More fun projects</h3>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {MORE_BUILDS.map((b, i) => (
             <SmallCard key={b.title} build={b} delay={i * 60} />

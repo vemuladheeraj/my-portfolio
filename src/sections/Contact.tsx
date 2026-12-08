@@ -46,7 +46,7 @@ export function Contact() {
               <GitHubIcon /> GitHub
             </a>
             <a href={resume} download className="flex items-center gap-2 text-text-secondary hover:text-accent">
-              <FileDown className="h-4 w-4" /> Résumé (PDF)
+              <FileDown className="h-4 w-4" /> Resume (PDF)
             </a>
           </div>
         </div>

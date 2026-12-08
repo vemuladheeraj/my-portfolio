@@ -5,7 +5,7 @@ import { PROFILE } from '../data/profile';
 export const NAV_LINKS = [
   { id: 'about', label: 'About' },
   { id: 'work', label: 'Work' },
-  { id: 'builds', label: 'Side projects' },
+  { id: 'builds', label: 'Fun projects' },
   { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -50,7 +50,7 @@ export function Navbar({ activeSection }: NavbarProps) {
             </a>
           ))}
           <a href={PROFILE.contact.resume} download className="btn-ghost !py-2 !px-4">
-            <FileDown className="h-4 w-4" /> Résumé
+            <FileDown className="h-4 w-4" /> Resume
           </a>
         </div>
 
@@ -78,7 +78,7 @@ export function Navbar({ activeSection }: NavbarProps) {
             </a>
           ))}
           <a href={PROFILE.contact.resume} download className="btn-primary mt-3 justify-center">
-            <FileDown className="h-4 w-4" /> Download résumé
+            <FileDown className="h-4 w-4" /> Download resume
           </a>
         </div>
       )}
