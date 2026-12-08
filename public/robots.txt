@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dheerajvemula.dev/sitemap.xml
+Sitemap: https://dheeraj.is-a.dev/sitemap.xml

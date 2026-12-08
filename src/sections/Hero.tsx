@@ -101,7 +101,7 @@ export function Hero() {
             <div className="relative overflow-hidden rounded-[1.65rem] bg-line p-[2px]">
               <div aria-hidden className="spin-slow absolute inset-[-40%] bg-[conic-gradient(from_0deg,transparent_0deg,#C5F467_50deg,transparent_110deg,transparent_360deg)]" />
               <img
-                src="/images/profile/dheeraj-portrait-close.jpg"
+                src="images/profile/dheeraj-portrait-close.jpg"
                 alt="Portrait of Dheeraj Vemula"
                 className="relative aspect-[4/5] w-full rounded-3xl object-cover object-[60%_30%]"
                 width={480}

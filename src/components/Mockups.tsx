@@ -65,7 +65,7 @@ export function ExpensePhone() {
         <div className="mx-auto mb-3 h-1.5 w-16 rounded-full bg-white/10" />
         <div className="h-[440px] overflow-hidden rounded-[1.9rem] bg-[#0b0d0f] p-4">
           <div className="flex items-center gap-2">
-            <img src="/images/builds/smartexpenses-icon.png" alt="" className="h-7 w-7 rounded-lg" />
+            <img src="images/builds/smartexpenses-icon.png" alt="" className="h-7 w-7 rounded-lg" />
             <p className="font-display text-sm font-semibold text-white">SmartExpenses</p>
           </div>
 

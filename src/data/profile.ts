@@ -19,7 +19,7 @@ export const PROFILE = {
     email: 'vemula.dheeraj@gmail.com',
     linkedIn: 'https://www.linkedin.com/in/dheerajvemula/',
     github: 'https://github.com/vemuladheeraj',
-    resume: '/Dheeraj_Vemula_Resume.pdf',
+    resume: 'Dheeraj_Vemula_Resume.pdf',
   },
 };
 

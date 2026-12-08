@@ -27,7 +27,7 @@ export const FEATURED_BUILDS: FeaturedBuild[] = [
     stack: ['Unity 6', 'C#', 'URP', 'Android · Vulkan'],
     repo: 'OperationSkyfall',
     visual: 'image',
-    image: '/images/builds/skyfall-gameplay.jpg',
+    image: 'images/builds/skyfall-gameplay.jpg',
     imageAlt: 'Operation Skyfall gameplay: a drone at night with HUD, radar and weapon controls',
     accent: '#FF8A3D',
   },
