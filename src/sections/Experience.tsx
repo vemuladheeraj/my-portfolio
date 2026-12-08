@@ -7,7 +7,7 @@ export function Experience() {
       <div className="container-page">
         <div className="reveal max-w-2xl">
           <p className="eyebrow">Experience</p>
-          <h2 className="section-title">12+ years across healthcare, finance and energy.</h2>
+          <h2 className="section-title">12+ years across healthcare, banking and energy.</h2>
         </div>
 
         <ol className="mt-14 space-y-6">

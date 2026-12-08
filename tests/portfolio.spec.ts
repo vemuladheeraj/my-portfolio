@@ -10,9 +10,9 @@ test.describe('Dheeraj Vemula portfolio', () => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
 
-    await expect(page).toHaveTitle(/Dheeraj Vemula \| QA Automation Architect/);
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /QA automation architect/);
-    await expect(page.locator('h1')).toContainText('that help teams ship with confidence');
+    await expect(page).toHaveTitle('Dheeraj Vemula | Engineer & builder');
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Android apps, games and tools/);
+    await expect(page.locator('h1')).toContainText('that people actually use');
     await expect(page.locator('#hero img[alt="Portrait of Dheeraj Vemula"]')).toBeVisible();
     await page.locator('#hero dl').scrollIntoViewIfNeeded();
     await expect(page.locator('#hero dl')).toContainText('5×');
@@ -23,7 +23,7 @@ test.describe('Dheeraj Vemula portfolio', () => {
   test('renders every section with the expected content', async ({ page }) => {
     await page.goto('/');
 
-    for (const id of ['#hero', '#about', '#work', '#experience', '#builds', '#contact']) {
+    for (const id of ['#hero', '#about', '#work', '#builds', '#experience', '#contact']) {
       await expect(page.locator(id)).toBeAttached();
     }
 

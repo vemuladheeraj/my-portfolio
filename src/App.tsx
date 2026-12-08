@@ -10,7 +10,7 @@ import { About } from './sections/About';
 import { Experience } from './sections/Experience';
 import { Contact } from './sections/Contact';
 
-const SECTIONS = ['hero', 'about', 'work', 'experience', 'builds', 'contact'];
+const SECTIONS = ['hero', 'about', 'work', 'builds', 'experience', 'contact'];
 
 export function App() {
   const activeSection = useActiveSection(SECTIONS, 0.3);
@@ -31,8 +31,8 @@ export function App() {
         <Hero />
         <About />
         <Work />
-        <Experience />
         <Builds />
+        <Experience />
         <Contact />
       </main>
       <Footer />

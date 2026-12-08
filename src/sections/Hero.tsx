@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, FileDown, MapPin } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 
-const WORDS = ['automation frameworks', 'internal test tools', 'AI-assisted testing', 'quality pipelines'];
+const WORDS = ['internal tools', 'Android apps', 'mobile games', 'automation platforms', 'developer tools'];
 
 function RotatingWord() {
   const [i, setI] = useState(0);
@@ -76,7 +76,7 @@ export function Hero() {
             <span className="text-text-secondary">I build </span>
             <RotatingWord />
             <br className="hidden sm:block" />
-            <span className="text-text-secondary"> that help teams ship with confidence.</span>
+            <span className="text-text-secondary"> that people actually use.</span>
           </h1>
           <p className="rise mt-7 max-w-xl text-lg leading-relaxed text-text-secondary" style={{ animationDelay: '240ms' }}>
             {PROFILE.intro}

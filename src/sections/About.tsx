@@ -6,7 +6,7 @@ export function About() {
       <div className="container-page grid gap-14 lg:grid-cols-[1fr_1.1fr]">
         <div className="reveal">
           <p className="eyebrow">About</p>
-          <h2 className="section-title">From writing tests to building the tools around them.</h2>
+          <h2 className="section-title">An engineer who likes building things.</h2>
           <div className="mt-6 space-y-5 text-base leading-relaxed text-text-secondary sm:text-lg">
             {PROFILE.about.map((p) => (
               <p key={p}>{p}</p>

@@ -5,8 +5,8 @@ import { PROFILE } from '../data/profile';
 export const NAV_LINKS = [
   { id: 'about', label: 'About' },
   { id: 'work', label: 'Work' },
-  { id: 'experience', label: 'Experience' },
   { id: 'builds', label: 'Side projects' },
+  { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
 ];
 

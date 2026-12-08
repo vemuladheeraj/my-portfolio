@@ -23,9 +23,9 @@ export function Contact() {
         <div className="reveal card relative overflow-hidden p-8 sm:p-14">
           <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/10 blur-3xl" />
           <p className="eyebrow">Contact</p>
-          <h2 className="section-title max-w-2xl">Let’s talk about automation, tooling or AI in testing.</h2>
+          <h2 className="section-title max-w-2xl">Say hello.</h2>
           <p className="mt-4 max-w-xl text-text-secondary">
-            Happy to talk test automation, tooling or any of my side projects. Email is the fastest way to reach me.
+            Questions about a project, an idea to share, or just want to chat about building software? Email is the fastest way to reach me.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">

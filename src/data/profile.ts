@@ -3,17 +3,17 @@ export const PROFILE = {
   role: 'QA Automation Architect',
   location: 'Hyderabad, India',
   intro:
-    'I’m a QA Automation Architect with 12+ years at Optum, Wells Fargo and Accenture — designing automation frameworks, building internal test tools and bringing AI into how tests get written. Outside work, I build apps and games for fun and share them as open source.',
+    'By day I’m a QA Automation Architect at Optum, building the frameworks and internal tools enterprise teams rely on. Outside work I build Android apps, games and side projects — and share them as open source.',
   about: [
-    'I started in enterprise test automation and gradually moved toward the problems around it: fragile scripts, slow authoring, unclear defect reports, and automation that only a few people could run.',
-    'Today my work sits where quality engineering meets developer tooling. I design C#/.NET automation architecture, build browser-based diagnostic tools and low-code solutions that let more people use automation, and prototype AI agents that turn test requirements into working code.',
-    'Development is also my hobby. In my own time I build Android apps, games and small tools and publish them on GitHub — it keeps my coding skills sharp and gives me a developer’s view of the software I test.',
+    'I’ve spent 12+ years building software for enterprise teams at Optum, Wells Fargo and Accenture. I started in test automation, and over time my work grew into what I enjoy most: spotting slow, repetitive or fragile workflows and building tools that make them simple.',
+    'At work that means automation platforms, browser-based diagnostic tools, low-code solutions and AI-assisted workflows used by teams every day. In my own time it means Android apps, a 3D game, a TV app and whatever idea I can’t stop thinking about.',
+    'Whatever I build, I care about the same things — it should be reliable, easy to use and actually solve a real problem.',
   ],
   stats: [
-    { value: '12+', label: 'years in enterprise QA & automation' },
+    { value: '12+', label: 'years building enterprise software' },
     { value: '5×', label: 'Diamond Bravo awards at Optum' },
-    { value: '20+', label: 'manual testers enabled to run automation' },
-    { value: '~50%', label: 'faster test-script development' },
+    { value: '20+', label: 'teammates using tools I built' },
+    { value: '7', label: 'personal apps, games & tools' },
   ],
   contact: {
     email: 'vemula.dheeraj@gmail.com',
@@ -25,15 +25,15 @@ export const PROFILE = {
 
 export const SKILL_GROUPS = [
   {
-    title: 'Automation & architecture',
-    items: ['C# / .NET', 'Selenium WebDriver', 'NUnit', 'Playwright .NET', 'REST API testing', 'SQL Server', 'Page Object design'],
+    title: 'Languages',
+    items: ['C# / .NET', 'Kotlin', 'Java', 'Python', 'TypeScript / JavaScript', 'SQL'],
   },
   {
-    title: 'Test tooling & AI',
-    items: ['AI-assisted test generation', 'Browser extensions', 'JavaScript / DOM', 'Chrome DevTools Protocol', 'Low-code tooling', 'UiPath'],
+    title: 'What I build with',
+    items: ['Android & Jetpack Compose', 'Unity', 'React', 'Browser extensions', 'REST APIs', 'LLM integrations', 'Firebase'],
   },
   {
-    title: 'Delivery',
-    items: ['Test strategy', 'CI/CD (Azure DevOps, Jenkins)', 'Jira & Rally integration', 'Regression engineering', 'UAT', 'Defect triage'],
+    title: 'Engineering practice',
+    items: ['Automation frameworks', 'Selenium & Playwright', 'CI/CD', 'System design', 'Developer tooling', 'Jira & Rally'],
   },
 ];

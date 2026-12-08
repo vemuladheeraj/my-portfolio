@@ -6,10 +6,10 @@ export function Work() {
     <section id="work" className="section border-t border-line">
       <div className="container-page">
         <div className="reveal max-w-2xl">
-          <p className="eyebrow">Selected work</p>
-          <h2 className="section-title">Test tools and frameworks I’ve built at work.</h2>
+          <p className="eyebrow">At work</p>
+          <h2 className="section-title">Tools I’ve built for enterprise teams.</h2>
           <p className="mt-4 text-text-secondary">
-            Enterprise projects described at an architectural level — internal details are kept confidential.
+            Internal platforms used by teams every day — described at a high level, since the details are confidential.
           </p>
         </div>
 
