@@ -1,221 +1,131 @@
-import React, { useEffect, useRef } from 'react';
-import { ArrowDown, FileDown, ArrowUpRight } from 'lucide-react';
-import { PROFILE_DATA } from '../data/profile';
-import { PortraitPlaceholder } from '../components/PortraitPlaceholder';
-import { gsap } from '../animations/gsapInit';
-import { useReducedMotion } from '../hooks/useReducedMotion';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowRight, FileDown, MapPin } from 'lucide-react';
+import { PROFILE } from '../data/profile';
 
-interface HeroProps {
-  onExploreWork: () => void;
-  onConnect: () => void;
+const WORDS = ['automation frameworks', 'internal test tools', 'AI-assisted testing', 'quality pipelines'];
+
+function RotatingWord() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI((v) => (v + 1) % WORDS.length), 2200);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <span className="relative inline-block align-bottom">
+      <span key={WORDS[i]} className="word-in text-gradient inline-block">
+        {WORDS[i]}
+      </span>
+    </span>
+  );
 }
 
-export const Hero: React.FC<HeroProps> = ({ onExploreWork, onConnect }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const eyebrowRef = useRef<HTMLDivElement>(null);
-  const nameRef = useRef<HTMLHeadingElement>(null);
-  const headlineRef = useRef<HTMLHeadingElement>(null);
-  const paragraphRef = useRef<HTMLParagraphElement>(null);
-  const ctaGroupRef = useRef<HTMLDivElement>(null);
-  const metadataBarRef = useRef<HTMLDivElement>(null);
-  const portraitColRef = useRef<HTMLDivElement>(null);
-
-  const prefersReducedMotion = useReducedMotion();
+function CountUp({ value }: { value: string }) {
+  const match = value.match(/^([^\d]*)(\d+)(.*)$/);
+  const [n, setN] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+  const target = match ? parseInt(match[2], 10) : 0;
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    const el = ref.current;
+    if (!el || !match) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setN(target);
+      return;
+    }
+    let raf = 0;
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      const start = performance.now();
+      const tick = (t: number) => {
+        const p = Math.min(1, (t - start) / 1400);
+        setN(Math.round(target * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [target]); // eslint-disable-line react-hooks/exhaustive-deps
 
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-
-      tl.fromTo(
-        eyebrowRef.current,
-        { opacity: 0, y: 15 },
-        { opacity: 1, y: 0, duration: 0.5, delay: 0.1 }
-      )
-        .fromTo(
-          nameRef.current,
-          { opacity: 0, y: 15 },
-          { opacity: 1, y: 0, duration: 0.5 },
-          '-=0.3'
-        )
-        .fromTo(
-          headlineRef.current,
-          { opacity: 0, y: 25 },
-          { opacity: 1, y: 0, duration: 0.7 },
-          '-=0.2'
-        )
-        .fromTo(
-          paragraphRef.current,
-          { opacity: 0, y: 15 },
-          { opacity: 1, y: 0, duration: 0.6 },
-          '-=0.4'
-        )
-        .fromTo(
-          ctaGroupRef.current,
-          { opacity: 0, y: 15 },
-          { opacity: 1, y: 0, duration: 0.5 },
-          '-=0.3'
-        )
-        .fromTo(
-          metadataBarRef.current,
-          { opacity: 0, y: 10 },
-          { opacity: 1, y: 0, duration: 0.5 },
-          '-=0.2'
-        )
-        .fromTo(
-          portraitColRef.current,
-          { opacity: 0, scale: 0.92 },
-          { opacity: 1, scale: 1, duration: 0.85, ease: 'power2.out' },
-          '-=0.5'
-        );
-
-      // Scroll-driven camera push on hero portrait
-      gsap.to(portraitColRef.current, {
-        scale: 1.08,
-        y: -24,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 1,
-        },
-      });
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, [prefersReducedMotion]);
-
+  if (!match) return <span>{value}</span>;
   return (
-    <section
-      id="hero"
-      ref={containerRef}
-      className="relative min-h-[96vh] flex items-center pt-36 pb-24 overflow-hidden hero-glow"
-    >
-      {/* Subtle Studio Grid Overlay */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none" />
+    <span ref={ref}>
+      {match[1]}
+      {n}
+      {match[3]}
+    </span>
+  );
+}
 
-      {/* Atmospheric accent ambient light */}
-      <div className="absolute top-1/4 left-1/3 w-96 h-96 bg-accent/[0.04] rounded-full blur-3xl pointer-events-none" />
+export function Hero() {
+  return (
+    <section id="hero" className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-24">
+      <div aria-hidden className="drift pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-accent/[0.08] blur-3xl" />
+      <div aria-hidden className="drift-slow pointer-events-none absolute bottom-0 left-[-10%] h-[380px] w-[380px] rounded-full bg-[#3DD6C4]/[0.06] blur-3xl" />
+      <div aria-hidden className="hero-grid pointer-events-none absolute inset-0" />
 
-      {/* Decorative Technical Coordinates (Desktop) */}
-      <div className="hidden 2xl:flex absolute top-36 right-16 flex-col items-end gap-1 font-mono text-[10px] text-[#727D7B] select-none pointer-events-none">
-        <span className="text-accent font-semibold">COORDINATES: 17.3850° N, 78.4867° E</span>
-        <span>PORTFOLIO REDESIGN // GRAPHITE SIGNAL SPEC</span>
-        <span className="text-[#A0AAA7]">IDENTITY: ENGINEERING SOLUTIONS ARCHITECT</span>
+      <div className="container-page relative grid items-center gap-14 lg:grid-cols-[1.45fr_1fr]">
+        <div>
+          <h1 className="rise text-4xl font-semibold leading-[1.08] tracking-tight text-text-primary sm:text-6xl" style={{ animationDelay: '120ms' }}>
+            Hi, I’m Dheeraj.
+            <br />
+            <span className="text-text-secondary">I build </span>
+            <RotatingWord />
+            <br className="hidden sm:block" />
+            <span className="text-text-secondary"> that help teams ship with confidence.</span>
+          </h1>
+          <p className="rise mt-7 max-w-xl text-lg leading-relaxed text-text-secondary" style={{ animationDelay: '240ms' }}>
+            {PROFILE.intro}
+          </p>
+
+          <div className="rise mt-9 flex flex-wrap items-center gap-3" style={{ animationDelay: '360ms' }}>
+            <a href="#work" className="btn-primary group">
+              See my work <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </a>
+            <a href={PROFILE.contact.resume} download className="btn-ghost">
+              <FileDown className="h-4 w-4" /> Download résumé
+            </a>
+          </div>
+
+          <p className="rise mt-8 flex items-center gap-2 text-sm text-text-muted" style={{ animationDelay: '480ms' }}>
+            <MapPin className="h-4 w-4" /> {PROFILE.location}
+          </p>
+        </div>
+
+        <div className="rise mx-auto w-full max-w-sm lg:max-w-none" style={{ animationDelay: '200ms' }}>
+          <div className="float relative">
+            <div className="relative overflow-hidden rounded-[1.65rem] bg-line p-[2px]">
+              <div aria-hidden className="spin-slow absolute inset-[-40%] bg-[conic-gradient(from_0deg,transparent_0deg,#C5F467_50deg,transparent_110deg,transparent_360deg)]" />
+              <img
+                src="/images/profile/dheeraj-portrait-close.jpg"
+                alt="Portrait of Dheeraj Vemula"
+                className="relative aspect-[4/5] w-full rounded-3xl object-cover object-[60%_30%]"
+                width={480}
+                height={600}
+                fetchPriority="high"
+              />
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          
-          {/* Left Column: Editorial Headline & Identity */}
-          <div className="lg:col-span-7 xl:col-span-8 space-y-8">
-            
-            {/* Small Eyebrow */}
-            <div ref={eyebrowRef} className="flex items-center gap-2.5">
-              <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent font-semibold">
-                {PROFILE_DATA.eyebrow}
-              </p>
+      <div className="container-page relative mt-24">
+        <dl className="reveal grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4">
+          {PROFILE.stats.map((stat) => (
+            <div key={stat.label} className="bg-background p-6">
+              <dt className="sr-only">{stat.label}</dt>
+              <dd className="font-display text-3xl font-semibold text-accent sm:text-4xl">
+                <CountUp value={stat.value} />
+              </dd>
+              <dd className="mt-1 text-sm text-text-secondary">{stat.label}</dd>
             </div>
-
-            {/* Name & Headline */}
-            <div className="space-y-4">
-              <h2
-                ref={nameRef}
-                className="text-base sm:text-lg md:text-xl font-mono uppercase tracking-[0.2em] text-[#A0AAA7] font-medium"
-              >
-                {PROFILE_DATA.name}
-              </h2>
-
-              {/* Large Display Headline */}
-              <h1
-                ref={headlineRef}
-                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight text-[#F2F4F1] leading-[0.98] font-display"
-              >
-                <span>I BUILD TOOLS THAT </span>
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F2F4F1] via-[#E2E6E1] to-accent">
-                  MOVE ENGINEERING FORWARD.
-                </span>
-              </h1>
-            </div>
-
-            {/* Supporting Paragraph */}
-            <p
-              ref={paragraphRef}
-              className="text-base sm:text-lg md:text-xl text-[#A0AAA7] max-w-2xl leading-relaxed font-normal"
-            >
-              {PROFILE_DATA.heroSupporting}
-            </p>
-
-            {/* CTAs */}
-            <div
-              ref={ctaGroupRef}
-              className="pt-2 flex flex-wrap items-center gap-4"
-            >
-              <button
-                onClick={onExploreWork}
-                className="px-7 py-4 rounded-xs bg-accent hover:bg-accent-hover text-[#17200C] font-mono text-xs uppercase tracking-wider font-bold transition-all shadow-md hover:shadow-[0_0_20px_rgba(197,244,103,0.35)] flex items-center gap-2 group"
-              >
-                <span>EXPLORE SELECTED WORK</span>
-                <ArrowDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
-              </button>
-
-              <a
-                href={PROFILE_DATA.contact.resumeUrl}
-                download="Dheeraj_Vemula_Resume.pdf"
-                className="px-6 py-4 rounded-xs bg-[#121619] hover:bg-[#1A2024] border border-[#2A3335] hover:border-accent text-[#F2F4F1] hover:text-accent font-mono text-xs uppercase tracking-wider font-semibold transition-all flex items-center gap-2"
-                aria-label="Download Dheeraj Vemula Résumé PDF"
-              >
-                <FileDown className="w-4 h-4 text-accent" />
-                <span>DOWNLOAD RÉSUMÉ</span>
-              </a>
-
-              <button
-                onClick={onConnect}
-                className="px-4 py-4 text-xs font-mono text-[#A0AAA7] hover:text-accent flex items-center gap-1.5 transition-colors group"
-              >
-                <span>GET IN TOUCH</span>
-                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </button>
-            </div>
-
-            {/* Hero Metadata Bar */}
-            <div
-              ref={metadataBarRef}
-              className="pt-8 border-t border-[#2A3335] flex flex-wrap items-center gap-6 sm:gap-10 text-xs font-mono text-[#A0AAA7]"
-            >
-              <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                <span className="text-[#F2F4F1] font-semibold">12+ YEARS ENTERPRISE & QE</span>
-              </div>
-              <div className="text-[#3D494B] hidden sm:block">•</div>
-              <div>
-                <span className="text-[#727D7B]">LOCATION: </span>
-                <span className="text-[#F2F4F1] font-semibold">{PROFILE_DATA.location}</span>
-              </div>
-              <div className="text-[#3D494B] hidden sm:block">•</div>
-              <div>
-                <span className="text-[#727D7B]">FOCUS: </span>
-                <span className="text-accent font-semibold">AI TOOLS · SYSTEMS · DEVELOPER PRODUCTIVITY</span>
-              </div>
-            </div>
-
-          </div>
-
-          {/* Right Column: Editorial Portrait Asset Treatment */}
-          <div
-            ref={portraitColRef}
-            className="lg:col-span-5 xl:col-span-4 flex justify-center lg:justify-end"
-          >
-            <div className="w-full max-w-md">
-              <PortraitPlaceholder />
-            </div>
-          </div>
-
-        </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
-};
+}
